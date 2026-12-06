@@ -1,0 +1,287 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Ribbon_SheetsPanel" xml:space="preserve">
+    <value>Sheets</value>
+  </data>
+  <data name="Ribbon_WhereIsView" xml:space="preserve">
+    <value>Where Is View?</value>
+  </data>
+  <data name="Ribbon_WhereIsViewTip" xml:space="preserve">
+    <value>Finds the sheet the active view is placed on</value>
+  </data>
+  <data name="Ribbon_CopySheets" xml:space="preserve">
+    <value>Duplicate Sheets</value>
+  </data>
+  <data name="Ribbon_CopySheetsTip" xml:space="preserve">
+    <value>Duplicates sheets with the chosen settings</value>
+  </data>
+  <data name="Ribbon_SheetsNumbering" xml:space="preserve">
+    <value>Renumber Sheets</value>
+  </data>
+  <data name="Ribbon_SheetsNumberingTip" xml:space="preserve">
+    <value>Renumbers the sheets of one sheet group</value>
+  </data>
+  <data name="Ribbon_SpecificationSchedule" xml:space="preserve">
+    <value>Schedule Index</value>
+  </data>
+  <data name="Ribbon_SpecificationScheduleTip" xml:space="preserve">
+    <value>Creates a schedule index in Revit</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Collapse all</value>
+  </data>
+  <data name="Sheets" xml:space="preserve">
+    <value>Sheets</value>
+  </data>
+  <data name="Sheets_NoSheets" xml:space="preserve">
+    <value>The project has no sheets.</value>
+  </data>
+  <data name="Sheets_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Sheets_SchedulePrefix" xml:space="preserve">
+    <value>Schedule: </value>
+  </data>
+  <data name="CopySheets_Title" xml:space="preserve">
+    <value>Duplicate Sheets</value>
+  </data>
+  <data name="CopySheets_Search" xml:space="preserve">
+    <value>Search sheets</value>
+  </data>
+  <data name="CopySheets_CopyName" xml:space="preserve">
+    <value>Copy name:</value>
+  </data>
+  <data name="CopySheets_General" xml:space="preserve">
+    <value>General duplicate settings</value>
+  </data>
+  <data name="CopySheets_Content" xml:space="preserve">
+    <value>Duplicate sheet content:</value>
+  </data>
+  <data name="CopySheets_Views" xml:space="preserve">
+    <value>Views</value>
+  </data>
+  <data name="CopySheets_Schedules" xml:space="preserve">
+    <value>Schedules</value>
+  </data>
+  <data name="CopySheets_Legends" xml:space="preserve">
+    <value>Legends</value>
+  </data>
+  <data name="CopySheets_Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="CopySheets_Annotations" xml:space="preserve">
+    <value>Generic annotations</value>
+  </data>
+  <data name="CopySheets_DetailLines" xml:space="preserve">
+    <value>Detail lines</value>
+  </data>
+  <data name="CopySheets_Additional" xml:space="preserve">
+    <value>Additional:</value>
+  </data>
+  <data name="CopySheets_CopySchedules" xml:space="preserve">
+    <value>Create copies of schedules</value>
+  </data>
+  <data name="CopySheets_CopyLegends" xml:space="preserve">
+    <value>Create copies of legends</value>
+  </data>
+  <data name="CopySheets_Numbering" xml:space="preserve">
+    <value>Numbering:</value>
+  </data>
+  <data name="CopySheets_NumberPosition" xml:space="preserve">
+    <value>Put the copy number
+of a new sheet number at the</value>
+  </data>
+  <data name="CopySheets_Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="CopySheets_End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="CopySheets_SheetSettings" xml:space="preserve">
+    <value>Sheet duplicate settings</value>
+  </data>
+  <data name="CopySheets_CopyTitleBlock" xml:space="preserve">
+    <value>Copy title block parameter values</value>
+  </data>
+  <data name="CopySheets_NumberPrefix" xml:space="preserve">
+    <value>Number prefix</value>
+  </data>
+  <data name="CopySheets_NamePrefix" xml:space="preserve">
+    <value>Name prefix</value>
+  </data>
+  <data name="CopySheets_Number" xml:space="preserve">
+    <value>Number</value>
+  </data>
+  <data name="CopySheets_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="CopySheets_NumberSuffix" xml:space="preserve">
+    <value>Number suffix</value>
+  </data>
+  <data name="CopySheets_NameSuffix" xml:space="preserve">
+    <value>Name suffix</value>
+  </data>
+  <data name="CopySheets_ViewSettings" xml:space="preserve">
+    <value>View duplicate settings</value>
+  </data>
+  <data name="CopySheets_ViewDuplicate" xml:space="preserve">
+    <value>Duplicate views:</value>
+  </data>
+  <data name="CopySheets_CropView" xml:space="preserve">
+    <value>Crop view</value>
+  </data>
+  <data name="CopySheets_CropRegionVisible" xml:space="preserve">
+    <value>Crop region visible</value>
+  </data>
+  <data name="CopySheets_AnnotationCrop" xml:space="preserve">
+    <value>Annotation crop</value>
+  </data>
+  <data name="CopySheets_NoneSelected" xml:space="preserve">
+    <value>No sheets are selected for copying.</value>
+  </data>
+  <data name="CopySheets_Progress" xml:space="preserve">
+    <value>Copying sheets...</value>
+  </data>
+  <data name="CopySheets_NoTitleBlock" xml:space="preserve">
+    <value>{0}: the sheet has no title block, it is not copied</value>
+  </data>
+  <data name="CopySheets_AnnotationsError" xml:space="preserve">
+    <value>generic annotations</value>
+  </data>
+  <data name="CopySheets_TextError" xml:space="preserve">
+    <value>text</value>
+  </data>
+  <data name="CopySheets_LinesError" xml:space="preserve">
+    <value>lines</value>
+  </data>
+  <data name="CopySheets_NotAllCopied" xml:space="preserve">
+    <value>Not everything was copied</value>
+  </data>
+  <data name="Numbering_Title" xml:space="preserve">
+    <value>Renumber Sheets</value>
+  </data>
+  <data name="Numbering_InvisibleCharsTip" xml:space="preserve">
+    <value>Invisible characters at the end of the number</value>
+  </data>
+  <data name="Numbering_SourceNumberTip" xml:space="preserve">
+    <value>Original sheet number</value>
+  </data>
+  <data name="Numbering_ParameterNumberTip" xml:space="preserve">
+    <value>Sheet number for the selected parameter</value>
+  </data>
+  <data name="Numbering_Settings" xml:space="preserve">
+    <value>Numbering settings</value>
+  </data>
+  <data name="Numbering_Group" xml:space="preserve">
+    <value>Group:</value>
+  </data>
+  <data name="Numbering_SelectGroup" xml:space="preserve">
+    <value>select a folder of sheets</value>
+  </data>
+  <data name="Numbering_Sheets" xml:space="preserve">
+    <value>Sheets:</value>
+  </data>
+  <data name="Numbering_ScopeGroup" xml:space="preserve">
+    <value>All sheets of the group</value>
+  </data>
+  <data name="Numbering_ScopeChecked" xml:space="preserve">
+    <value>Checked only</value>
+  </data>
+  <data name="Numbering_ScopeFromChecked" xml:space="preserve">
+    <value>From the first checked down</value>
+  </data>
+  <data name="Numbering_NewNumbers" xml:space="preserve">
+    <value>New numbers</value>
+  </data>
+  <data name="Numbering_Prefix" xml:space="preserve">
+    <value>Prefix</value>
+  </data>
+  <data name="Numbering_Suffix" xml:space="preserve">
+    <value>Suffix</value>
+  </data>
+  <data name="Numbering_LeadingZeros" xml:space="preserve">
+    <value>Sheet numbers can be padded with leading zeros. To do so, set the minimum length of the number.</value>
+  </data>
+  <data name="Numbering_Example" xml:space="preserve">
+    <value>Example:</value>
+  </data>
+  <data name="Numbering_ExampleText" xml:space="preserve">
+    <value>If the sheet number is 15 and the length is 3, the result is 015. To keep the number as it is, set the length to 1.</value>
+  </data>
+  <data name="Numbering_NumberLength" xml:space="preserve">
+    <value>Sheet number length:</value>
+  </data>
+  <data name="Numbering_Shift" xml:space="preserve">
+    <value>Shift numbers by a step</value>
+  </data>
+  <data name="Numbering_Increase" xml:space="preserve">
+    <value>Increase by</value>
+  </data>
+  <data name="Numbering_Decrease" xml:space="preserve">
+    <value>Decrease by</value>
+  </data>
+  <data name="Numbering_AddInvisible" xml:space="preserve">
+    <value>Add invisible characters to repeated numbers</value>
+  </data>
+  <data name="Numbering_AddInvisibleTip" xml:space="preserve">
+    <value>If a number is taken, invisible characters are added to the Sheet Number: 1, then 1 + a character, 1 + two characters and so on. They are not written to the parameter.</value>
+  </data>
+  <data name="Numbering_WriteToParameter" xml:space="preserve">
+    <value>Write the number part to a parameter</value>
+  </data>
+  <data name="Numbering_SelectParameter" xml:space="preserve">
+    <value>Select a parameter</value>
+  </data>
+  <data name="Numbering_Legend" xml:space="preserve">
+    <value>Legend</value>
+  </data>
+  <data name="Numbering_LegendSourceSample" xml:space="preserve">
+    <value>(A-12)</value>
+  </data>
+  <data name="Numbering_LegendSource" xml:space="preserve">
+    <value>Original sheet number</value>
+  </data>
+  <data name="Numbering_LegendParameter" xml:space="preserve">
+    <value>Value written to the selected parameter</value>
+  </data>
+  <data name="Numbering_LegendNewSample" xml:space="preserve">
+    <value>A-13</value>
+  </data>
+  <data name="Numbering_LegendNew" xml:space="preserve">
+    <value>New sheet number</value>
+  </data>
+  <data name="Numbering_LegendInvisible" xml:space="preserve">
+    <value>Invisible characters at the end of the number</value>
+  </data>
+  <data name="Numbering_LegendTaken" xml:space="preserve">
+    <value>The number is repeated or taken</value>
+  </data>
+  <data name="Numbering_NoneChecked" xml:space="preserve">
+    <value>No sheets are checked for numbering.</value>
+  </data>
+  <data name="Numbering_NumbersTaken" xml:space="preserve">
+    <value>These numbers are repeated or taken by sheets of other groups: {0}.
+Turn on “{1}” to keep them.</value>
+  </data>
+  <data name="Numbering_Progress" xml:space="preserve">
+    <value>Numbering sheets...</value>
+  </data>
+  <data name="Numbering_Done" xml:space="preserve">
+    <value>The sheets are renumbered.</value>
+  </data>
+</root>

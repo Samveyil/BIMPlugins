@@ -1,6 +1,7 @@
 using Autodesk.Revit.DB;
 using BIMPlugins.ExtStorage.Comparers;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -17,11 +18,10 @@ namespace BIMPlugins.Sheets.Classes
     public static class SheetGroups
     {
         private const string NoGroupName = "???";
-        private const string AllSheetsName = "все";
 
         /// <summary>
         /// The folders of the first grouping level, with the folders of the next levels within them and the sheets in the last ones.
-        /// With no grouping there is one folder, "все".
+        /// With no grouping there is one folder, "All".
         /// </summary>
         public static List<GroupItem> Create<T>(Document doc, IList<T> sheetItems) where T : SheetItem
         {
@@ -58,7 +58,7 @@ namespace BIMPlugins.Sheets.Classes
             var groups = CreateLevel(sheetItems.Cast<SheetItem>(), 0);
 
             if (groups.Count == 1 && groups[0].Name == NoGroupName)
-                groups[0].Name = AllSheetsName;
+                groups[0].Name = Strings.Sheets_All;
 
             return groups;
         }

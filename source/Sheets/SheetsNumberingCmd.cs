@@ -3,6 +3,7 @@ using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Sheets.WPF;
 using BIMPlugins.Windows;
 
@@ -18,7 +19,7 @@ namespace BIMPlugins.Sheets
 
             if (sheets.Count == 0)
             {
-                MessageDialog.Show("В проекте отсутствуют листы!", icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.Sheets_NoSheets, icon: MessageIcon.Warning);
                 return Result.Cancelled;
             }
 

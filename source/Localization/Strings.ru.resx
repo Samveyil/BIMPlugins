@@ -1,0 +1,287 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Ribbon_SheetsPanel" xml:space="preserve">
+    <value>Листы</value>
+  </data>
+  <data name="Ribbon_WhereIsView" xml:space="preserve">
+    <value>Где вид?</value>
+  </data>
+  <data name="Ribbon_WhereIsViewTip" xml:space="preserve">
+    <value>Позволяет быстро определять на каком листе располагается активный вид</value>
+  </data>
+  <data name="Ribbon_CopySheets" xml:space="preserve">
+    <value>Дубликатор листов</value>
+  </data>
+  <data name="Ribbon_CopySheetsTip" xml:space="preserve">
+    <value>Позволяет копировать листы с заданными настройками</value>
+  </data>
+  <data name="Ribbon_SheetsNumbering" xml:space="preserve">
+    <value>Нумератор листов</value>
+  </data>
+  <data name="Ribbon_SheetsNumberingTip" xml:space="preserve">
+    <value>Позволяет производить перенумерацию листов в рамках одной группы листов</value>
+  </data>
+  <data name="Ribbon_SpecificationSchedule" xml:space="preserve">
+    <value>Ведомость спецификаций</value>
+  </data>
+  <data name="Ribbon_SpecificationScheduleTip" xml:space="preserve">
+    <value>Позволяет создать ведомость спецификаций в Revit</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>Выполнить</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Свернуть все</value>
+  </data>
+  <data name="Sheets" xml:space="preserve">
+    <value>Листы</value>
+  </data>
+  <data name="Sheets_NoSheets" xml:space="preserve">
+    <value>В проекте отсутствуют листы!</value>
+  </data>
+  <data name="Sheets_All" xml:space="preserve">
+    <value>все</value>
+  </data>
+  <data name="Sheets_SchedulePrefix" xml:space="preserve">
+    <value>Спецификация: </value>
+  </data>
+  <data name="CopySheets_Title" xml:space="preserve">
+    <value>Дубликатор листов</value>
+  </data>
+  <data name="CopySheets_Search" xml:space="preserve">
+    <value>Поиск листа</value>
+  </data>
+  <data name="CopySheets_CopyName" xml:space="preserve">
+    <value>Имя копии:</value>
+  </data>
+  <data name="CopySheets_General" xml:space="preserve">
+    <value>Общие настройки дублирования</value>
+  </data>
+  <data name="CopySheets_Content" xml:space="preserve">
+    <value>Дублировать содержимое листов:</value>
+  </data>
+  <data name="CopySheets_Views" xml:space="preserve">
+    <value>Виды</value>
+  </data>
+  <data name="CopySheets_Schedules" xml:space="preserve">
+    <value>Спецификации</value>
+  </data>
+  <data name="CopySheets_Legends" xml:space="preserve">
+    <value>Легенды</value>
+  </data>
+  <data name="CopySheets_Text" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="CopySheets_Annotations" xml:space="preserve">
+    <value>Типовые аннотации</value>
+  </data>
+  <data name="CopySheets_DetailLines" xml:space="preserve">
+    <value>Линии детализации</value>
+  </data>
+  <data name="CopySheets_Additional" xml:space="preserve">
+    <value>Дополнительно:</value>
+  </data>
+  <data name="CopySheets_CopySchedules" xml:space="preserve">
+    <value>Создать копии спецификаций</value>
+  </data>
+  <data name="CopySheets_CopyLegends" xml:space="preserve">
+    <value>Создать копии легенд</value>
+  </data>
+  <data name="CopySheets_Numbering" xml:space="preserve">
+    <value>Нумерация:</value>
+  </data>
+  <data name="CopySheets_NumberPosition" xml:space="preserve">
+    <value>При формировании нового номера
+добавлять нумерацию в</value>
+  </data>
+  <data name="CopySheets_Start" xml:space="preserve">
+    <value>Начале</value>
+  </data>
+  <data name="CopySheets_End" xml:space="preserve">
+    <value>Конце</value>
+  </data>
+  <data name="CopySheets_SheetSettings" xml:space="preserve">
+    <value>Настройки дублирования листов</value>
+  </data>
+  <data name="CopySheets_CopyTitleBlock" xml:space="preserve">
+    <value>Копировать значения параметров основной надписи</value>
+  </data>
+  <data name="CopySheets_NumberPrefix" xml:space="preserve">
+    <value>Префикс номера</value>
+  </data>
+  <data name="CopySheets_NamePrefix" xml:space="preserve">
+    <value>Префикс имени</value>
+  </data>
+  <data name="CopySheets_Number" xml:space="preserve">
+    <value>Номер</value>
+  </data>
+  <data name="CopySheets_Name" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="CopySheets_NumberSuffix" xml:space="preserve">
+    <value>Суффикс номера</value>
+  </data>
+  <data name="CopySheets_NameSuffix" xml:space="preserve">
+    <value>Суффикс имени</value>
+  </data>
+  <data name="CopySheets_ViewSettings" xml:space="preserve">
+    <value>Настройки дублирования видов</value>
+  </data>
+  <data name="CopySheets_ViewDuplicate" xml:space="preserve">
+    <value>Копирование вида:</value>
+  </data>
+  <data name="CopySheets_CropView" xml:space="preserve">
+    <value>Обрезать вид</value>
+  </data>
+  <data name="CopySheets_CropRegionVisible" xml:space="preserve">
+    <value>Показать границу обрезки</value>
+  </data>
+  <data name="CopySheets_AnnotationCrop" xml:space="preserve">
+    <value>Обрезать аннотации</value>
+  </data>
+  <data name="CopySheets_NoneSelected" xml:space="preserve">
+    <value>Не выбраны листы для копирования!</value>
+  </data>
+  <data name="CopySheets_Progress" xml:space="preserve">
+    <value>Копирование листов...</value>
+  </data>
+  <data name="CopySheets_NoTitleBlock" xml:space="preserve">
+    <value>{0}: на листе нет штампа, лист не скопирован</value>
+  </data>
+  <data name="CopySheets_AnnotationsError" xml:space="preserve">
+    <value>аннотации</value>
+  </data>
+  <data name="CopySheets_TextError" xml:space="preserve">
+    <value>текст</value>
+  </data>
+  <data name="CopySheets_LinesError" xml:space="preserve">
+    <value>линии</value>
+  </data>
+  <data name="CopySheets_NotAllCopied" xml:space="preserve">
+    <value>Не всё удалось скопировать</value>
+  </data>
+  <data name="Numbering_Title" xml:space="preserve">
+    <value>Нумератор листов</value>
+  </data>
+  <data name="Numbering_InvisibleCharsTip" xml:space="preserve">
+    <value>Невидимых символов в конце номера</value>
+  </data>
+  <data name="Numbering_SourceNumberTip" xml:space="preserve">
+    <value>Исходный номер листа</value>
+  </data>
+  <data name="Numbering_ParameterNumberTip" xml:space="preserve">
+    <value>Номер листа в выбранный параметр</value>
+  </data>
+  <data name="Numbering_Settings" xml:space="preserve">
+    <value>Настройки нумерации</value>
+  </data>
+  <data name="Numbering_Group" xml:space="preserve">
+    <value>Группа:</value>
+  </data>
+  <data name="Numbering_SelectGroup" xml:space="preserve">
+    <value>выберите папку с листами</value>
+  </data>
+  <data name="Numbering_Sheets" xml:space="preserve">
+    <value>Листы:</value>
+  </data>
+  <data name="Numbering_ScopeGroup" xml:space="preserve">
+    <value>Все листы группы</value>
+  </data>
+  <data name="Numbering_ScopeChecked" xml:space="preserve">
+    <value>Только отмеченные</value>
+  </data>
+  <data name="Numbering_ScopeFromChecked" xml:space="preserve">
+    <value>С первого отмеченного и ниже</value>
+  </data>
+  <data name="Numbering_NewNumbers" xml:space="preserve">
+    <value>Новые номера</value>
+  </data>
+  <data name="Numbering_Prefix" xml:space="preserve">
+    <value>Префикс</value>
+  </data>
+  <data name="Numbering_Suffix" xml:space="preserve">
+    <value>Суффикс</value>
+  </data>
+  <data name="Numbering_LeadingZeros" xml:space="preserve">
+    <value>Номер листа можно дополнить ведущими нулями. Для этого укажите минимальную длину строки, которая будет представлять номер.</value>
+  </data>
+  <data name="Numbering_Example" xml:space="preserve">
+    <value>Например:</value>
+  </data>
+  <data name="Numbering_ExampleText" xml:space="preserve">
+    <value>Если номер листа — 15, а заданная длина — 3, результат будет 015. Чтобы оставить номер без изменений, укажите длину 1.</value>
+  </data>
+  <data name="Numbering_NumberLength" xml:space="preserve">
+    <value>Длина номера листа:</value>
+  </data>
+  <data name="Numbering_Shift" xml:space="preserve">
+    <value>Сдвинуть номера на шаг</value>
+  </data>
+  <data name="Numbering_Increase" xml:space="preserve">
+    <value>Увеличить на</value>
+  </data>
+  <data name="Numbering_Decrease" xml:space="preserve">
+    <value>Уменьшить на</value>
+  </data>
+  <data name="Numbering_AddInvisible" xml:space="preserve">
+    <value>Добавлять невидимые символы к повторяющимся номерам</value>
+  </data>
+  <data name="Numbering_AddInvisibleTip" xml:space="preserve">
+    <value>Если номер уже занят, к «Номеру листа» добавляются невидимые символы: 1, затем 1 + символ, 1 + два символа и т. д. В параметр они не записываются.</value>
+  </data>
+  <data name="Numbering_WriteToParameter" xml:space="preserve">
+    <value>Записать значение части номера в параметр</value>
+  </data>
+  <data name="Numbering_SelectParameter" xml:space="preserve">
+    <value>Выберите параметр</value>
+  </data>
+  <data name="Numbering_Legend" xml:space="preserve">
+    <value>Обозначения</value>
+  </data>
+  <data name="Numbering_LegendSourceSample" xml:space="preserve">
+    <value>(А-12)</value>
+  </data>
+  <data name="Numbering_LegendSource" xml:space="preserve">
+    <value>Исходный номер листа</value>
+  </data>
+  <data name="Numbering_LegendParameter" xml:space="preserve">
+    <value>Значение, записываемое в выбранный параметр</value>
+  </data>
+  <data name="Numbering_LegendNewSample" xml:space="preserve">
+    <value>А-13</value>
+  </data>
+  <data name="Numbering_LegendNew" xml:space="preserve">
+    <value>Новый номер листа</value>
+  </data>
+  <data name="Numbering_LegendInvisible" xml:space="preserve">
+    <value>Сколько невидимых символов в конце номера</value>
+  </data>
+  <data name="Numbering_LegendTaken" xml:space="preserve">
+    <value>Номер повторяется или занят</value>
+  </data>
+  <data name="Numbering_NoneChecked" xml:space="preserve">
+    <value>Не отмечены листы для нумерации!</value>
+  </data>
+  <data name="Numbering_NumbersTaken" xml:space="preserve">
+    <value>Номера повторяются или уже заняты листами других групп: {0}.
+Включите «{1}», чтобы оставить эти номера.</value>
+  </data>
+  <data name="Numbering_Progress" xml:space="preserve">
+    <value>Нумерация листов...</value>
+  </data>
+  <data name="Numbering_Done" xml:space="preserve">
+    <value>Листы успешно пронумерованы!</value>
+  </data>
+</root>

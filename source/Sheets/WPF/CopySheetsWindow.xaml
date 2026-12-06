@@ -7,9 +7,10 @@
         xmlns:converters="clr-namespace:BIMPlugins.Windows.Converters;assembly=BIMPlugins.Windows"
         xmlns:classes="clr-namespace:BIMPlugins.Sheets.Classes"
         xmlns:local="clr-namespace:BIMPlugins.Sheets.WPF"
+        xmlns:loc="clr-namespace:BIMPlugins.Localization"
         d:DataContext="{d:DesignInstance local:CopySheetsVM}"
         mc:Ignorable="d"
-        Title="Дубликатор листов" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Height="800" Width="1130">
+        Title="{x:Static loc:Strings.CopySheets_Title}" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Height="800" Width="1130">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -62,19 +63,19 @@
 
         <GroupBox Margin="5" Padding="0">
             <GroupBox.Header>
-                <TextBlock Text="Листы" FontWeight="SemiBold" />
+                <TextBlock Text="{x:Static loc:Strings.Sheets}" FontWeight="SemiBold" />
             </GroupBox.Header>
 
             <DockPanel>
                 <!-- The search and the collapse button in one row above the tree, as in SuperFilter. -->
                 <DockPanel DockPanel.Dock="Top" Margin="5">
                     <Button DockPanel.Dock="Right" Width="25" Height="25" Padding="0" Margin="5 0 0 0"
-                            Command="{Binding CollapseAllCommand}" Style="{StaticResource MaterialDesignFlatButton}" ToolTip="Свернуть все">
+                            Command="{Binding CollapseAllCommand}" Style="{StaticResource MaterialDesignFlatButton}" ToolTip="{x:Static loc:Strings.CollapseAll}">
                         <materialDesign:PackIcon Kind="ArrowCollapse" Width="25" Height="25" Foreground="Black"/>
                     </Button>
                     <TextBox Text="{Binding Filter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                              Style="{StaticResource MaterialDesignOutlinedTextBox}" Padding="8 4"
-                             materialDesign:HintAssist.Hint="Поиск листа" materialDesign:HintAssist.IsFloating="False"
+                             materialDesign:HintAssist.Hint="{x:Static loc:Strings.CopySheets_Search}" materialDesign:HintAssist.IsFloating="False"
                              materialDesign:TextFieldAssist.HasLeadingIcon="True" materialDesign:TextFieldAssist.LeadingIcon="Magnify"
                              materialDesign:TextFieldAssist.HasClearButton="True"/>
                 </DockPanel>
@@ -113,7 +114,7 @@
                                 <StackPanel>
                                     <TextBlock Text="{Binding Title, Converter={StaticResource EscapeUnderscoreConverter}}" FontWeight="SemiBold"/>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Имя копии:" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{x:Static loc:Strings.CopySheets_CopyName}" VerticalAlignment="Center"/>
                                         <TextBox Margin="5,0,0,0" VerticalAlignment="Center" Width="380" HorizontalAlignment="Left" 
                                                  Text="{Binding NewCopyName, UpdateSourceTrigger=PropertyChanged}"/>
                                     </StackPanel>
@@ -135,11 +136,11 @@
         <StackPanel Grid.Column="1" Margin="5">
             <GroupBox>
                 <GroupBox.Header>
-                    <TextBlock Text="Общие настройки дублирования" FontWeight="SemiBold" />
+                    <TextBlock Text="{x:Static loc:Strings.CopySheets_General}" FontWeight="SemiBold" />
                 </GroupBox.Header>
 
                 <StackPanel>
-                    <TextBlock Text="Дублировать содержимое листов:" FontWeight="SemiBold" />
+                    <TextBlock Text="{x:Static loc:Strings.CopySheets_Content}" FontWeight="SemiBold" />
 
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -148,34 +149,34 @@
                         </Grid.ColumnDefinitions>
 
                         <StackPanel>
-                            <CheckBox IsChecked="{Binding IsCopyingViews}" Content="Виды" Padding="2 0" Margin="5"/>
-                            <CheckBox IsChecked="{Binding IsCopyingSchedules}" Content="Спецификации" Padding="2 0" Margin="5"/>
-                            <CheckBox IsChecked="{Binding IsCopyingLegends}" Content="Легенды" Padding="2 0" Margin="5"/>
+                            <CheckBox IsChecked="{Binding IsCopyingViews}" Content="{x:Static loc:Strings.CopySheets_Views}" Padding="2 0" Margin="5"/>
+                            <CheckBox IsChecked="{Binding IsCopyingSchedules}" Content="{x:Static loc:Strings.CopySheets_Schedules}" Padding="2 0" Margin="5"/>
+                            <CheckBox IsChecked="{Binding IsCopyingLegends}" Content="{x:Static loc:Strings.CopySheets_Legends}" Padding="2 0" Margin="5"/>
                         </StackPanel>
 
                         <StackPanel Grid.Column="1">
-                            <CheckBox IsChecked="{Binding IsCopyingTextNotes}" Content="Текст" Padding="2 0" Margin="5"/>
-                            <CheckBox IsChecked="{Binding IsCopyingAnnotations}" Content="Типовые аннотации" Padding="2 0" Margin="5"/>
-                            <CheckBox IsChecked="{Binding IsCopyingLines}" Content="Линии детализации" Padding="2 0" Margin="5"/>
+                            <CheckBox IsChecked="{Binding IsCopyingTextNotes}" Content="{x:Static loc:Strings.CopySheets_Text}" Padding="2 0" Margin="5"/>
+                            <CheckBox IsChecked="{Binding IsCopyingAnnotations}" Content="{x:Static loc:Strings.CopySheets_Annotations}" Padding="2 0" Margin="5"/>
+                            <CheckBox IsChecked="{Binding IsCopyingLines}" Content="{x:Static loc:Strings.CopySheets_DetailLines}" Padding="2 0" Margin="5"/>
                         </StackPanel>
                     </Grid>
 
                     <Separator Margin=" -10 5" Background="{StaticResource BIMPlugins.PrimaryBrush}"/>
 
-                    <TextBlock Text="Дополнительно:" FontWeight="SemiBold" />
+                    <TextBlock Text="{x:Static loc:Strings.CopySheets_Additional}" FontWeight="SemiBold" />
 
                     <StackPanel Orientation="Horizontal">
-                        <CheckBox IsChecked="{Binding IsMakingCopiesForSchedules}" IsEnabled="{Binding IsCopyingSchedules}" Content="Создать копии спецификаций"
+                        <CheckBox IsChecked="{Binding IsMakingCopiesForSchedules}" IsEnabled="{Binding IsCopyingSchedules}" Content="{x:Static loc:Strings.CopySheets_CopySchedules}"
                                   Padding="2 0" Margin="5"/>
-                        <CheckBox IsChecked="{Binding IsMakingCopiesForLegends}" IsEnabled="{Binding IsCopyingLegends}" Content="Создать копии легенд"
+                        <CheckBox IsChecked="{Binding IsMakingCopiesForLegends}" IsEnabled="{Binding IsCopyingLegends}" Content="{x:Static loc:Strings.CopySheets_CopyLegends}"
                                   Padding="2 0" Margin="10 5 5 5"/>
                     </StackPanel>
 
                     <Separator Margin=" -10 5" Background="{StaticResource BIMPlugins.PrimaryBrush}"/>
 
-                    <TextBlock Text="Нумерация:" FontWeight="SemiBold" />
+                    <TextBlock Text="{x:Static loc:Strings.CopySheets_Numbering}" FontWeight="SemiBold" />
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="При формировании нового номера&#x0a;добавлять нумерация в" Margin="0 5 5 5"/>
+                        <TextBlock Text="{x:Static loc:Strings.CopySheets_NumberPosition}" Margin="0 5 5 5"/>
                         <ComboBox Margin="25 5 5 5" Width="205" VerticalAlignment="Center"
                                   ItemsSource="{Binding NumberPositions}" DisplayMemberPath="Text" SelectedValuePath="Value" SelectedValue="{Binding SelectedNumberPosition}"/>
                     </StackPanel>
@@ -185,11 +186,11 @@
 
             <GroupBox Margin="0 10 0 0">
                 <GroupBox.Header>
-                    <TextBlock Text="Настройки дублирования листов" FontWeight="SemiBold" />
+                    <TextBlock Text="{x:Static loc:Strings.CopySheets_SheetSettings}" FontWeight="SemiBold" />
                 </GroupBox.Header>
 
                 <StackPanel>
-                    <CheckBox IsChecked="{Binding IsCopyingTitleBlockParameters}" Content="Копировать значения параметров основной надписи"
+                    <CheckBox IsChecked="{Binding IsCopyingTitleBlockParameters}" Content="{x:Static loc:Strings.CopySheets_CopyTitleBlock}"
                               Padding="2 0" Margin="5 0 0 5"/>
                     
                     <Grid>
@@ -204,21 +205,21 @@
                             <RowDefinition/>
                         </Grid.RowDefinitions>
 
-                        <TextBox materialDesign:HintAssist.Hint="Префикс номера" materialDesign:TextFieldAssist.HasClearButton="True"
+                        <TextBox materialDesign:HintAssist.Hint="{x:Static loc:Strings.CopySheets_NumberPrefix}" materialDesign:TextFieldAssist.HasClearButton="True"
                                  materialDesign:HintAssist.IsFloating="True" Margin="0 5 0 0"
                                  HorizontalAlignment="Left" Text="{Binding NumberPrefix}" Width="190"/>
-                        <TextBox Grid.Row="1" Margin="0 10 0 0" materialDesign:HintAssist.Hint="Префикс имени" materialDesign:TextFieldAssist.HasClearButton="True"
+                        <TextBox Grid.Row="1" Margin="0 10 0 0" materialDesign:HintAssist.Hint="{x:Static loc:Strings.CopySheets_NamePrefix}" materialDesign:TextFieldAssist.HasClearButton="True"
                                  materialDesign:HintAssist.IsFloating="True"
                                  HorizontalAlignment="Left" Text="{Binding NamePrefix}" Width="190"/>
 
-                        <TextBlock Grid.Column="1" Text="Номер" Margin="10 5 10 0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        <TextBlock Grid.Column="1" Grid.Row="1" Text="Имя" Margin="10 10 10 0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Text="{x:Static loc:Strings.CopySheets_Number}" Margin="10 5 10 0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Grid.Row="1" Text="{x:Static loc:Strings.CopySheets_Name}" Margin="10 10 10 0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
-                        <TextBox Grid.Column="2" materialDesign:HintAssist.Hint="Суффикс номера" materialDesign:TextFieldAssist.HasClearButton="True"
+                        <TextBox Grid.Column="2" materialDesign:HintAssist.Hint="{x:Static loc:Strings.CopySheets_NumberSuffix}" materialDesign:TextFieldAssist.HasClearButton="True"
                                  materialDesign:HintAssist.IsFloating="True" Margin="0 5 0 0"
                                  HorizontalAlignment="Left" Text="{Binding NumberSuffix}" Width="190"/>
                         <TextBox Grid.Column="2" Grid.Row="1" Margin="0 10 0 0" materialDesign:TextFieldAssist.HasClearButton="True"
-                                 materialDesign:HintAssist.Hint="Суффикс имени"  materialDesign:HintAssist.IsFloating="True"
+                                 materialDesign:HintAssist.Hint="{x:Static loc:Strings.CopySheets_NameSuffix}"  materialDesign:HintAssist.IsFloating="True"
                                  HorizontalAlignment="Left" Text="{Binding NameSuffix}" Width="190"/>
                     </Grid>
                 </StackPanel>
@@ -226,25 +227,31 @@
 
             <GroupBox Margin="0 10">
                 <GroupBox.Header>
-                    <TextBlock Text="Настройки дублирования видов" FontWeight="SemiBold" />
+                    <TextBlock Text="{x:Static loc:Strings.CopySheets_ViewSettings}" FontWeight="SemiBold" />
                 </GroupBox.Header>
 
                 <StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="Копирование вида:" VerticalAlignment="Center"/>
+                        <TextBlock Text="{x:Static loc:Strings.CopySheets_ViewDuplicate}" VerticalAlignment="Center"/>
                         <ComboBox Margin="60 0 0 0" Width="265" VerticalAlignment="Center" ItemsSource="{Binding ViewDuplicateOptions}"
-                                  SelectedItem="{Binding SelectedViewDuplicateOption, Converter={StaticResource ViewDuplicateOptionConverter}, Mode=TwoWay}"/>
+                                  SelectedItem="{Binding SelectedViewDuplicateOption}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Converter={StaticResource ViewDuplicateOptionConverter}}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
                     </StackPanel>
 
                     <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsSelectedAsDependent}">
-                        <CheckBox Content="Обрезать вид" IsChecked="{Binding CropBoxActive}" Margin="5" Padding="2 0" />
-                        <CheckBox Content="Показать границу обрезки" IsChecked="{Binding CropBoxVisible}" Margin="5" Padding="2 0" />
-                        <CheckBox Content="Обрезать аннотации" IsChecked="{Binding CropAnnotation}" Margin="5" Padding="2 0" />
+                        <CheckBox Content="{x:Static loc:Strings.CopySheets_CropView}" IsChecked="{Binding CropBoxActive}" Margin="5" Padding="2 0" />
+                        <CheckBox Content="{x:Static loc:Strings.CopySheets_CropRegionVisible}" IsChecked="{Binding CropBoxVisible}" Margin="5" Padding="2 0" />
+                        <CheckBox Content="{x:Static loc:Strings.CopySheets_AnnotationCrop}" IsChecked="{Binding CropAnnotation}" Margin="5" Padding="2 0" />
                     </StackPanel>
                 </StackPanel>
             </GroupBox>
 
-            <Button Content="Выполнить" Command="{Binding RunCommand}" Style="{StaticResource MaterialDesignPaperButton}" Margin="0 10" VerticalAlignment="Bottom" />
+            <Button Content="{x:Static loc:Strings.Run}" Command="{Binding RunCommand}" Style="{StaticResource MaterialDesignPaperButton}" Margin="0 10" VerticalAlignment="Bottom" />
         </StackPanel>
     </Grid>
 </Window>

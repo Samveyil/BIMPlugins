@@ -5,6 +5,7 @@ using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Comparers;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.ExtStorage.Extensions.UtilsExtensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Sheets.Classes;
 using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -20,7 +21,7 @@ namespace BIMPlugins.Sheets.WPF
 
     public partial class CopySheetsVM : ObservableObject
     {
-        private const string Title = "Дубликатор листов";
+        private static string Title => Strings.CopySheets_Title;
 
         [ObservableProperty] private string _filter;
         [ObservableProperty] private ICollectionView _sheetGroups;
@@ -60,11 +61,12 @@ namespace BIMPlugins.Sheets.WPF
 
         public IReadOnlyList<Option<NumberPosition>> NumberPositions { get; } =
         [
-            new(NumberPosition.Start, "Начале"),
-            new(NumberPosition.End, "Конце")
+            new(NumberPosition.Start, Strings.CopySheets_Start),
+            new(NumberPosition.End, Strings.CopySheets_End)
         ];
 
-        public List<string> ViewDuplicateOptions { get; } = ["Копировать", "Копировать с детализацией", "Создать зависимый вид"];
+        public IReadOnlyList<ViewDuplicateOption> ViewDuplicateOptions { get; } =
+            [ViewDuplicateOption.Duplicate, ViewDuplicateOption.WithDetailing, ViewDuplicateOption.AsDependent];
 
         public CopySheetsVM(IList<ViewSheet> sheets)
         {
@@ -111,7 +113,7 @@ namespace BIMPlugins.Sheets.WPF
 
             if (selectedSheetItems.Count == 0)
             {
-                MessageDialog.Show("Не выбраны листы для копирования!", Title, icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.CopySheets_NoneSelected, Title, icon: MessageIcon.Warning);
                 return;
             }
 
@@ -126,14 +128,14 @@ namespace BIMPlugins.Sheets.WPF
 
                 using (var revitProgressBar = new RevitProgressBar(true))
                 {
-                    revitProgressBar.Run("Копирование листов...", selectedSheetItems, sheetItem =>
+                    revitProgressBar.Run(Strings.CopySheets_Progress, selectedSheetItems, sheetItem =>
                     {
                         var sourceSheet = sheetItem.Element;
                         var titleBlocks = _doc.ToElements(sourceSheet.Id, BuiltInCategory.OST_TitleBlocks);
 
                         if (titleBlocks.Count == 0)
                         {
-                            errors.Add($"{sourceSheet.SheetNumber}: на листе нет штампа, лист не скопирован");
+                            errors.Add(string.Format(Strings.CopySheets_NoTitleBlock, sourceSheet.SheetNumber));
                             return;
                         }
 
@@ -169,9 +171,9 @@ namespace BIMPlugins.Sheets.WPF
                             if (IsCopyingViews) CopyViews(sheetItem, newSheet, errors);
                             if (IsCopyingSchedules) CopySchedules(sheetItem, newSheet, errors);
                             if (IsCopyingLegends) CopyLegends(sheetItem, newSheet, errors);
-                            if (IsCopyingAnnotations) CopyElements(sheetItem, newSheet, _doc.ToElementIds(sourceSheet.Id, BuiltInCategory.OST_GenericAnnotation), "аннотации", errors);
-                            if (IsCopyingTextNotes) CopyElements(sheetItem, newSheet, _doc.ToElementIds(sourceSheet.Id, BuiltInCategory.OST_TextNotes), "текст", errors);
-                            if (IsCopyingLines) CopyElements(sheetItem, newSheet, _doc.ToElementIds<CurveElement>(sourceSheet.Id), "линии", errors);
+                            if (IsCopyingAnnotations) CopyElements(sheetItem, newSheet, _doc.ToElementIds(sourceSheet.Id, BuiltInCategory.OST_GenericAnnotation), Strings.CopySheets_AnnotationsError, errors);
+                            if (IsCopyingTextNotes) CopyElements(sheetItem, newSheet, _doc.ToElementIds(sourceSheet.Id, BuiltInCategory.OST_TextNotes), Strings.CopySheets_TextError, errors);
+                            if (IsCopyingLines) CopyElements(sheetItem, newSheet, _doc.ToElementIds<CurveElement>(sourceSheet.Id), Strings.CopySheets_LinesError, errors);
 
                             newSheet.Name = NamePrefix + (sheetItem.NewCopyName.IsNullOrEmpty() ? newSheet.Name : sheetItem.NewCopyName) + NameSuffix;
 
@@ -190,7 +192,7 @@ namespace BIMPlugins.Sheets.WPF
             }
 
             if (errors.Count != 0)
-                ReportDialog.Show(errors, "Не всё удалось скопировать");
+                ReportDialog.Show(errors, Strings.CopySheets_NotAllCopied);
         }
 
         // The position goes before or after the number of the source sheet; "$" sets it apart until the sheets are renumbered.

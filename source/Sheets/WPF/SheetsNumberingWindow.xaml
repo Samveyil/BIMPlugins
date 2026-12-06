@@ -8,9 +8,10 @@
         xmlns:converters="clr-namespace:BIMPlugins.Windows.Converters;assembly=BIMPlugins.Windows"
         xmlns:classes="clr-namespace:BIMPlugins.Sheets.Classes"
         xmlns:local="clr-namespace:BIMPlugins.Sheets.WPF"
+        xmlns:loc="clr-namespace:BIMPlugins.Localization"
         d:DataContext="{d:DesignInstance local:SheetsNumberingVM}"
         mc:Ignorable="d"
-        Title="Нумератор листов" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Height="800" Width="1100">
+        Title="{x:Static loc:Strings.Numbering_Title}" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Height="800" Width="1100">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -25,7 +26,7 @@
             <!-- How many invisible characters there are at the end of a number: a crossed eye and the count. -->
             <DataTemplate x:Key="InvisibleCharsMark">
                 <Border Background="#E6E6E6" CornerRadius="3" Padding="3 0" Margin="3 0 0 0" VerticalAlignment="Center"
-                        ToolTip="Невидимых символов в конце номера">
+                        ToolTip="{x:Static loc:Strings.Numbering_InvisibleCharsTip}">
                     <StackPanel Orientation="Horizontal">
                         <materialDesign:PackIcon Kind="EyeOffOutline" Width="11" Height="11" VerticalAlignment="Center" Foreground="#555555"/>
                         <TextBlock Text="{Binding}" FontSize="10" Margin="2 0 0 0" VerticalAlignment="Center" Foreground="#555555"/>
@@ -76,7 +77,7 @@
 
         <GroupBox Margin="5" Padding="0">
             <GroupBox.Header>
-                <TextBlock Text="Листы" FontWeight="SemiBold" />
+                <TextBlock Text="{x:Static loc:Strings.Sheets}" FontWeight="SemiBold" />
             </GroupBox.Header>
 
             <!-- The button lies over the top right corner of the tree, as in the Revit Server windows. -->
@@ -157,7 +158,7 @@
 
                                 <TextBlock Text="(" Padding="0" VerticalAlignment="Center" FontSize="10"/>
                                 <Label Content="{Binding Number, Converter={StaticResource EscapeUnderscoreConverter}}" VerticalAlignment="Center" Padding="0" FontSize="10"
-                                       ToolTip="Исходный номер листа"/>
+                                       ToolTip="{x:Static loc:Strings.Numbering_SourceNumberTip}"/>
                                 <ContentControl Content="{Binding NumberInvisibleCount}" ContentTemplate="{StaticResource InvisibleCharsMark}"
                                                 Visibility="{Binding HasNumberInvisibleChars, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                                 <TextBlock Text=")" Padding="0" VerticalAlignment="Center" FontSize="10" Margin="0 0 5 0"/>
@@ -168,7 +169,7 @@
                                     <TextBlock Text="(" Padding="0" VerticalAlignment="Center" FontSize="12"/>
                                     <Label Content="{Binding NumberToParameter, Converter={StaticResource EscapeUnderscoreConverter}}"
                                            VerticalAlignment="Center" Padding="0" FontSize="12"
-                                           ToolTip="Номер листа в выбранный параметр"/>
+                                           ToolTip="{x:Static loc:Strings.Numbering_ParameterNumberTip}"/>
                                     <TextBlock Text=")" Padding="0" VerticalAlignment="Center" FontSize="12" Margin="0 0 5 0"/>
                                 </StackPanel>
 
@@ -183,7 +184,7 @@
                     </TreeView.Resources>
                 </TreeView>
                 <Button Width="25" Height="25" Padding="0" Margin="0 0 22 0" HorizontalAlignment="Right" VerticalAlignment="Top"
-                        Command="{Binding CollapseAllCommand}" Style="{StaticResource MaterialDesignFlatButton}" ToolTip="Свернуть все">
+                        Command="{Binding CollapseAllCommand}" Style="{StaticResource MaterialDesignFlatButton}" ToolTip="{x:Static loc:Strings.CollapseAll}">
                     <materialDesign:PackIcon Kind="ArrowCollapse" Width="25" Height="25" Foreground="Black"/>
                 </Button>
             </Grid>
@@ -192,7 +193,7 @@
         <StackPanel Grid.Column="1" Margin="5">
             <GroupBox IsEnabled="{Binding SelectedGroup, Converter={StaticResource NullableToBoolConverter}}" Padding="0">
                 <GroupBox.Header>
-                    <TextBlock Text="Настройки нумерации" FontWeight="SemiBold" />
+                    <TextBlock Text="{x:Static loc:Strings.Numbering_Settings}" FontWeight="SemiBold" />
                 </GroupBox.Header>
 
                 <StackPanel>
@@ -204,39 +205,39 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
-                        <TextBlock Text="Группа:" VerticalAlignment="Center" Margin="0 0 5 0"/>
-                        <TextBlock Grid.Column="1" Text="{Binding SelectedGroup.Path, TargetNullValue='выберите папку с листами'}" FontWeight="SemiBold"
+                        <TextBlock Text="{x:Static loc:Strings.Numbering_Group}" VerticalAlignment="Center" Margin="0 0 5 0"/>
+                        <TextBlock Grid.Column="1" Text="{Binding SelectedGroup.Path, TargetNullValue={x:Static loc:Strings.Numbering_SelectGroup}}" FontWeight="SemiBold"
                                    VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding SelectedGroup.Path}" Margin="0 0 10 0"/>
-                        <TextBlock Grid.Column="2" Text="Листы:" VerticalAlignment="Center" Margin="0 0 5 0"/>
+                        <TextBlock Grid.Column="2" Text="{x:Static loc:Strings.Numbering_Sheets}" VerticalAlignment="Center" Margin="0 0 5 0"/>
                         <ComboBox Grid.Column="3" ItemsSource="{Binding Scopes}" DisplayMemberPath="Text" SelectedValuePath="Value" SelectedValue="{Binding SelectedScope}"
                                   Style="{StaticResource MaterialDesignOutlinedComboBox}" Width="230" Padding="8 4"/>
                     </Grid>
 
                     <Separator Background="{StaticResource BIMPlugins.PrimaryBrush}"/>
 
-                    <RadioButton Content="Новые номера" Margin="5 5 0 0" Padding="2 0" GroupName="NumberingType" IsChecked="{Binding UserSettings}" />
+                    <RadioButton Content="{x:Static loc:Strings.Numbering_NewNumbers}" Margin="5 5 0 0" Padding="2 0" GroupName="NumberingType" IsChecked="{Binding UserSettings}" />
 
                     <StackPanel Orientation="Horizontal" IsEnabled="{Binding UserSettings, UpdateSourceTrigger=PropertyChanged}">
-                        <TextBox Margin="5 10" materialDesign:HintAssist.Hint="Префикс" materialDesign:TextFieldAssist.HasClearButton="True"
+                        <TextBox Margin="5 10" materialDesign:HintAssist.Hint="{x:Static loc:Strings.Numbering_Prefix}" materialDesign:TextFieldAssist.HasClearButton="True"
                                  Text="{Binding Prefix, UpdateSourceTrigger=PropertyChanged}" Width="60" materialDesign:HintAssist.IsFloating="True"/>
                         <TextBox Text="{Binding StartNumber, UpdateSourceTrigger=PropertyChanged}" Tag="{x:Static local:SheetsNumberingVM.StartNumberName}"
                                  Margin="5 10" Width="70" Height="25"
                                  Style="{StaticResource TextBoxWithButtons}" />
-                        <TextBox Margin="5 10" materialDesign:HintAssist.Hint="Суффикс" materialDesign:TextFieldAssist.HasClearButton="True"
+                        <TextBox Margin="5 10" materialDesign:HintAssist.Hint="{x:Static loc:Strings.Numbering_Suffix}" materialDesign:TextFieldAssist.HasClearButton="True"
                                  Text="{Binding Suffix, UpdateSourceTrigger=PropertyChanged}" Width="60" materialDesign:HintAssist.IsFloating="True"/>
                     </StackPanel>
 
                     <TextBlock TextWrapping="Wrap" Margin="5">
-                        <Run Text="Номер листа можно дополнить ведущими нулями. Для этого укажите минимальную длину строки, которая будет представлять номер."/>
+                        <Run Text="{x:Static loc:Strings.Numbering_LeadingZeros}"/>
                         <LineBreak/>
                         <LineBreak/>
-                        <Run Text="Например:" FontWeight="SemiBold"/>
+                        <Run Text="{x:Static loc:Strings.Numbering_Example}" FontWeight="SemiBold"/>
                         <LineBreak/>
-                        <Run Text="Если номер листа — 15, а заданная длина — 3, результат будет 015. Чтобы оставить номер без изменений, укажите длину 1."/>
+                        <Run Text="{x:Static loc:Strings.Numbering_ExampleText}"/>
                     </TextBlock>
                     
                     <StackPanel Orientation="Horizontal" IsEnabled="{Binding UserSettings}">
-                        <TextBlock Text="Длина номера листа:" Margin="5 0 5 5" VerticalAlignment="Center"/>
+                        <TextBlock Text="{x:Static loc:Strings.Numbering_NumberLength}" Margin="5 0 5 5" VerticalAlignment="Center"/>
                         <TextBox Text="{Binding NumberLength, UpdateSourceTrigger=PropertyChanged}" Tag="{x:Static local:SheetsNumberingVM.NumberLengthName}"
                                  Margin="5 0 5 5" Width="65" Height="25"
                                  Style="{StaticResource TextBoxWithButtons}"  HorizontalAlignment="Left"/>
@@ -244,7 +245,7 @@
 
                     <Separator Background="{StaticResource BIMPlugins.PrimaryBrush}"/>
 
-                    <RadioButton Content="Сдвинуть номера на шаг" Margin="5" Padding="2 0" GroupName="NumberingType" />
+                    <RadioButton Content="{x:Static loc:Strings.Numbering_Shift}" Margin="5" Padding="2 0" GroupName="NumberingType" />
 
                     <StackPanel Orientation="Horizontal" IsEnabled="{Binding UserSettings, Converter={StaticResource InvertBooleanConverter}}">
                         <ComboBox ItemsSource="{Binding WaysToChangeNumber}" DisplayMemberPath="Text" SelectedValuePath="Value" SelectedValue="{Binding SelectedWayToChangeNumber}"
@@ -256,14 +257,14 @@
 
                     <Separator Background="{StaticResource BIMPlugins.PrimaryBrush}"/>
 
-                    <CheckBox Content="Добавлять невидимые символы к повторяющимся номерам" Margin="5" Padding="2 0" IsChecked="{Binding AddInvisibleChars}"
-                              ToolTip="Если номер уже занят, к «Номеру листа» добавляются невидимые символы: 1, затем 1 + символ, 1 + два символа и т. д. В параметр они не записываются."/>
+                    <CheckBox Content="{x:Static loc:Strings.Numbering_AddInvisible}" Margin="5" Padding="2 0" IsChecked="{Binding AddInvisibleChars}"
+                              ToolTip="{x:Static loc:Strings.Numbering_AddInvisibleTip}"/>
 
                     <StackPanel Orientation="Horizontal">
-                        <CheckBox Content="Записать значение части номера в параметр" Margin="5" Padding="2 0" IsChecked="{Binding WriteNumberToParameter}"/>
+                        <CheckBox Content="{x:Static loc:Strings.Numbering_WriteToParameter}" Margin="5" Padding="2 0" IsChecked="{Binding WriteNumberToParameter}"/>
                         <ComboBox IsEnabled="{Binding WriteNumberToParameter}" Style="{StaticResource MaterialDesignOutlinedComboBox}" Padding="8 4"
                                   ItemsSource="{Binding Parameters}" SelectedItem="{Binding SelectedParameter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                  Margin="0 5 5 5" DisplayMemberPath="Definition.Name" materialDesign:HintAssist.Hint="Выберите параметр" materialDesign:HintAssist.IsFloating="False" Width="200"
+                                  Margin="0 5 5 5" DisplayMemberPath="Definition.Name" materialDesign:HintAssist.Hint="{x:Static loc:Strings.Numbering_SelectParameter}" materialDesign:HintAssist.IsFloating="False" Width="200"
                                   IsEditable="True" IsTextSearchEnabled="True" PreviewTextInput="ComboBox_PreviewTextInput" />
                     </StackPanel>
                 </StackPanel>
@@ -271,7 +272,7 @@
 
             <GroupBox Padding="5" Margin="0 10 0 0">
                 <GroupBox.Header>
-                    <TextBlock Text="Обозначения" FontWeight="SemiBold" />
+                    <TextBlock Text="{x:Static loc:Strings.Numbering_Legend}" FontWeight="SemiBold" />
                 </GroupBox.Header>
 
                 <Grid>
@@ -293,27 +294,27 @@
                         </Style>
                     </Grid.Resources>
 
-                    <TextBlock Text="(А-12)" FontSize="10"/>
-                    <TextBlock Grid.Column="1" Text="Исходный номер листа"/>
+                    <TextBlock Text="{x:Static loc:Strings.Numbering_LegendSourceSample}" FontSize="10"/>
+                    <TextBlock Grid.Column="1" Text="{x:Static loc:Strings.Numbering_LegendSource}"/>
 
                     <!-- Hidden with the values in the tree when the parameter is not written. -->
                     <TextBlock Grid.Row="1" Text="(12)" FontSize="12"
                                Visibility="{Binding WriteNumberToParameter, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-                    <TextBlock Grid.Row="1" Grid.Column="1" Text="Значение, записываемое в выбранный параметр"
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Static loc:Strings.Numbering_LegendParameter}"
                                Visibility="{Binding WriteNumberToParameter, Converter={StaticResource BooleanToVisibilityConverter}}"/>
 
-                    <TextBlock Grid.Row="2" Text="А-13" FontWeight="SemiBold"/>
-                    <TextBlock Grid.Row="2" Grid.Column="1" Text="Новый номер листа"/>
+                    <TextBlock Grid.Row="2" Text="{x:Static loc:Strings.Numbering_LegendNewSample}" FontWeight="SemiBold"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Static loc:Strings.Numbering_LegendNew}"/>
 
                     <ContentControl Grid.Row="3" Content="2" ContentTemplate="{StaticResource InvisibleCharsMark}" HorizontalAlignment="Left"/>
-                    <TextBlock Grid.Row="3" Grid.Column="1" Text="Сколько невидимых символов в конце номера"/>
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Static loc:Strings.Numbering_LegendInvisible}"/>
 
                     <materialDesign:PackIcon Grid.Row="4" Kind="AlertOctagonOutline" Width="18" Height="18" VerticalAlignment="Center" Foreground="Red"/>
-                    <TextBlock Grid.Row="4" Grid.Column="1" Text="Номер повторяется или занят"/>
+                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{x:Static loc:Strings.Numbering_LegendTaken}"/>
                 </Grid>
             </GroupBox>
 
-            <Button Content="Выполнить" Command="{Binding RunCommand}"  Style="{StaticResource MaterialDesignPaperButton}"
+            <Button Content="{x:Static loc:Strings.Run}" Command="{Binding RunCommand}"  Style="{StaticResource MaterialDesignPaperButton}"
                     Margin="0 10" VerticalAlignment="Bottom" IsEnabled="{Binding SelectedGroup, Converter={StaticResource NullableToBoolConverter}}" />
         </StackPanel>
     </Grid>

@@ -113,6 +113,11 @@
 		<Resource Include="Resources\whereIsView-32.png" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<!-- The Russian texts go into the add-in's own dll, not into a ru\ satellite folder: see Localization\Strings.cs. -->
+		<EmbeddedResource Update="Localization\Strings.ru.resx" WithCulture="false" />
+	</ItemGroup>
+
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
 	  <Exec Command="set SIGNTOOL_PATH=&quot;$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildProjectDirectory), $(MSBuildProjectName).sln))\cert\signtool.exe&quot;&#xD;&#xA;set CERT_PATH=&quot;$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildProjectDirectory), $(MSBuildProjectName).sln))\cert\BIMPluginsCert.pfx&quot;&#xD;&#xA;set CERT_PASSWORD=BIM&#xD;&#xA;&#xD;&#xA;echo &quot;$(Configuration)&quot; | findstr /i &quot;Debug&quot; &gt;nul&#xD;&#xA;if %25errorlevel%25 equ 0 (&#xD;&#xA;    echo Skipping sign because this is a Debug build&#xD;&#xA;) else (&#xD;&#xA;    %25SIGNTOOL_PATH%25 sign /fd SHA256 /f %25CERT_PATH%25 /p %25CERT_PASSWORD%25 &quot;$(MSBuildProjectDirectory)\$(OutputPath)\$(AssemblyName).dll&quot;&#xD;&#xA;)" />
 	</Target>

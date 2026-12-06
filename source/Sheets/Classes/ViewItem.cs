@@ -1,5 +1,6 @@
 ﻿using Autodesk.Revit.DB;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace BIMPlugins.Sheets.Classes
@@ -28,7 +29,7 @@ namespace BIMPlugins.Sheets.Classes
         {
             ScheduleSheetInstance = scheduleSheetInstance;
 
-            Name = "Спецификация: " + ScheduleSheetInstance.Name;
+            Name = Strings.Sheets_SchedulePrefix + ScheduleSheetInstance.Name;
             ViewType = ViewType.Schedule;
             CenterPoint = ScheduleSheetInstance.Point;
         }

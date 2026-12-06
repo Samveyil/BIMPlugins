@@ -3,6 +3,7 @@ using BIMPlugins.Bars;
 using BIMPlugins.Classes;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Sheets.Classes;
 using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -22,7 +23,7 @@ namespace BIMPlugins.Sheets.WPF
 
     public partial class SheetsNumberingVM : ObservableObject
     {
-        private const string Title = "Нумератор листов";
+        private static string Title => Strings.Numbering_Title;
 
         // The shared parameter "Номер листа" of ADSK, chosen by default to get the number written to.
         private static readonly Guid SheetNumberParameterGuid = new("b4e34c05-d510-468f-bd86-e753486c8add");
@@ -109,15 +110,15 @@ namespace BIMPlugins.Sheets.WPF
 
         public IReadOnlyList<Option<NumberChange>> WaysToChangeNumber { get; } =
         [
-            new(NumberChange.Increase, "Увеличить на"),
-            new(NumberChange.Decrease, "Уменьшить на")
+            new(NumberChange.Increase, Strings.Numbering_Increase),
+            new(NumberChange.Decrease, Strings.Numbering_Decrease)
         ];
 
         public IReadOnlyList<Option<NumberingScope>> Scopes { get; } =
         [
-            new(NumberingScope.Group, "Все листы группы"),
-            new(NumberingScope.Checked, "Только отмеченные"),
-            new(NumberingScope.FromChecked, "С первого отмеченного и ниже")
+            new(NumberingScope.Group, Strings.Numbering_ScopeGroup),
+            new(NumberingScope.Checked, Strings.Numbering_ScopeChecked),
+            new(NumberingScope.FromChecked, Strings.Numbering_ScopeFromChecked)
         ];
 
         public List<Parameter> Parameters { get; }
@@ -210,7 +211,7 @@ namespace BIMPlugins.Sheets.WPF
             var sheetItems = GetSheetsToNumber();
             if (sheetItems.Count == 0)
             {
-                MessageDialog.Show("Не отмечены листы для нумерации!", Title, icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.Numbering_NoneChecked, Title, icon: MessageIcon.Warning);
                 return;
             }
 
@@ -219,8 +220,7 @@ namespace BIMPlugins.Sheets.WPF
             if (takenNumbers.Count != 0)
             {
                 MessageDialog.Show(
-                    $"Номера повторяются или уже заняты листами других групп: {string.Join(", ", takenNumbers)}.\n" +
-                    "Включите «Добавлять невидимые символы к повторяющимся номерам», чтобы оставить эти номера.",
+                    string.Format(Strings.Numbering_NumbersTaken, string.Join(", ", takenNumbers), Strings.Numbering_AddInvisible),
                     Title, icon: MessageIcon.Warning);
                 return;
             }
@@ -237,7 +237,7 @@ namespace BIMPlugins.Sheets.WPF
 
                 using (RevitProgressBar revitProgressBar = new RevitProgressBar(true))
                 {
-                    revitProgressBar.Run("Нумерация листов...", sheetItems, sheetItem =>
+                    revitProgressBar.Run(Strings.Numbering_Progress, sheetItems, sheetItem =>
                     {
                         var sheet = sheetItem.Element;
                         sheet.get_Parameter(BuiltInParameter.SHEET_NUMBER).Set(sheetItem.NewNumber);
@@ -256,7 +256,7 @@ namespace BIMPlugins.Sheets.WPF
                 t.Commit();
             }
 
-            MessageDialog.Show("Листы успешно пронумерованы!", Title, icon: MessageIcon.Information);
+            MessageDialog.Show(Strings.Numbering_Done, Title, icon: MessageIcon.Information);
         }
 
         private bool CanRun() => SelectedGroup != null;

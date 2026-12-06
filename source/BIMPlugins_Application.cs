@@ -8,6 +8,7 @@ using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.Families;
 using BIMPlugins.Levels;
+using BIMPlugins.Localization;
 using BIMPlugins.Parameters;
 using BIMPlugins.Sheets;
 using BIMPlugins.UI;
@@ -20,6 +21,7 @@ using MaterialDesignThemes.Wpf;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Media;
@@ -43,6 +45,10 @@ namespace BIMPlugins
         public Result OnStartup(UIControlledApplication application)
         {
             _uiControlApp = application;
+
+            // The texts follow the language of Revit: Russian in a Russian Revit, English in any other.
+            Strings.IsRussian = application.ControlledApplication.Language == Autodesk.Revit.ApplicationServices.LanguageType.Russian;
+            BIMPlugins.Windows.Properties.Resources.Culture = new CultureInfo(Strings.IsRussian ? "ru" : "en");
 
             _uiControlApp.FindOrCreateRibbonTab(tabName);
             InitializeDlls();
@@ -137,22 +143,22 @@ namespace BIMPlugins
                 .SetToolTip("Позволяет открыть вид по его Id или по Id элемента, привязанному к этому виду, из буфера обмена");
 
             //Листы
-            RibbonPanel sheetsPanel = application.CreateRibbonPanel(tabName, "Листы");
-            sheetsPanel.CreatePushButton<WhereIsViewCmd, NotAvailableInFamilyEditor>("Где вид?").SetShowText(true)
+            RibbonPanel sheetsPanel = application.CreateRibbonPanel(tabName, Strings.Ribbon_SheetsPanel);
+            sheetsPanel.CreatePushButton<WhereIsViewCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_WhereIsView).SetShowText(true)
                 .SetLargeImage("whereIsView-32.png")
-                .SetToolTip("Позволяет быстро определять на каком листе располагается активный вид");
+                .SetToolTip(Strings.Ribbon_WhereIsViewTip);
 
             var sheetsPanelStackedItems = new PushButton[]
             {
-                sheetsPanel.CreatePushButton<CopySheetsCmd, NotAvailableInFamilyEditor>("Дубликатор листов").SetShowText(true)
+                sheetsPanel.CreatePushButton<CopySheetsCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_CopySheets).SetShowText(true)
                     .SetLargeImage("copySheets-32.png")
-                    .SetToolTip("Позволяет копировать листы с заданными настройками"),
-                sheetsPanel.CreatePushButton<SheetsNumberingCmd, NotAvailableInFamilyEditor>("Нумератор листов").SetShowText(true)
+                    .SetToolTip(Strings.Ribbon_CopySheetsTip),
+                sheetsPanel.CreatePushButton<SheetsNumberingCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_SheetsNumbering).SetShowText(true)
                     .SetLargeImage("renumberSheets-32.png")
-                    .SetToolTip("Позволяет производить перенумерацию листов в рамках одной группы листов"),
-                sheetsPanel.CreatePushButton<SpecificationScheduleCmd, NotAvailableInFamilyEditor>("Ведомость спецификаций").SetShowText(true)
+                    .SetToolTip(Strings.Ribbon_SheetsNumberingTip),
+                sheetsPanel.CreatePushButton<SpecificationScheduleCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_SpecificationSchedule).SetShowText(true)
                     .SetLargeImage("specification.tiff")
-                    .SetToolTip("Позволяет создать ведомость спецификаций в Revit"),
+                    .SetToolTip(Strings.Ribbon_SpecificationScheduleTip),
             };
             sheetsPanel.RowStackedItems(sheetsPanelStackedItems);
 
