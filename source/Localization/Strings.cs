@@ -19,9 +19,10 @@ namespace BIMPlugins.Localization
         /// <summary>Set at startup from the language of Revit.</summary>
         public static bool IsRussian { get; set; }
 
-        // A text missing in Russian is shown in English.
+        // A text missing in Russian is shown in English. Line breaks are a bare LF, as the ribbon wants them.
         private static string Get([CallerMemberName] string name = null) =>
-            (IsRussian ? Russian.GetString(name, CultureInfo.InvariantCulture) : null) ?? English.GetString(name, CultureInfo.InvariantCulture);
+            ((IsRussian ? Russian.GetString(name, CultureInfo.InvariantCulture) : null) ?? English.GetString(name, CultureInfo.InvariantCulture))
+                .Replace("\r\n", "\n");
 
         public static string Ribbon_SheetsPanel => Get();
         public static string Ribbon_WhereIsView => Get();
@@ -32,6 +33,63 @@ namespace BIMPlugins.Localization
         public static string Ribbon_SheetsNumberingTip => Get();
         public static string Ribbon_SpecificationSchedule => Get();
         public static string Ribbon_SpecificationScheduleTip => Get();
+        public static string Ribbon_CommonPanel => Get();
+        public static string Ribbon_WhoDid => Get();
+        public static string Ribbon_WhoDidTip => Get();
+        public static string Ribbon_Rotate => Get();
+        public static string Ribbon_RotateTip => Get();
+        public static string Ribbon_SuperFilter => Get();
+        public static string Ribbon_SuperFilterTip => Get();
+        public static string Ribbon_Sum => Get();
+        public static string Ribbon_SumTip => Get();
+        public static string Ribbon_Mirror => Get();
+        public static string Ribbon_MirrorTip => Get();
+        public static string Ribbon_ViewSettings => Get();
+        public static string Ribbon_ViewSettingsTip => Get();
+        public static string Ribbon_FaceArea => Get();
+        public static string Ribbon_FaceAreaTip => Get();
+        public static string Ribbon_FastSelect => Get();
+        public static string Ribbon_FastSelectTip => Get();
+        public static string Ribbon_ClashPanel => Get();
+        public static string Ribbon_ClashViewer => Get();
+        public static string Ribbon_ClashViewerTip => Get();
+        public static string Ribbon_ViewsPanel => Get();
+        public static string Ribbon_ColourFilter => Get();
+        public static string Ribbon_ColourFilterTip => Get();
+        public static string Ribbon_ImageFromLegend => Get();
+        public static string Ribbon_ImageFromLegendTip => Get();
+        public static string Ribbon_SectionBox => Get();
+        public static string Ribbon_SectionBoxTip => Get();
+        public static string Ribbon_CropBox => Get();
+        public static string Ribbon_CropBoxTip => Get();
+        public static string Ribbon_ActivateById => Get();
+        public static string Ribbon_ActivateByIdTip => Get();
+        public static string Ribbon_ParametersPanel => Get();
+        public static string Ribbon_SetParameterValue => Get();
+        public static string Ribbon_SetParameterValueTip => Get();
+        public static string Ribbon_CopyProperties => Get();
+        public static string Ribbon_CopyPropertiesTip => Get();
+        public static string Ribbon_Numerate => Get();
+        public static string Ribbon_NumerateTip => Get();
+        public static string Ribbon_LevelsPanel => Get();
+        public static string Ribbon_MoveLevel => Get();
+        public static string Ribbon_MoveLevelTip => Get();
+        public static string Ribbon_SetNewLevel => Get();
+        public static string Ribbon_SetNewLevelTip => Get();
+        public static string Ribbon_DocsPanel => Get();
+        public static string Ribbon_RSNInfo => Get();
+        public static string Ribbon_RSNInfoTip => Get();
+        public static string Ribbon_Relinquish => Get();
+        public static string Ribbon_RelinquishTip => Get();
+        public static string Ribbon_CloseDocs => Get();
+        public static string Ribbon_CloseDocsTip => Get();
+        public static string Ribbon_FamiliesPanel => Get();
+        public static string Ribbon_SaveFamily => Get();
+        public static string Ribbon_SaveFamilyTip => Get();
+        public static string Ribbon_BindParameters => Get();
+        public static string Ribbon_BindParametersTip => Get();
+        public static string Ribbon_FamilyChecker => Get();
+        public static string Ribbon_FamilyCheckerTip => Get();
         public static string Run => Get();
         public static string CollapseAll => Get();
         public static string Sheets => Get();

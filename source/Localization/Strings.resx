@@ -39,6 +39,194 @@
   <data name="Ribbon_SpecificationScheduleTip" xml:space="preserve">
     <value>Creates a schedule index in Revit</value>
   </data>
+  <data name="Ribbon_CommonPanel" xml:space="preserve">
+    <value>Utilities</value>
+  </data>
+  <data name="Ribbon_WhoDid" xml:space="preserve">
+    <value>Who Did
+This?</value>
+  </data>
+  <data name="Ribbon_WhoDidTip" xml:space="preserve">
+    <value>Shows the creator, the owner and the last editor of the selected element</value>
+  </data>
+  <data name="Ribbon_Rotate" xml:space="preserve">
+    <value>Rotate</value>
+  </data>
+  <data name="Ribbon_RotateTip" xml:space="preserve">
+    <value>Rotates elements around their own axis by the given angle</value>
+  </data>
+  <data name="Ribbon_SuperFilter" xml:space="preserve">
+    <value>Super Filter</value>
+  </data>
+  <data name="Ribbon_SuperFilterTip" xml:space="preserve">
+    <value>Filters elements by their parameters</value>
+  </data>
+  <data name="Ribbon_Sum" xml:space="preserve">
+    <value>Sum</value>
+  </data>
+  <data name="Ribbon_SumTip" xml:space="preserve">
+    <value>Sums parameter values</value>
+  </data>
+  <data name="Ribbon_Mirror" xml:space="preserve">
+    <value>Mirrored</value>
+  </data>
+  <data name="Ribbon_MirrorTip" xml:space="preserve">
+    <value>Finds mirrored families</value>
+  </data>
+  <data name="Ribbon_ViewSettings" xml:space="preserve">
+    <value>Visibility
+Settings</value>
+  </data>
+  <data name="Ribbon_ViewSettingsTip" xml:space="preserve">
+    <value>Sets the visibility of filters and worksets</value>
+  </data>
+  <data name="Ribbon_FaceArea" xml:space="preserve">
+    <value>Face
+Area</value>
+  </data>
+  <data name="Ribbon_FaceAreaTip" xml:space="preserve">
+    <value>Calculates the total area of the selected faces</value>
+  </data>
+  <data name="Ribbon_FastSelect" xml:space="preserve">
+    <value>Quick
+Select</value>
+  </data>
+  <data name="Ribbon_FastSelectTip" xml:space="preserve">
+    <value>Selects the elements of the same category or all the instances of one family</value>
+  </data>
+  <data name="Ribbon_ClashPanel" xml:space="preserve">
+    <value>Clashes</value>
+  </data>
+  <data name="Ribbon_ClashViewer" xml:space="preserve">
+    <value>Viewer</value>
+  </data>
+  <data name="Ribbon_ClashViewerTip" xml:space="preserve">
+    <value>Shows the clashes of a Navisworks report</value>
+  </data>
+  <data name="Ribbon_ViewsPanel" xml:space="preserve">
+    <value>Views</value>
+  </data>
+  <data name="Ribbon_ColourFilter" xml:space="preserve">
+    <value>Color
+Filters</value>
+  </data>
+  <data name="Ribbon_ColourFilterTip" xml:space="preserve">
+    <value>Creates color filters in the view by the values of the chosen parameter of the chosen categories</value>
+  </data>
+  <data name="Ribbon_ImageFromLegend" xml:space="preserve">
+    <value>Images
+from Legends</value>
+  </data>
+  <data name="Ribbon_ImageFromLegendTip" xml:space="preserve">
+    <value>Saves the images of legends in the project</value>
+  </data>
+  <data name="Ribbon_SectionBox" xml:space="preserve">
+    <value>Crop
+by Levels</value>
+  </data>
+  <data name="Ribbon_SectionBoxTip" xml:space="preserve">
+    <value>Crops a 3D view by the selected levels</value>
+  </data>
+  <data name="Ribbon_CropBox" xml:space="preserve">
+    <value>View
+Range</value>
+  </data>
+  <data name="Ribbon_CropBoxTip" xml:space="preserve">
+    <value>Shows the view ranges of views in color in 3D</value>
+  </data>
+  <data name="Ribbon_ActivateById" xml:space="preserve">
+    <value>Go
+to Id</value>
+  </data>
+  <data name="Ribbon_ActivateByIdTip" xml:space="preserve">
+    <value>Opens a view by its Id, or by the Id of an element on it, from the clipboard</value>
+  </data>
+  <data name="Ribbon_ParametersPanel" xml:space="preserve">
+    <value>Parameters</value>
+  </data>
+  <data name="Ribbon_SetParameterValue" xml:space="preserve">
+    <value>Parameter
+Filler</value>
+  </data>
+  <data name="Ribbon_SetParameterValueTip" xml:space="preserve">
+    <value>Fills a parameter of the selected elements by the chosen rule</value>
+  </data>
+  <data name="Ribbon_CopyProperties" xml:space="preserve">
+    <value>Copy
+Properties</value>
+  </data>
+  <data name="Ribbon_CopyPropertiesTip" xml:space="preserve">
+    <value>Copies the properties of one element to another</value>
+  </data>
+  <data name="Ribbon_Numerate" xml:space="preserve">
+    <value>Numbering</value>
+  </data>
+  <data name="Ribbon_NumerateTip" xml:space="preserve">
+    <value>Writes numbering to the chosen parameter of elements</value>
+  </data>
+  <data name="Ribbon_LevelsPanel" xml:space="preserve">
+    <value>Levels</value>
+  </data>
+  <data name="Ribbon_MoveLevel" xml:space="preserve">
+    <value>Move
+Level</value>
+  </data>
+  <data name="Ribbon_MoveLevelTip" xml:space="preserve">
+    <value>Moves a level to the required elevation without moving the elements of the model</value>
+  </data>
+  <data name="Ribbon_SetNewLevel" xml:space="preserve">
+    <value>Assign
+Level</value>
+  </data>
+  <data name="Ribbon_SetNewLevelTip" xml:space="preserve">
+    <value>Changes the level an element is hosted by</value>
+  </data>
+  <data name="Ribbon_DocsPanel" xml:space="preserve">
+    <value>Documents</value>
+  </data>
+  <data name="Ribbon_RSNInfo" xml:space="preserve">
+    <value>Find
+Project</value>
+  </data>
+  <data name="Ribbon_RSNInfoTip" xml:space="preserve">
+    <value>Finds and opens a file on Revit Server</value>
+  </data>
+  <data name="Ribbon_Relinquish" xml:space="preserve">
+    <value>Relinquish
+Elements</value>
+  </data>
+  <data name="Ribbon_RelinquishTip" xml:space="preserve">
+    <value>Relinquishes all the borrowed elements in projects</value>
+  </data>
+  <data name="Ribbon_CloseDocs" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Ribbon_CloseDocsTip" xml:space="preserve">
+    <value>Closes the background documents that a failed plugin left open in memory</value>
+  </data>
+  <data name="Ribbon_FamiliesPanel" xml:space="preserve">
+    <value>Families</value>
+  </data>
+  <data name="Ribbon_SaveFamily" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Ribbon_SaveFamilyTip" xml:space="preserve">
+    <value>Saves the family again without growing the file size</value>
+  </data>
+  <data name="Ribbon_BindParameters" xml:space="preserve">
+    <value>Bind
+Parameters</value>
+  </data>
+  <data name="Ribbon_BindParametersTip" xml:space="preserve">
+    <value>Binds the parameters of a host family and of a nested family</value>
+  </data>
+  <data name="Ribbon_FamilyChecker" xml:space="preserve">
+    <value>Check
+Family</value>
+  </data>
+  <data name="Ribbon_FamilyCheckerTip" xml:space="preserve">
+    <value>Checks how the family works when its parameters change</value>
+  </data>
   <data name="Run" xml:space="preserve">
     <value>Run</value>
   </data>

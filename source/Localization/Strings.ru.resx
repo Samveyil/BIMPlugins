@@ -39,6 +39,193 @@
   <data name="Ribbon_SpecificationScheduleTip" xml:space="preserve">
     <value>Позволяет создать ведомость спецификаций в Revit</value>
   </data>
+  <data name="Ribbon_CommonPanel" xml:space="preserve">
+    <value>Утилиты</value>
+  </data>
+  <data name="Ribbon_WhoDid" xml:space="preserve">
+    <value>Кто сделал
+это?</value>
+  </data>
+  <data name="Ribbon_WhoDidTip" xml:space="preserve">
+    <value>Позволяет узнать создателя, владельца и последнего редактора выбранного элемента</value>
+  </data>
+  <data name="Ribbon_Rotate" xml:space="preserve">
+    <value>Повернуть</value>
+  </data>
+  <data name="Ribbon_RotateTip" xml:space="preserve">
+    <value>Поворачивает элементы вокруг своей оси на заданный угол</value>
+  </data>
+  <data name="Ribbon_SuperFilter" xml:space="preserve">
+    <value>Суперфильтр</value>
+  </data>
+  <data name="Ribbon_SuperFilterTip" xml:space="preserve">
+    <value>Фильтр элементов по параметрам</value>
+  </data>
+  <data name="Ribbon_Sum" xml:space="preserve">
+    <value>Сумма</value>
+  </data>
+  <data name="Ribbon_SumTip" xml:space="preserve">
+    <value>Сумма параметров</value>
+  </data>
+  <data name="Ribbon_Mirror" xml:space="preserve">
+    <value>Зеркало</value>
+  </data>
+  <data name="Ribbon_MirrorTip" xml:space="preserve">
+    <value>Поиск отзеркаленных семейств</value>
+  </data>
+  <data name="Ribbon_ViewSettings" xml:space="preserve">
+    <value>Настройка
+видимости</value>
+  </data>
+  <data name="Ribbon_ViewSettingsTip" xml:space="preserve">
+    <value>Настроить видимость фильтров и рабочих наборов</value>
+  </data>
+  <data name="Ribbon_FaceArea" xml:space="preserve">
+    <value>Площадь
+граней</value>
+  </data>
+  <data name="Ribbon_FaceAreaTip" xml:space="preserve">
+    <value>Вычисляет суммарную площадь выбранных граней</value>
+  </data>
+  <data name="Ribbon_FastSelect" xml:space="preserve">
+    <value>Быстрый
+выбор</value>
+  </data>
+  <data name="Ribbon_FastSelectTip" xml:space="preserve">
+    <value>Позволяет выбрать элементы одинаковой категории или все экземпляры одного семейства</value>
+  </data>
+  <data name="Ribbon_ClashPanel" xml:space="preserve">
+    <value>Коллизии</value>
+  </data>
+  <data name="Ribbon_ClashViewer" xml:space="preserve">
+    <value>Просмотр</value>
+  </data>
+  <data name="Ribbon_ClashViewerTip" xml:space="preserve">
+    <value>Позволяет просматривать коллизии из отчета Navisworks</value>
+  </data>
+  <data name="Ribbon_ViewsPanel" xml:space="preserve">
+    <value>Виды</value>
+  </data>
+  <data name="Ribbon_ColourFilter" xml:space="preserve">
+    <value>Цветные
+фильтры</value>
+  </data>
+  <data name="Ribbon_ColourFilterTip" xml:space="preserve">
+    <value>Позволяет создавать цветные фильтры на виде по значениям выбранного параметра выбранных категорий</value>
+  </data>
+  <data name="Ribbon_ImageFromLegend" xml:space="preserve">
+    <value>Изображения
+из легенд</value>
+  </data>
+  <data name="Ribbon_ImageFromLegendTip" xml:space="preserve">
+    <value>Позволяет сохранить в проекте изображения из легенд</value>
+  </data>
+  <data name="Ribbon_SectionBox" xml:space="preserve">
+    <value>Обрезка
+по уровням</value>
+  </data>
+  <data name="Ribbon_SectionBoxTip" xml:space="preserve">
+    <value>Обрезка 3D-вида по выбранным уровням</value>
+  </data>
+  <data name="Ribbon_CropBox" xml:space="preserve">
+    <value>Секущий
+диапазон</value>
+  </data>
+  <data name="Ribbon_CropBoxTip" xml:space="preserve">
+    <value>Показ секущего диапазона видов в цвете на 3D</value>
+  </data>
+  <data name="Ribbon_ActivateById" xml:space="preserve">
+    <value>Перейти
+по Id</value>
+  </data>
+  <data name="Ribbon_ActivateByIdTip" xml:space="preserve">
+    <value>Позволяет открыть вид по его Id или по Id элемента, привязанному к этому виду, из буфера обмена</value>
+  </data>
+  <data name="Ribbon_ParametersPanel" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="Ribbon_SetParameterValue" xml:space="preserve">
+    <value>Заполнятор</value>
+  </data>
+  <data name="Ribbon_SetParameterValueTip" xml:space="preserve">
+    <value>Позволяет заполнить параметр у выбранных элементов по выбранной логике работы</value>
+  </data>
+  <data name="Ribbon_CopyProperties" xml:space="preserve">
+    <value>Копирование
+свойств</value>
+  </data>
+  <data name="Ribbon_CopyPropertiesTip" xml:space="preserve">
+    <value>Позволяет скопировать свойства с одного элемента на другой</value>
+  </data>
+  <data name="Ribbon_Numerate" xml:space="preserve">
+    <value>Нумерация</value>
+  </data>
+  <data name="Ribbon_NumerateTip" xml:space="preserve">
+    <value>Позволяет добавить нумерацию в указанный параметр элементов</value>
+  </data>
+  <data name="Ribbon_LevelsPanel" xml:space="preserve">
+    <value>Уровни</value>
+  </data>
+  <data name="Ribbon_MoveLevel" xml:space="preserve">
+    <value>Переместить
+уровень</value>
+  </data>
+  <data name="Ribbon_MoveLevelTip" xml:space="preserve">
+    <value>Позволяет переместить уровень на нужную отметку, не меняя положение элементов в модели</value>
+  </data>
+  <data name="Ribbon_SetNewLevel" xml:space="preserve">
+    <value>Назначить
+уровень</value>
+  </data>
+  <data name="Ribbon_SetNewLevelTip" xml:space="preserve">
+    <value>Позволяет изменить привязку элемента к уровню</value>
+  </data>
+  <data name="Ribbon_DocsPanel" xml:space="preserve">
+    <value>Документы</value>
+  </data>
+  <data name="Ribbon_RSNInfo" xml:space="preserve">
+    <value>Найти
+проект</value>
+  </data>
+  <data name="Ribbon_RSNInfoTip" xml:space="preserve">
+    <value>Позволяет найти и открыть файл с Revit Server</value>
+  </data>
+  <data name="Ribbon_Relinquish" xml:space="preserve">
+    <value>Освободить
+элементы</value>
+  </data>
+  <data name="Ribbon_RelinquishTip" xml:space="preserve">
+    <value>Позволяет освободить все забранные элементы в проектах</value>
+  </data>
+  <data name="Ribbon_CloseDocs" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Ribbon_CloseDocsTip" xml:space="preserve">
+    <value>При ошибке плагинов фоновые документы не закрываются и хранятся в памяти</value>
+  </data>
+  <data name="Ribbon_FamiliesPanel" xml:space="preserve">
+    <value>Семейства</value>
+  </data>
+  <data name="Ribbon_SaveFamily" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Ribbon_SaveFamilyTip" xml:space="preserve">
+    <value>Позволяет пересохранить семейство без увеличения размера файла</value>
+  </data>
+  <data name="Ribbon_BindParameters" xml:space="preserve">
+    <value>Связать
+параметры</value>
+  </data>
+  <data name="Ribbon_BindParametersTip" xml:space="preserve">
+    <value>Позволяет связать параметры между родительским и вложенным семействами</value>
+  </data>
+  <data name="Ribbon_FamilyChecker" xml:space="preserve">
+    <value>Проверить
+семейство</value>
+  </data>
+  <data name="Ribbon_FamilyCheckerTip" xml:space="preserve">
+    <value>Позволяет проверить работу семейства при изменении параметров</value>
+  </data>
   <data name="Run" xml:space="preserve">
     <value>Выполнить</value>
   </data>

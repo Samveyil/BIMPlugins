@@ -63,38 +63,38 @@ namespace BIMPlugins
             }
 
             //Утилиты
-            RibbonPanel commonPanel = application.CreateRibbonPanel(tabName, "Утилиты");
+            RibbonPanel commonPanel = application.CreateRibbonPanel(tabName, Strings.Ribbon_CommonPanel);
 
-            var whoDidButton = commonPanel.CreatePushButton<WhoDidCmd, NotAvailableInFamilyEditor>("Кто сделал\nэто?").SetShowText()
+            var whoDidButton = commonPanel.CreatePushButton<WhoDidCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_WhoDid).SetShowText()
                 .SetLargeImage("angry-32.png")
-                .SetToolTip("Позволяет узнать создателя, владельца и последнего редактора выбранного элемента");
+                .SetToolTip(Strings.Ribbon_WhoDidTip);
 
             var projectPanelLargeStackedItems = new PushButton[]
             {
                 whoDidButton,
-                commonPanel.CreatePushButton<RotateElementsCmd, NotAvailableInFamilyEditor>("Повернуть").SetShowText()
+                commonPanel.CreatePushButton<RotateElementsCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_Rotate).SetShowText()
                     .SetLargeImage("rotate-32.png")
-                    .SetToolTip("Поворачивает элементы вокруг своей оси на заданный угол"),
-                commonPanel.CreatePushButton<SuperFilterCmd, NotAvailableInFamilyEditor>("Суперфильтр").SetShowText()
+                    .SetToolTip(Strings.Ribbon_RotateTip),
+                commonPanel.CreatePushButton<SuperFilterCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_SuperFilter).SetShowText()
                     .SetLargeImage("superFilter.tiff")
-                    .SetToolTip("Фильтр элементов по параметрам"),
-                commonPanel.CreatePushButton<SumCmd, NotAvailableInFamilyEditor>("Сумма").SetShowText()
+                    .SetToolTip(Strings.Ribbon_SuperFilterTip),
+                commonPanel.CreatePushButton<SumCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_Sum).SetShowText()
                     .SetLargeImage("calculator-32.png")
-                    .SetToolTip("Сумма параметров"),
+                    .SetToolTip(Strings.Ribbon_SumTip),
             };
             commonPanel.RowLargeStackedItems(projectPanelLargeStackedItems);
 
             var projectPanelStackedItems = new PushButton[]
             {
-                commonPanel.CreatePushButton<MirrorCmd, NotAvailableInFamilyEditor>("Зеркало").SetShowText()
+                commonPanel.CreatePushButton<MirrorCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_Mirror).SetShowText()
                     .SetLargeImage("mirror-32.png")
-                    .SetToolTip("Поиск отзеркаленных семейств"),
-                commonPanel.CreatePushButton<ViewSettingsCmd, NotAvailableInFamilyEditor>("Настройка\nвидимости").SetShowText()
+                    .SetToolTip(Strings.Ribbon_MirrorTip),
+                commonPanel.CreatePushButton<ViewSettingsCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_ViewSettings).SetShowText()
                     .SetLargeImage("bulb-32.png")
-                    .SetToolTip("Настроить видимость фильтров и рабочих наборов"),
-                commonPanel.CreatePushButton<GetFaceAreaCmd, NotAvailableInFamilyEditor>("Площадь\nграней").SetShowText()
+                    .SetToolTip(Strings.Ribbon_ViewSettingsTip),
+                commonPanel.CreatePushButton<GetFaceAreaCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_FaceArea).SetShowText()
                     .SetLargeImage("areaSum-32.png")
-                    .SetToolTip("Вычисляет суммарную площадь выбранных граней")
+                    .SetToolTip(Strings.Ribbon_FaceAreaTip)
             };
             commonPanel.RowStackedItems(projectPanelStackedItems);
 
@@ -105,9 +105,9 @@ namespace BIMPlugins
             _whoDidButton.ShowText = true;
             _whoDidButton.Orientation = System.Windows.Controls.Orientation.Vertical;
             
-            _fastSelectButton = tempPanel.CreatePushButton<FastSelectCmd, NotAvailableInFamilyEditor>("Быстрый\nвыбор")
+            _fastSelectButton = tempPanel.CreatePushButton<FastSelectCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_FastSelect)
                 .SetLargeImage("fastSelect-32.png")
-                .SetToolTip("Позволяет выбрать элементы одиннаковой категории или все экземпляры одного семейства")
+                .SetToolTip(Strings.Ribbon_FastSelectTip)
                 .ToAWRibbonItem<Autodesk.Windows.RibbonButton>();
 
             tempPanel.Remove();
@@ -119,28 +119,28 @@ namespace BIMPlugins
             modifyTab.Panels.CollectionChanged += new NotifyCollectionChangedEventHandler(OnCollectionChanged);
 
             //Коллизии
-            RibbonPanel nwcPanel = application.CreateRibbonPanel(tabName, "Коллизии");
-            nwcPanel.CreatePushButton<ClashViewerCmd, AlwaysAvailable>("Просмотр").SetShowText(true)
+            RibbonPanel nwcPanel = application.CreateRibbonPanel(tabName, Strings.Ribbon_ClashPanel);
+            nwcPanel.CreatePushButton<ClashViewerCmd, AlwaysAvailable>(Strings.Ribbon_ClashViewer).SetShowText(true)
                 .SetLargeImage("clashManager.tiff")
-                .SetToolTip("Позволяет просматривать коллизии из отчета Navisworks");
+                .SetToolTip(Strings.Ribbon_ClashViewerTip);
 
             //Виды
-            RibbonPanel viewsPanel = application.CreateRibbonPanel(tabName, "Виды");
-            viewsPanel.CreatePushButton<ColourFilterCmd, NotAvailableInFamilyEditor>("Цветные\nфильтры").SetShowText(true)
+            RibbonPanel viewsPanel = application.CreateRibbonPanel(tabName, Strings.Ribbon_ViewsPanel);
+            viewsPanel.CreatePushButton<ColourFilterCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_ColourFilter).SetShowText(true)
                 .SetLargeImage("colorFilter.tiff")
-                .SetToolTip("Позволяет создавать цветные фильтры на виде по значениям выбранного параметра выбранных категорий");
-            viewsPanel.CreatePushButton<ImageFromLegendCmd, NotAvailableInFamilyEditor>("Изображения\nиз легенд").SetShowText(true)
+                .SetToolTip(Strings.Ribbon_ColourFilterTip);
+            viewsPanel.CreatePushButton<ImageFromLegendCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_ImageFromLegend).SetShowText(true)
                 .SetLargeImage("imageFromLegend-32.png")
-                .SetToolTip("Позволяет сохранить в проекте изображения из легенд");
-            viewsPanel.CreatePushButton<SectionBoxCmd, NotAvailableInFamilyEditor>("Обрезка\nпо уровням").SetShowText(true)
+                .SetToolTip(Strings.Ribbon_ImageFromLegendTip);
+            viewsPanel.CreatePushButton<SectionBoxCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_SectionBox).SetShowText(true)
                 .SetLargeImage(@"/BIMPlugins.Windows;component/Resources/sectionBox-32.png")
-                .SetToolTip("Обрезка 3D-вида по выбранным уровням");
-            viewsPanel.CreatePushButton<CropBoxOn3DCmd, NotAvailableInFamilyEditor>("Секущий\nдиапазон").SetShowText(true)
+                .SetToolTip(Strings.Ribbon_SectionBoxTip);
+            viewsPanel.CreatePushButton<CropBoxOn3DCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_CropBox).SetShowText(true)
                 .SetLargeImage("cropBox-32.png")
-                .SetToolTip("Показ секущего диапазона видов в цвете на 3D");
-            viewsPanel.CreatePushButton<ActivateByIdCmd, NotAvailableInFamilyEditor>("Перейти\nпо Id").SetShowText(true)
+                .SetToolTip(Strings.Ribbon_CropBoxTip);
+            viewsPanel.CreatePushButton<ActivateByIdCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_ActivateById).SetShowText(true)
                 .SetLargeImage("getSheetById.tiff")
-                .SetToolTip("Позволяет открыть вид по его Id или по Id элемента, привязанному к этому виду, из буфера обмена");
+                .SetToolTip(Strings.Ribbon_ActivateByIdTip);
 
             //Листы
             RibbonPanel sheetsPanel = application.CreateRibbonPanel(tabName, Strings.Ribbon_SheetsPanel);
@@ -163,31 +163,31 @@ namespace BIMPlugins
             sheetsPanel.RowStackedItems(sheetsPanelStackedItems);
 
             //Параметры
-            RibbonPanel parametersPanel = application.CreateRibbonPanel(tabName, "Параметры");
-            parametersPanel.CreatePushButton<SetParameterValueCmd, NotAvailableInFamilyEditor>("Заполнятор").SetShowText(true)
+            RibbonPanel parametersPanel = application.CreateRibbonPanel(tabName, Strings.Ribbon_ParametersPanel);
+            parametersPanel.CreatePushButton<SetParameterValueCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_SetParameterValue).SetShowText(true)
                 .SetLargeImage("setParameterValue.tiff")
-                .SetToolTip("Позволяет заполнить параметр у выбранных элементов по выбранной логике работы");
-            parametersPanel.CreatePushButton<CopyPropertiesCmd, NotAvailableInFamilyEditor>("Копирование\nсвойств").SetShowText(true)
+                .SetToolTip(Strings.Ribbon_SetParameterValueTip);
+            parametersPanel.CreatePushButton<CopyPropertiesCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_CopyProperties).SetShowText(true)
                 .SetLargeImage("copyProperties.tiff")
-                .SetToolTip("Позволяет скопировать свойства с одного элемента на другой");
-            parametersPanel.CreatePushButton<NumerateCmd, NotAvailableInFamilyEditor>("Нумерация").SetShowText(true)
+                .SetToolTip(Strings.Ribbon_CopyPropertiesTip);
+            parametersPanel.CreatePushButton<NumerateCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_Numerate).SetShowText(true)
                 .SetLargeImage("numerate.tiff")
-                .SetToolTip("Позволяет добавить нумерацию в указанный параметр элементов");
+                .SetToolTip(Strings.Ribbon_NumerateTip);
 
             //Уровни
-            RibbonPanel levelPanel = application.CreateRibbonPanel(tabName, "Уровни");
-            levelPanel.CreatePushButton<MoveLevelCmd, NotAvailableInFamilyEditor>("Переместить\nуровень").SetShowText(true)
+            RibbonPanel levelPanel = application.CreateRibbonPanel(tabName, Strings.Ribbon_LevelsPanel);
+            levelPanel.CreatePushButton<MoveLevelCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_MoveLevel).SetShowText(true)
                 .SetLargeImage("moveLevel.tiff")
-                .SetToolTip("Позволяет переместить уровень на нужную отметку, не меняя положение элементов в модели");
-            levelPanel.CreatePushButton<SetNewLevelCmd, NotAvailableInFamilyEditor>("Назначить\nуровень").SetShowText(true)
+                .SetToolTip(Strings.Ribbon_MoveLevelTip);
+            levelPanel.CreatePushButton<SetNewLevelCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_SetNewLevel).SetShowText(true)
                 .SetLargeImage("setNewLevel.tiff")
-                .SetToolTip("Позволяет изменить привязку элемента к уровню");
+                .SetToolTip(Strings.Ribbon_SetNewLevelTip);
 
             //Документы
-            RibbonPanel docsPanel = application.CreateRibbonPanel(tabName, "Документы");
-            docsPanel.CreatePushButton<RSNInfoCmd, AlwaysAvailable>("Найти\nпроект").SetShowText(true)
+            RibbonPanel docsPanel = application.CreateRibbonPanel(tabName, Strings.Ribbon_DocsPanel);
+            docsPanel.CreatePushButton<RSNInfoCmd, AlwaysAvailable>(Strings.Ribbon_RSNInfo).SetShowText(true)
                 .SetLargeImage("serverInfo.tiff")
-                .SetToolTip("Позволяет найти и открыть файл с Revit Server");
+                .SetToolTip(Strings.Ribbon_RSNInfoTip);
 
             // The Revit Server windows read the structure from the servers of RSN.ini of each version; servers written here
             // are used for their version instead, for example ["2024"] = ["srv4", "extrevit3"].
@@ -195,24 +195,24 @@ namespace BIMPlugins
             {
             };
 
-            docsPanel.CreatePushButton<RelinquishCmd, AlwaysAvailable>("Освободить\nэлементы").SetShowText(true)
+            docsPanel.CreatePushButton<RelinquishCmd, AlwaysAvailable>(Strings.Ribbon_Relinquish).SetShowText(true)
                 .SetLargeImage("relinquish.tiff")
-                .SetToolTip("Позволяет освободить все забранные элементы в проектах");
-            docsPanel.CreatePushButton<CloseDocsCmd, AlwaysAvailable>("Закрыть").SetShowText(true)
+                .SetToolTip(Strings.Ribbon_RelinquishTip);
+            docsPanel.CreatePushButton<CloseDocsCmd, AlwaysAvailable>(Strings.Ribbon_CloseDocs).SetShowText(true)
                 .SetLargeImage("closeDocks.tiff")
-                .SetToolTip("При ошибке плагинов фоновые документы не закрываются и хранятся в памяти");
+                .SetToolTip(Strings.Ribbon_CloseDocsTip);
 
             //Семейства
-            RibbonPanel familyPanel = application.CreateRibbonPanel(tabName, "Семейства");
-            familyPanel.CreatePushButton<SaveFamilyCmd, AvailableInFamilyEditor>("Сохранить").SetShowText(true)
+            RibbonPanel familyPanel = application.CreateRibbonPanel(tabName, Strings.Ribbon_FamiliesPanel);
+            familyPanel.CreatePushButton<SaveFamilyCmd, AvailableInFamilyEditor>(Strings.Ribbon_SaveFamily).SetShowText(true)
                 .SetLargeImage("saveFamily.tiff")
-                .SetToolTip("Позволяет пересохранить семейство без увеличения размера файла");
-            familyPanel.CreatePushButton<BindParametersCmd, AvailableInFamilyEditor>("Связать\nпараметры").SetShowText(true)
+                .SetToolTip(Strings.Ribbon_SaveFamilyTip);
+            familyPanel.CreatePushButton<BindParametersCmd, AvailableInFamilyEditor>(Strings.Ribbon_BindParameters).SetShowText(true)
                 .SetLargeImage("bindFamilies.tiff")
-                .SetToolTip("Позволяет связать параметры между родительским и вложенным семействами");
-            familyPanel.CreatePushButton<FamilyCheckerCmd, NotAvailableInFamilyEditor>("Проверить\nсемейство").SetShowText(true)
+                .SetToolTip(Strings.Ribbon_BindParametersTip);
+            familyPanel.CreatePushButton<FamilyCheckerCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_FamilyChecker).SetShowText(true)
                 .SetLargeImage("checkFamily.tiff")
-                .SetToolTip("Позволяет проверить работу семейства при изменении параметров");
+                .SetToolTip(Strings.Ribbon_FamilyCheckerTip);
 
             return Result.Succeeded;
         }
