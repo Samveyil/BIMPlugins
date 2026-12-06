@@ -1,6 +1,7 @@
 ﻿using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using Autodesk.Revit.UI.Events;
+using BIMPlugins.Docs.Classes;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.Windows;
@@ -9,11 +10,14 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Xml.Linq;
 
 namespace BIMPlugins
 {
+    /// <summary>
+    /// Runs what another Revit asked for when it started this one: "/openDocs" opens projects,
+    /// "/relinquish" relinquishes elements under another user name and closes Revit.
+    /// </summary>
     public class AutoRun_Application : IExternalApplication
     {
         private UIControlledApplication _uiControlApp;
@@ -30,143 +34,145 @@ namespace BIMPlugins
             _uiControlApp = application;
             _versionNumber = _uiApp.Application.VersionNumber;
 
-            string command = Environment.GetCommandLineArgs().FirstOrDefault(arg => arg.StartsWith("/"));
-
-            switch (command)
+            switch (Environment.GetCommandLineArgs().FirstOrDefault(arg => arg.StartsWith("/")))
             {
                 case "/openDocs":
-                    _uiControlApp.Idling += new EventHandler<IdlingEventArgs>(OpenDocs);
-                    break;
-                case "/relinquish":
-                    _uiControlApp.Idling += new EventHandler<IdlingEventArgs>(Relinquish);
+                    _uiControlApp.Idling += OpenDocs;
                     break;
 
-                default:
+                case "/relinquish":
+                    _uiControlApp.Idling += Relinquish;
                     break;
             }
 
             return Result.Succeeded;
         }
 
+        // The files of this version in the file the other Revit wrote; null if there are none.
+        private XElement ReadVersion(string settingsFile) => File.Exists(settingsFile)
+            ? XDocument.Load(settingsFile).Descendants("version").FirstOrDefault(v => v.Attribute("name")?.Value == _versionNumber)
+            : null;
+
         private void OpenDocs(object sender, IdlingEventArgs e)
         {
-            _uiApp.DialogBoxShowing += new EventHandler<DialogBoxShowingEventArgs>(PartitionsDialogBoxHide);
+            _uiControlApp.Idling -= OpenDocs;
+            _uiApp.DialogBoxShowing += RevitSessions.HidePartitionsDialog;
 
             try
             {
-                var setFile = @$"{Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)}\BIMPlugins\openDocs.xml";
-                if (File.Exists(setFile))
+                var settingsFile = RevitSessions.OpenDocsFile;
+                var xVersion = ReadVersion(settingsFile);
+                if (xVersion == null)
                 {
-                    var xDoc = XDocument.Load(setFile);
-                    var isDetached = xDoc.Descendants("settings").FirstOrDefault().Attribute("isDetached").Value == "true";
-
-                    // A file that cannot be opened does not stop the others; why it failed is shown at the end.
-                    var errors = new List<string>();
-                    foreach (var xFile in xDoc.Descendants("version").FirstOrDefault(v => v.Attribute("name").Value == _versionNumber).Elements())
-                    {
-                        var mPath = ModelPathUtils.ConvertUserVisiblePathToModelPath(xFile.Attribute("path").Value);
-
-                        string error;
-                        var uiDoc = isDetached
-                            ? mPath.OpenAndActivateDetachedDocument(out error)
-                            : mPath.OpenAndActivateLocalDocument(out error);
-
-                        if (uiDoc == null)
-                            errors.Add(error);
-                    }
-
-                    if (errors.Count != 0)
-                        ReportDialog.Show(errors, "Не удалось открыть");
+                    MessageDialog.Show($"Нет проектов для открытия в Revit {_versionNumber}.", "Найти проект", icon: MessageIcon.Warning);
+                    return;
                 }
+
+                var isDetached = xVersion.Document.Descendants("settings").FirstOrDefault()?.Attribute("isDetached")?.Value == "true";
+
+                // A file that cannot be opened does not stop the others; why it failed is shown at the end.
+                var errors = new List<string>();
+                foreach (var xFile in xVersion.Elements("filePath"))
+                {
+                    var mPath = ModelPathUtils.ConvertUserVisiblePathToModelPath(xFile.Attribute("path").Value);
+
+                    string error;
+                    var uiDoc = isDetached
+                        ? mPath.OpenAndActivateDetachedDocument(out error)
+                        : mPath.OpenAndActivateLocalDocument(out error);
+
+                    if (uiDoc == null)
+                        errors.Add(error);
+                }
+
+                if (errors.Count != 0)
+                    ReportDialog.Show(errors, "Не удалось открыть");
             }
             catch (Exception ex)
             {
-                MessageDialog.Show(ex.Message + "\n\n" + ex.StackTrace);
+                MessageDialog.Show(ex.Message, "Найти проект", icon: MessageIcon.Error);
             }
             finally
             {
-                _uiApp.DialogBoxShowing -= new EventHandler<DialogBoxShowingEventArgs>(PartitionsDialogBoxHide);
-                _uiControlApp.Idling -= new EventHandler<IdlingEventArgs>(OpenDocs);
+                _uiApp.DialogBoxShowing -= RevitSessions.HidePartitionsDialog;
             }
         }
 
         private void Relinquish(object sender, IdlingEventArgs e)
         {
-            var setFile = @$"{Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)}\BIMPlugins\relinquish.xml";
-            if (File.Exists(setFile))
-            {
-                var xDoc = XDocument.Load(setFile);
+            _uiControlApp.Idling -= Relinquish;
 
-                var toShow = new List<string>();
-                foreach (var xFile in xDoc.Descendants("version").FirstOrDefault(v => v.Attribute("name").Value == _versionNumber).Elements())
+            XElement xVersion;
+            try
+            {
+                xVersion = ReadVersion(RevitSessions.RelinquishFile);
+            }
+            catch (Exception ex)
+            {
+                MessageDialog.Show(ex.Message, "Освобождение элементов", icon: MessageIcon.Error);
+                return;
+            }
+
+            if (xVersion == null)
+            {
+                MessageDialog.Show($"Нет проектов для освобождения элементов в Revit {_versionNumber}.", "Освобождение элементов", icon: MessageIcon.Warning);
+                return;
+            }
+
+            var username = RevitAPI.Application.Username;
+            var toShow = new List<string>();
+            try
+            {
+                // A project that fails does not stop the others.
+                foreach (var xFile in xVersion.Elements("filePath"))
                 {
                     var filePath = xFile.Attribute("path").Value;
-
-                    var mPath = ModelPathUtils.ConvertUserVisiblePathToModelPath(filePath);
-                    var doc = mPath.OpenLocalDocument(out var error);
-                    if (doc == null)
+                    try
                     {
-                        toShow.Add(error);
-                        continue;
+                        toShow.Add(RelinquishProject(filePath, username));
                     }
-
-                    var elements = WorksharingUtils.RelinquishOwnership(doc, new RelinquishOptions(true), null);
-                    if (elements.GetRelinquishedWorksets().Count != 0 || elements.GetRelinquishedElements().Count != 0)
-                        toShow.Add($"{RevitAPI.Application.Username} - элементы освобождены!");
-                    else
+                    catch (Exception ex)
                     {
-                        doc.SynchronizeWithCentral("Освобождение элементов за пользователя");
-                        toShow.Add($"{RevitAPI.Application.Username} - элементы освобождены при помощи синхронизации!");
+                        toShow.Add($"{Path.GetFileName(filePath)}: {ex.Message}");
                     }
-
-                    if (doc.Close(false))
-                        toShow.Add($"{Path.GetFileName(filePath)} закрыт.\n");
-                }
-
-                RechangeBackUsername();
-
-                ReportDialog.Show(toShow, "Освобождение элементов");
-
-                int intRevitProcID = Process.GetCurrentProcess().Id;
-                Process prs = Process.GetProcessById(intRevitProcID);
-                prs.Kill();
-            }
-
-            _uiControlApp.Idling -= new EventHandler<IdlingEventArgs>(Relinquish);
-        }
-        private void RechangeBackUsername()
-        {
-            string path = $@"C:\Users\{Environment.UserName}\AppData\Roaming\Autodesk\Revit\Autodesk Revit {_versionNumber}\Revit.ini";
-
-            Encoding encoding = GetEncoding(path);
-
-            var lines = File.ReadAllLines(path, encoding);
-
-            string projectPath = string.Empty;
-            for (int i = 0; i < lines.Length; i++)
-            {
-                if (lines[i].StartsWith("Username="))
-                {
-                    lines[i] = $"Username={Environment.UserName}";
-                    break;
                 }
             }
-
-            File.WriteAllLines(path, lines, encoding);
-        }
-        private Encoding GetEncoding(string filePath)
-        {
-            using (var reader = new StreamReader(filePath, true))
+            finally
             {
-                reader.Peek();
-                return reader.CurrentEncoding;
+                // The name this Revit had before goes back whatever happened, so that it does not keep working under another name.
+                var previousUsername = xVersion.Attribute("previousUsername")?.Value ?? Environment.UserName;
+                if (!RevitSessions.WriteUsername(_versionNumber, previousUsername, out var error))
+                    toShow.Add(error);
             }
+
+            ReportDialog.Show(toShow, "Освобождение элементов");
+
+            // This Revit was started only to relinquish: it closes without asking about the projects.
+            Process.GetCurrentProcess().Kill();
         }
 
-        private void PartitionsDialogBoxHide(object sender, DialogBoxShowingEventArgs e)
+        private static string RelinquishProject(string filePath, string username)
         {
-            if (e.DialogId.Contains("Dialog_Revit_Partitions"))
-                e.OverrideResult((int)System.Windows.Forms.DialogResult.Yes);
+            var fileName = Path.GetFileName(filePath);
+
+            var doc = ModelPathUtils.ConvertUserVisiblePathToModelPath(filePath).OpenLocalDocument(out var error);
+            if (doc == null)
+                return error;
+
+            string result;
+            var relinquished = WorksharingUtils.RelinquishOwnership(doc, new RelinquishOptions(true), null);
+            if (relinquished.GetRelinquishedWorksets().Count != 0 || relinquished.GetRelinquishedElements().Count != 0)
+            {
+                result = $"{fileName}: элементы пользователя {username} освобождены";
+            }
+            else
+            {
+                doc.SynchronizeWithCentral("Освобождение элементов за пользователя");
+                result = $"{fileName}: элементы пользователя {username} освобождены синхронизацией";
+            }
+
+            doc.Close(false);
+            return result;
         }
     }
 }

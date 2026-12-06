@@ -2,15 +2,15 @@
 
 namespace BIMPlugins.Docs.WPF
 {
-    /// <summary>
-    /// Логика взаимодействия для RelinquishWindow.xaml
-    /// </summary>
     public partial class RelinquishWindow : Window
     {
-        public RelinquishWindow(RelinquishVM vm)
+        public RelinquishWindow()
         {
             InitializeComponent();
+
+            var vm = new RelinquishVM();
             DataContext = vm;
+            vm.CloseRequest += (s, e) => Close();
         }
     }
 }

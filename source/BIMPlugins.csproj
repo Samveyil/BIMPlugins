@@ -76,6 +76,11 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<!-- HttpClient for the Revit Server REST API: a part of .NET Framework that a project does not reference by default. -->
+		<Reference Include="System.Net.Http" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<Resource Include="Resources\angry-32.png" />
 		<Resource Include="Resources\areaSum-32.png" />
 		<Resource Include="Resources\bindFamilies.tiff" />

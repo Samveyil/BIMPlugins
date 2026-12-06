@@ -1,151 +1,118 @@
-﻿using BIMPlugins.ExtStorage;
+﻿using BIMPlugins.Docs.Classes;
+using BIMPlugins.ExtStorage;
+using BIMPlugins.Windows;
 using BIMPlugins.Windows.RevitServer;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Win32;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
-using System.IO;
 using System.Linq;
-using System.Text;
 using System.Xml.Linq;
 
 namespace BIMPlugins.Docs.WPF
 {
     public partial class RelinquishVM : ObservableObject
     {
-        [ObservableProperty] private string _username = RevitAPI.Application.Username;
-        [ObservableProperty] private ObservableCollection<RelinquishFile> _files = [];
+        private const string Title = "Освободить элементы";
+
+        [ObservableProperty][NotifyCanExecuteChangedFor(nameof(RunCommand))] private string _username = RevitAPI.Application.Username;
+
+        public ObservableCollection<RelinquishFile> Files { get; } = [];
+
+        public RelinquishVM()
+        {
+            Files.CollectionChanged += (s, e) => RunCommand.NotifyCanExecuteChanged();
+        }
 
         [RelayCommand]
         private void ChooseFromExplorer()
         {
-            var version = RevitAPI.Application.VersionNumber;
-
-            var openFileDialog = new OpenFileDialog();
-            openFileDialog.Multiselect = true;
-            openFileDialog.DefaultExt = ".rvt";
-            openFileDialog.Filter = "Проекты Revit|*.rvt";
-            openFileDialog.Title = "Выберите проект Revit";
-
-            if (openFileDialog.ShowDialog() == true)
+            var openFileDialog = new OpenFileDialog
             {
-                foreach (var file in openFileDialog.FileNames)
-                {
-                    var fileItem = new RelinquishFile(file, version);
+                Multiselect = true,
+                DefaultExt = ".rvt",
+                Filter = "Проекты Revit|*.rvt",
+                Title = "Выберите проект Revit"
+            };
 
-                    if (!Files.Contains(fileItem))
-                        Files.Add(fileItem);
-                }
-            }
+            if (openFileDialog.ShowDialog() != true)
+                return;
+
+            var version = RevitAPI.Application.VersionNumber;
+            foreach (var file in openFileDialog.FileNames)
+                AddFile(new RelinquishFile(file, version));
         }
 
         [RelayCommand]
         private void ChooseFromRSN()
         {
             var files = RSN.SelectFiles();
-            if (files == null) return;
+            if (files == null)
+                return;
 
             foreach (var file in files)
-            {
-                var fileItem = new RelinquishFile(file.Path, file.Version);
+                AddFile(new RelinquishFile(file.Path, file.Version));
+        }
 
-                if (!Files.Contains(fileItem))
-                    Files.Add(fileItem);
-            }
+        private void AddFile(RelinquishFile file)
+        {
+            if (!Files.Contains(file))
+                Files.Add(file);
         }
 
         [RelayCommand]
         private void RemoveProject(RelinquishFile fileItem) => Files.Remove(fileItem);
 
-        [RelayCommand]
+        [RelayCommand(CanExecute = nameof(CanRun))]
         private void Run()
         {
             RaiseCloseRequest();
 
-            var setFile = @$"{Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)}\BIMPlugins\relinquish.xml";
+            var errors = new List<string>();
 
-            var groupedFiles = Files
-                .GroupBy(f => f.Version)
-                .OrderBy(g => g.Key)
-                .ToList();
+            // Each version of Revit works under the chosen name until it has relinquished; the name it had before is kept
+            // in the file, and the other Revit gives it back at the end.
+            var previousUsernames = new Dictionary<string, string>();
+            var xVersions = new List<XElement>();
 
-            var xDoc = new XDocument(
-                new XElement("revitFiles",
-                    from versionGroup in groupedFiles
-                    select new XElement("version",
-                        new XAttribute("name", versionGroup.Key),
-                        from file in versionGroup
-                        select new XElement("filePath",
-                            new XAttribute("path", file.FilePath)
-                        )
-                    )
-                )
-            );
-            xDoc.Save(setFile);
-
-            foreach (var versionGroup in groupedFiles)
+            foreach (var versionGroup in Files.GroupBy(f => f.Version).OrderBy(g => g.Key))
             {
-                ChangeUsername(versionGroup.Key);
+                var version = versionGroup.Key;
+                var previousUsername = RevitSessions.ReadUsername(version);
 
-                string revitPath = @$"C:\Program Files\Autodesk\Revit {versionGroup.Key}\Revit.exe";
-                string arguments = "/relinquish";
-
-                var startInfo = new ProcessStartInfo
+                if (!RevitSessions.WriteUsername(version, Username, out var error))
                 {
-                    FileName = revitPath,
-                    Arguments = arguments,
-                    UseShellExecute = false,
-                };
-
-                Process.Start(startInfo);
-            }
-        }
-
-        private void ChangeUsername(string version)
-        {
-            string path = $@"C:\Users\{Environment.UserName}\AppData\Roaming\Autodesk\Revit\Autodesk Revit {version}\Revit.ini";
-
-            Encoding encoding = GetEncoding(path);
-
-            var lines = File.ReadAllLines(path, encoding).ToList();
-
-            int usernameIndex = lines.FindIndex(line =>
-                line.TrimStart().StartsWith(
-                    "Username=",
-                    StringComparison.OrdinalIgnoreCase));
-
-            if (usernameIndex >= 0)
-            {
-                lines[usernameIndex] = $"Username={Username}";
-            }
-            else
-            {
-                int frequencyIndex = lines.FindIndex(line =>
-                    line.TrimStart().StartsWith(
-                        "WorksharingDisplayFrequency=",
-                        StringComparison.OrdinalIgnoreCase));
-
-                if (frequencyIndex < 0)
-                {
-                    throw new InvalidOperationException(
-                        "WorksharingDisplayFrequency was not found in Revit.ini.");
+                    errors.Add(error);
+                    continue;
                 }
 
-                lines.Insert(frequencyIndex + 1, $"Username={Username}");
+                previousUsernames[version] = previousUsername;
+                xVersions.Add(new XElement("version",
+                    new XAttribute("name", version),
+                    new XAttribute("previousUsername", previousUsername ?? Environment.UserName),
+                    versionGroup.Select(f => new XElement("filePath", new XAttribute("path", f.FilePath)))));
             }
 
-            File.WriteAllLines(path, lines, encoding);
-        }
-        private Encoding GetEncoding(string filePath)
-        {
-            using (var reader = new StreamReader(filePath, true))
+            new XDocument(new XElement("revitFiles", xVersions)).Save(RevitSessions.RelinquishFile);
+
+            foreach (var version in previousUsernames.Keys)
             {
-                reader.Peek();
-                return reader.CurrentEncoding;
+                if (RevitSessions.TryStart(version, "/relinquish", out var error))
+                    continue;
+
+                errors.Add(error);
+
+                // That Revit will not run, so its name goes back at once.
+                RevitSessions.WriteUsername(version, previousUsernames[version] ?? Environment.UserName, out _);
             }
+
+            if (errors.Count != 0)
+                ReportDialog.Show(errors, Title);
         }
+
+        private bool CanRun() => Files.Count != 0 && !string.IsNullOrWhiteSpace(Username);
 
         public event EventHandler CloseRequest;
         public void RaiseCloseRequest()

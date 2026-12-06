@@ -1,14 +1,12 @@
 ﻿using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
-using Autodesk.Revit.UI.Events;
+using BIMPlugins.Docs.Classes;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.Windows;
 using BIMPlugins.Windows.RevitServer;
-using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Xml.Linq;
 
@@ -18,72 +16,54 @@ namespace BIMPlugins.Docs
     [Regeneration(RegenerationOption.Manual)]
     public class RSNInfoCmd : IExternalCommand
     {
+        private const string Title = "Найти проект";
+
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
             var files = RSN.SelectFiles();
             if (files == null || files.Count == 0)
                 return Result.Cancelled;
 
-            var isDetached = MessageDialog.Show("Отсоединить модель?", buttons: MessageButtons.YesNo, icon: MessageIcon.Question) == MessageResult.Yes;
-
-            var setFile = @$"{Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)}\BIMPlugins\openDocs.xml";
+            var isDetached = MessageDialog.Show("Отсоединить модель?", Title, MessageButtons.YesNo, MessageIcon.Question) == MessageResult.Yes;
 
             var groupedFiles = files
                 .GroupBy(f => f.Version)
                 .OrderBy(g => g.Key)
                 .ToList();
 
-            bool openInSameSession = false;
+            var uiApp = RevitAPI.UIApplication;
 
-            var sameVersionGroup = groupedFiles.FirstOrDefault(g => g.Key == RevitAPI.Application.VersionNumber);
-            if (sameVersionGroup != null)
+            // The projects of this version may open here instead of in another Revit.
+            var sameVersionGroup = groupedFiles.FirstOrDefault(g => g.Key == uiApp.Application.VersionNumber);
+            if (sameVersionGroup != null
+                && MessageDialog.Show("Открыть в текущем сеансе?", Title, MessageButtons.YesNo, MessageIcon.Question) == MessageResult.Yes)
+                groupedFiles.Remove(sameVersionGroup);
+            else
+                sameVersionGroup = null;
+
+            // A file that cannot be opened and a Revit that cannot be started do not stop the others; they are told at the end.
+            var errors = new List<string>();
+
+            if (groupedFiles.Count != 0)
             {
-                if (MessageDialog.Show("Открыть в текущем сеансе?", buttons: MessageButtons.YesNo, icon: MessageIcon.Question) == MessageResult.Yes)
+                new XDocument(
+                    new XElement("revitFiles",
+                        groupedFiles.Select(versionGroup => new XElement("version",
+                            new XAttribute("name", versionGroup.Key),
+                            versionGroup.Select(file => new XElement("filePath", new XAttribute("path", file.Path))))),
+                        new XElement("settings", new XAttribute("isDetached", isDetached))))
+                    .Save(RevitSessions.OpenDocsFile);
+
+                foreach (var versionGroup in groupedFiles)
                 {
-                    groupedFiles.Remove(sameVersionGroup);
-                    openInSameSession = true;
+                    if (!RevitSessions.TryStart(versionGroup.Key, "/openDocs", out var error))
+                        errors.Add(error);
                 }
             }
 
-            var xDoc = new XDocument(
-                new XElement("revitFiles",
-                    from versionGroup in groupedFiles
-                    select new XElement("version",
-                        new XAttribute("name", versionGroup.Key),
-                        from file in versionGroup
-                        select new XElement("filePath",
-                            new XAttribute("path", file.Path)
-                        )
-                    ),
-                    new XElement("settings",
-                        new XAttribute("isDetached", isDetached)
-                    )
-                )
-            );
-            xDoc.Save(setFile);
-
-            foreach (var versionGroup in groupedFiles)
+            if (sameVersionGroup != null)
             {
-                string revitPath = @$"C:\Program Files\Autodesk\Revit {versionGroup.Key}\Revit.exe";
-                string arguments = "/openDocs";
-
-                var startInfo = new ProcessStartInfo
-                {
-                    FileName = revitPath,
-                    Arguments = arguments,
-                    UseShellExecute = false,
-                };
-
-                Process.Start(startInfo);
-            }
-
-            if (openInSameSession)
-            {
-                var uiApp = RevitAPI.UIApplication;
-                uiApp.DialogBoxShowing += new EventHandler<DialogBoxShowingEventArgs>(PartitionsDialogBoxHide);
-
-                // A file that cannot be opened does not stop the others; why it failed is shown at the end.
-                var errors = new List<string>();
+                uiApp.DialogBoxShowing += RevitSessions.HidePartitionsDialog;
                 try
                 {
                     foreach (var file in sameVersionGroup)
@@ -101,20 +81,14 @@ namespace BIMPlugins.Docs
                 }
                 finally
                 {
-                    uiApp.DialogBoxShowing -= new EventHandler<DialogBoxShowingEventArgs>(PartitionsDialogBoxHide);
+                    uiApp.DialogBoxShowing -= RevitSessions.HidePartitionsDialog;
                 }
-
-                if (errors.Count != 0)
-                    ReportDialog.Show(errors, "Не удалось открыть");
             }
 
-            return Result.Succeeded;
-        }
+            if (errors.Count != 0)
+                ReportDialog.Show(errors, "Не удалось открыть");
 
-        private void PartitionsDialogBoxHide(object sender, DialogBoxShowingEventArgs e)
-        {
-            if (e.DialogId.Contains("Dialog_Revit_Partitions"))
-                e.OverrideResult((int)System.Windows.Forms.DialogResult.Yes);
+            return Result.Succeeded;
         }
     }
 }
