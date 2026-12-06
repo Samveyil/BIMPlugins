@@ -1,18 +1,22 @@
 ﻿using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
+using BIMPlugins.Bars;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.Windows;
 using BIMPlugins.Windows.RevitServer;
-using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Threading.Tasks;
+using System.Xml;
 using System.Xml.Linq;
 
 namespace BIMPlugins.Docs
@@ -41,6 +45,20 @@ namespace BIMPlugins.Docs
 
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
+            // Whatever goes wrong is told; it must not reach Revit, which closes on an exception it does not expect.
+            try
+            {
+                return MakeStructure();
+            }
+            catch (Exception ex)
+            {
+                MessageDialog.Show($"Структура не создана: {ex.Message}", Title, icon: MessageIcon.Error);
+                return Result.Failed;
+            }
+        }
+
+        private static Result MakeStructure()
+        {
             var serversByVersion = GetServers();
             if (serversByVersion.Count == 0)
             {
@@ -48,31 +66,45 @@ namespace BIMPlugins.Docs
                 return Result.Cancelled;
             }
 
-            // Different servers are read at the same time, the versions of one server one after another: .NET Framework keeps
-            // two connections to a server, and requests waiting for them would run out of time in the queue.
-            // The work runs off the Revit thread, so that waiting for it cannot lock up.
-            var client = new RevitServerClient(RevitAPI.Application.Username);
-            var serverTasks = serversByVersion
+            var servers = serversByVersion
                 .SelectMany(v => v.Value.Select((server, order) => (Version: v.Key, Server: server, Order: order)))
-                .GroupBy(s => s.Server, StringComparer.OrdinalIgnoreCase)
-                .Select(async sameServer =>
-                {
-                    var serverResults = new List<(string Version, int Order, RevitServerClient.ServerResult Result)>();
-                    foreach (var (version, server, order) in sameServer)
-                        serverResults.Add((version, order, await client.ReadServer(version, server).ConfigureAwait(false)));
-
-                    return serverResults;
-                });
-
-            var results = Task.Run(() => Task.WhenAll(serverTasks))
-                .GetAwaiter()
-                .GetResult()
-                .SelectMany(r => r)
                 .ToList();
+
+            // All the servers are read at the same time, off the Revit thread; the client keeps a few requests to each server at once.
+            using var cancellation = new CancellationTokenSource();
+            var client = new RevitServerClient(RevitAPI.Application.Username, cancellation.Token);
+            var reading = Task.Run(() => Task.WhenAll(servers.Select(s => client.ReadServer(s.Version, s.Server))));
+
+            // The Revit thread shows how far the reading is: the folders read of those found so far.
+            using (var progressBar = new RevitProgressBar(hasCancelButton: true) { InitializeMilliseconds = 0 })
+            {
+                while (!reading.Wait(50))
+                {
+                    progressBar
+                        .SetCurrentOperation($"Чтение Revit Server: папок {client.FoldersRead} из {client.FoldersFound}, моделей {client.ModelsFound}")
+                        .SetMaximumValue(Math.Max(client.FoldersFound, 1))
+                        .SetCurrentValue(client.FoldersRead)
+                        .Increment(0);
+
+                    if (progressBar.IsCancelling())
+                        cancellation.Cancel();
+                }
+            }
+
+            // A part of the servers would make the pickers lose the rest: the file stays as it was.
+            if (cancellation.IsCancellationRequested)
+            {
+                MessageDialog.Show("Создание структуры отменено, файл структуры не изменён.", Title, icon: MessageIcon.Information);
+                return Result.Cancelled;
+            }
+
+            var results = reading.GetAwaiter().GetResult();
+
+            var read = servers.Zip(results, (s, result) => (s.Version, s.Order, Result: result)).ToList();
 
             // The servers of each version keep the order of RSN.ini.
             var root = new XElement("RevitServer",
-                results
+                read
                     .Where(r => r.Result.Node != null)
                     .GroupBy(r => r.Version)
                     .OrderBy(g => g.Key)
@@ -83,15 +115,15 @@ namespace BIMPlugins.Docs
             Directory.CreateDirectory(Path.GetDirectoryName(structureFile));
             new XDocument(root).Save(structureFile);
 
-            var serverCount = results.Count(r => r.Result.Node != null);
-            var unavailable = results
+            var serverCount = read.Count(r => r.Result.Node != null);
+            var notRead = read
                 .OrderBy(r => r.Version)
                 .ThenBy(r => r.Order)
-                .SelectMany(r => r.Result.Errors.Select(error => $"Revit {r.Version}, {r.Result.Server}{error}"))
+                .SelectMany(r => r.Result.Errors.OrderBy(e => e).Select(error => $"Revit {r.Version}, {r.Result.Server}{error}"))
                 .ToList();
 
-            if (unavailable.Count != 0)
-                ReportDialog.Show(unavailable.Prepend($"Структура сохранена, серверов: {serverCount}. Не прочитаны:"), Title);
+            if (notRead.Count != 0)
+                ReportDialog.Show(notRead.Prepend($"Структура сохранена, серверов: {serverCount}. Не прочитаны:"), Title);
             else
                 MessageDialog.Show($"Структура сохранена, серверов: {serverCount}.", Title, icon: MessageIcon.Information);
 
@@ -133,13 +165,35 @@ namespace BIMPlugins.Docs
     /// <summary>
     /// Reads the folders and models of a Revit Server through its REST API, as the "Open" dialog of Revit does.
     /// </summary>
-    internal sealed class RevitServerClient(string username)
+    internal sealed class RevitServerClient(string username, CancellationToken cancellation)
     {
-        // One request may take a while on a large folder; a server that does not answer at all fails after it.
+        private int _foldersFound;
+        private int _foldersRead;
+        private int _modelsFound;
+
+        /// <summary>The folders to read, the servers themselves among them, found so far.</summary>
+        public int FoldersFound => Volatile.Read(ref _foldersFound);
+
+        /// <summary>The folders read, whether or not they could be.</summary>
+        public int FoldersRead => Volatile.Read(ref _foldersRead);
+
+        /// <summary>The models found so far.</summary>
+        public int ModelsFound => Volatile.Read(ref _modelsFound);
+
+        // A request may take a while on a large folder; a server that does not answer at all fails after it.
+        // The time counts from sending: a request waiting for its turn to a server is not timed.
         private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(60) };
+
+        // Requests to one server at once: enough to read a large server quickly, few enough not to load it.
+        private const int RequestsPerServer = 6;
 
         // A request that failed is sent once more before the folder is given up.
         private const int Attempts = 2;
+
+        // Deeper folders are not read: a server that answered a path with another folder would otherwise be read endlessly.
+        private const int MaxDepth = 20;
+
+        private readonly ConcurrentDictionary<string, SemaphoreSlim> _serverTurns = new(StringComparer.OrdinalIgnoreCase);
 
         /// <summary>
         /// The server as an element of the structure, null if it could not be read at all;
@@ -154,8 +208,12 @@ namespace BIMPlugins.Docs
 
         public async Task<ServerResult> ReadServer(string version, string server)
         {
+            // .NET Framework keeps two connections to a server unless told otherwise.
+            ServicePointManager.FindServicePoint(new Uri($"http://{server}/")).ConnectionLimit = RequestsPerServer;
+
             var errors = new List<string>();
-            var node = new XElement("server", new XAttribute("name", server));
+            var node = new XElement("server", new XAttribute("name", XmlSafe(server)));
+            Interlocked.Increment(ref _foldersFound);
 
             // The server is in the structure if at least its list of projects was read.
             var isRead = await AddContents(version, server, [], node, errors).ConfigureAwait(false);
@@ -163,19 +221,32 @@ namespace BIMPlugins.Docs
         }
 
         // The folders of the top level are projects. Revit Server keeps each model as "Name.rvt"; names starting with "_" are left out.
-        // A folder that cannot be read is told and left empty; the others are read on. False if this folder could not be read.
+        // A folder that cannot be read is told and left empty, and the others are read on. False if this folder could not be read.
         private async Task<bool> AddContents(string version, string server, List<string> path, XElement parent, List<string> errors)
         {
             JObject contents;
             try
             {
+                if (path.Count > MaxDepth)
+                    throw new InvalidOperationException("слишком глубокая вложенность папок");
+
                 contents = await GetContents(version, server, path).ConfigureAwait(false);
             }
-            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException or InvalidOperationException)
+            catch (Exception ex)
             {
-                var why = ex is TaskCanceledException ? "сервер не ответил" : ex.GetBaseException().Message;
-                errors.Add(path.Count == 0 ? $": {why}" : $", |{string.Join("|", path)}: {why}");
+                // A cancelled reading is not an error of the folder.
+                if (!cancellation.IsCancellationRequested)
+                {
+                    var why = ex is TaskCanceledException ? "сервер не ответил" : ex.GetBaseException().Message;
+                    lock (errors)
+                        errors.Add(path.Count == 0 ? $": {why}" : $", |{string.Join("|", path)}: {why}");
+                }
+
                 return false;
+            }
+            finally
+            {
+                Interlocked.Increment(ref _foldersRead);
             }
 
             // An empty folder is not asked for its contents: the server tells it has none.
@@ -184,21 +255,29 @@ namespace BIMPlugins.Docs
             var models = (contents["Models"] as JArray ?? [])
                 .Select(m => (Name: (string)m["Name"], IsModel: true, HasContents: false));
 
-            foreach (var (name, isModel, hasContents) in folders.Concat(models).Where(i => !i.Name.StartsWith("_")).OrderBy(i => i.Name))
+            // The elements are added in order first; the folders are filled at the same time after.
+            var subfolders = new List<(XElement Folder, string Name)>();
+            foreach (var (name, isModel, hasContents) in folders.Concat(models)
+                .Where(i => !string.IsNullOrEmpty(i.Name) && !i.Name.StartsWith("_"))
+                .OrderBy(i => i.Name))
             {
                 if (isModel)
                 {
-                    parent.Add(new XElement("file", new XAttribute("name", name)));
+                    parent.Add(new XElement("file", new XAttribute("name", XmlSafe(name))));
+                    Interlocked.Increment(ref _modelsFound);
                     continue;
                 }
 
-                var folder = new XElement(path.Count == 0 ? "project" : "folder", new XAttribute("name", name));
-                if (hasContents)
-                    await AddContents(version, server, [.. path, name], folder, errors).ConfigureAwait(false);
-
+                var folder = new XElement(path.Count == 0 ? "project" : "folder", new XAttribute("name", XmlSafe(name)));
                 parent.Add(folder);
+
+                if (hasContents)
+                    subfolders.Add((folder, name));
             }
 
+            Interlocked.Add(ref _foldersFound, subfolders.Count);
+
+            await Task.WhenAll(subfolders.Select(s => AddContents(version, server, [.. path, s.Name], s.Folder, errors))).ConfigureAwait(false);
             return true;
         }
 
@@ -208,24 +287,36 @@ namespace BIMPlugins.Docs
             var restPath = "|" + string.Join("|", path.Select(Uri.EscapeDataString));
             var url = $"http://{server}/RevitServerAdminRESTService{version}/AdminRESTService.svc/{restPath}/contents";
 
-            for (var attempt = 1; ; attempt++)
+            var turn = _serverTurns.GetOrAdd(server, _ => new SemaphoreSlim(RequestsPerServer));
+            await turn.WaitAsync(cancellation).ConfigureAwait(false);
+            try
             {
-                try
+                for (var attempt = 1; ; attempt++)
                 {
-                    using var request = new HttpRequestMessage(HttpMethod.Get, url);
-                    request.Headers.Add("User-Name", username);
-                    request.Headers.Add("User-Machine-Name", Environment.MachineName);
-                    request.Headers.Add("Operation-GUID", Guid.NewGuid().ToString());
+                    try
+                    {
+                        using var request = new HttpRequestMessage(HttpMethod.Get, url);
+                        request.Headers.Add("User-Name", username);
+                        request.Headers.Add("User-Machine-Name", Environment.MachineName);
+                        request.Headers.Add("Operation-GUID", Guid.NewGuid().ToString());
 
-                    using var response = await Http.SendAsync(request).ConfigureAwait(false);
-                    response.EnsureSuccessStatusCode();
+                        using var response = await Http.SendAsync(request, cancellation).ConfigureAwait(false);
+                        response.EnsureSuccessStatusCode();
 
-                    return JObject.Parse(await response.Content.ReadAsStringAsync().ConfigureAwait(false));
-                }
-                catch (Exception ex) when (attempt < Attempts && ex is HttpRequestException or TaskCanceledException)
-                {
+                        return JObject.Parse(await response.Content.ReadAsStringAsync().ConfigureAwait(false));
+                    }
+                    catch (Exception ex) when (attempt < Attempts && !cancellation.IsCancellationRequested && ex is HttpRequestException or TaskCanceledException)
+                    {
+                    }
                 }
             }
+            finally
+            {
+                turn.Release();
+            }
         }
+
+        // A name without the characters XML cannot hold, so that saving the structure cannot fail on one odd name.
+        private static string XmlSafe(string name) => new(name.Where(XmlConvert.IsXmlChar).ToArray());
     }
 }
