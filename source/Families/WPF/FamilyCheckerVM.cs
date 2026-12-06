@@ -4,6 +4,7 @@ using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.ExtStorage.Extensions.UtilsExtensions;
 using BIMPlugins.Families.Classes;
+using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
@@ -11,90 +12,141 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
-using System.Text.RegularExpressions;
 
 namespace BIMPlugins.Families.WPF
 {
     public partial class FamilyCheckerVM : ObservableObject
     {
-        [ObservableProperty] private static ObservableCollection<ParameterItem> _parameters;
-        [ObservableProperty] private static ObservableCollection<ParameterItem> _selectedItems = [];
+        [ObservableProperty] private ObservableCollection<ParameterItem> _selectedItems = [];
 
         [ObservableProperty] private int _testsCount = 15;
+        [ObservableProperty] private int _generatedCount = 15;
         [ObservableProperty] private int _testIndex = 1;
         [ObservableProperty] private bool _isGenerated = false;
+        [ObservableProperty] private string _errorText;
 
         private readonly Document _doc;
         private readonly FamilyInstance _famInst;
-        private readonly XYZ _startPoint;
-        private readonly XYZ _dir;
 
-        private ExternalEvent ExEvent { get; }
-        private List<ParametersTestSet> ParametersTests { get; set; } = [];
+        // The line of a line-based family as it was placed: "Длина" moves its end.
+        private readonly Line _line;
 
+        private readonly ExternalEvent _exEvent;
+        private readonly List<Dictionary<string, object>> _tests = [];
+
+        // Opens the family for editing to read its parameters and lookup tables; the family must be editable.
         public FamilyCheckerVM(FamilyInstance famInst)
         {
-            _doc = RevitAPI.Document;
+            _doc = famInst.Document;
             _famInst = famInst;
+            _line = famInst.ToLine();
+            _exEvent = RevitAPI.CreateExtEvent(this, vm => vm.SetParameters());
 
-            if (_famInst.Location is LocationCurve locationCurve)
+            var famDoc = _doc.EditFamily(famInst.Symbol.Family);
+            try
             {
-                var curve = locationCurve.Curve as Line;
-                _startPoint = curve.GetEndPoint(0);
-                _dir = curve.Direction.Normalize();
+                var famParameters = famDoc.FamilyManager.GetParameters();
+
+                Parameters = new(famParameters
+                    .Where(p => (p.StorageType == StorageType.Integer || p.StorageType == StorageType.Double) && !p.IsDeterminedByFormula && p.Formula.IsNullOrEmpty())
+                    .Select(p => new ParameterItem(p))
+                    .OrderBy(p => p.Group));
+
+                ReadSizeTables(famDoc, famParameters);
             }
-
-            ExEvent = RevitAPI.CreateExtEvent(this, vm => vm.SetParameters());
-
-            var famDoc = _doc.EditFamily(_famInst.Symbol.Family);
-            var famManager = famDoc.FamilyManager;
-            var tableManager = FamilySizeTableManager.GetFamilySizeTableManager(famDoc, new ElementId(BuiltInParameter.RBS_LOOKUP_TABLE_NAME));
-
-            var famParameters = famManager.GetParameters();
-
-            Parameters = new(famParameters
-                .Where(p => (p.StorageType == StorageType.Integer || p.StorageType == StorageType.Double) && !p.IsDeterminedByFormula && p.Formula.IsNullOrEmpty())
-                .Select(p => new ParameterItem(p))
-                .OrderBy(p => p.Group)
-                .ToList()
-            );
-
-            var orderedParameters = famParameters
-                .OrderByDescending(p => p.Definition.Name.Length)
-                .ToList();
-
-            foreach (var parameter in famParameters.Where(p => !p.Formula.IsNullOrEmpty() && p.Formula.Contains("size_lookup")))
+            finally
             {
-                var formula = GetSizeLookupFormula(parameter.Formula);
-                var splitFormuls = formula.Split(',');
+                famDoc.Close(false);
+            }
+        }
 
-                foreach (var famParam in GetUsedParameters(formula, orderedParameters))
+        public ObservableCollection<ParameterItem> Parameters { get; }
+
+        // The parameters looked up by size_lookup(table, column, default, lookup1, lookup2, ...) take the table mode:
+        // lookup N is column N of the table, column 0 being the row names.
+        private void ReadSizeTables(Document famDoc, IList<FamilyParameter> famParameters)
+        {
+            var tableManager = FamilySizeTableManager.GetFamilySizeTableManager(famDoc, new ElementId(BuiltInParameter.RBS_LOOKUP_TABLE_NAME))
+                ?? FamilySizeTableManager.GetFamilySizeTableManager(famDoc, famDoc.OwnerFamily.Id);
+            var items = Parameters
+                .GroupBy(p => p.Name)
+                .ToDictionary(g => g.Key, g => g.First());
+
+            foreach (var formula in famParameters.Select(p => p.Formula).Where(f => !f.IsNullOrEmpty()))
+            {
+                foreach (var args in GetSizeLookups(formula).Where(a => a.Count > 3))
                 {
-                    var tableParam = famManager.get_Parameter(splitFormuls[0].Trim());
+                    var tableName = GetTableName(args[0]);
+                    var table = tableName.IsNullOrEmpty() ? null : tableManager?.GetSizeTable(tableName);
 
-                    ParameterItem paramItem;
-                    if (!Parameters.Select(p => p.Name).Contains(famParam.Definition.Name))
+                    for (int i = 3; i < args.Count; i++)
                     {
-                        paramItem = new ParameterItem(famParam);
-                        Parameters.Add(paramItem);
+                        if (!items.TryGetValue(args[i], out var item))
+                            continue;
+
+                        item.ModeIndex = 3;
+                        item.TableName = tableName;
+                        item.ColumnNumber = i - 2;
+                        item.FamilySizeTable = table != null && item.ColumnNumber < table.NumberOfColumns ? table : null;
                     }
-                    else
-                        paramItem = Parameters.FirstOrDefault(p => p.Name == famParam.Definition.Name);
-
-                    paramItem.ModeIndex = 3;
-                    paramItem.FamilySizeTable = tableManager.GetSizeTable(famManager.CurrentType.AsString(tableParam));
-
-                    int index = Array.FindIndex(
-                        splitFormuls,
-                        x => x.Trim() == famParam.Definition.Name);
-
-                    paramItem.ColumnNumber = index >= 3
-                        ? index - 2
-                        : 0;
                 }
             }
+        }
 
-            famDoc.Close(false);
+        // The table is named in quotes, or by a text parameter of the family.
+        private string GetTableName(string arg)
+        {
+            if (arg.Length > 1 && arg.StartsWith("\"") && arg.EndsWith("\""))
+                return arg.Substring(1, arg.Length - 2);
+
+            return (_famInst.LookupParameter(arg) ?? _famInst.Symbol.LookupParameter(arg))?.AsString();
+        }
+
+        // The arguments of every size_lookup in the formula, nested ones included; commas inside quotes
+        // or inner parentheses do not split them.
+        private static IEnumerable<List<string>> GetSizeLookups(string formula)
+        {
+            const string name = "size_lookup";
+
+            for (var index = formula.IndexOf(name, StringComparison.OrdinalIgnoreCase); index >= 0;
+                 index = formula.IndexOf(name, index + name.Length, StringComparison.OrdinalIgnoreCase))
+            {
+                var i = index + name.Length;
+                while (i < formula.Length && char.IsWhiteSpace(formula[i]))
+                    i++;
+
+                if (i >= formula.Length || formula[i] != '(')
+                    continue;
+
+                var args = new List<string>();
+                var start = i + 1;
+                var depth = 0;
+                var inQuotes = false;
+
+                for (i = start; i < formula.Length; i++)
+                {
+                    var c = formula[i];
+                    if (c == '"')
+                        inQuotes = !inQuotes;
+                    else if (inQuotes)
+                        continue;
+                    else if (c == '(')
+                        depth++;
+                    else if (c == ')' && depth > 0)
+                        depth--;
+                    else if (c == ',' && depth == 0 || c == ')')
+                    {
+                        args.Add(formula.Substring(start, i - start).Trim());
+                        start = i + 1;
+
+                        if (c == ')')
+                            break;
+                    }
+                }
+
+                if (i < formula.Length)
+                    yield return args;
+            }
         }
 
         [RelayCommand]
@@ -104,15 +156,14 @@ namespace BIMPlugins.Families.WPF
                 foreach (ParameterItem item in SelectedItems.ToList())
                     Parameters.Remove(item);
 
-            if (Parameters.Contains(parameterItem))
-                Parameters.Remove(parameterItem);
+            Parameters.Remove(parameterItem);
         }
 
         [RelayCommand]
         private void RemoveParameterGroup(string parameterGroup)
         {
-            foreach (var paramterItem in Parameters.Where(p => p.Group == parameterGroup).ToList())
-                Parameters.Remove(paramterItem);
+            foreach (var parameterItem in Parameters.Where(p => p.Group == parameterGroup).ToList())
+                Parameters.Remove(parameterItem);
         }
 
         [RelayCommand]
@@ -125,137 +176,160 @@ namespace BIMPlugins.Families.WPF
                     item.IsSelected = check;
         }
 
-        [RelayCommand]
-        private void Update() => ExEvent.Raise();
+        partial void OnTestIndexChanged(int value) => _exEvent.Raise();
 
-        private void SetParameters()
-        {
-            using (Transaction t = new Transaction(_doc, "Задать параметры"))
-            {
-                t.Start();
-
-                var testSet = ParametersTests[TestIndex - 1];
-
-                foreach (var kvp in testSet.ParameterValues)
-                {
-                    var param = _famInst.LookupParameter(kvp.Key) ?? _famInst.Symbol.LookupParameter(kvp.Key);
-                    var value = param.StorageType == StorageType.Double
-                        ? Convert.ToDouble(kvp.Value, CultureInfo.InvariantCulture).FromUnit(param.GetUnitType())
-                        : kvp.Value;
-
-                    if (kvp.Key == "Длина" && _famInst.Location is LocationCurve locationCurve)
-                        locationCurve.Curve = Line.CreateBound(_startPoint, _startPoint + _dir * (double)value);
-                    else
-                        param.SetValue(value);
-                }
-
-                t.Commit();
-            }
-        }
-
+        // The parameters of every lookup table take their values from one row of it, chosen at random
+        // among the rows where all of them have a value.
         [RelayCommand]
         private void GenerateTests()
         {
-            ParametersTests.Clear();
-
             var parameterItems = Parameters
                 .Where(p => p.IsSelected)
                 .ToList();
 
-            for (int i = 0; i < TestsCount; i++)
+            var errors = parameterItems
+                .Select(p => p.GetError())
+                .Where(e => e != null)
+                .ToList();
+
+            if (TestsCount < 1)
+                errors.Insert(0, "Количество тестов должно быть больше нуля.");
+
+            var tables = parameterItems
+                .Where(p => p.ModeIndex == 3 && p.FamilySizeTable != null)
+                .GroupBy(p => p.TableName)
+                .Select(g => (Items: g.ToList(), Rows: Enumerable.Range(1, Math.Max(0, g.First().FamilySizeTable.NumberOfRows - 1))
+                    .Where(row => g.All(p => !p.FamilySizeTable.AsValueString(row, p.ColumnNumber).IsNullOrEmpty()))
+                    .ToList()))
+                .ToList();
+
+            errors.AddRange(tables
+                .Where(t => t.Rows.Count == 0)
+                .Select(t => $"В таблице «{t.Items[0].TableName}» нет строк со значениями всех её параметров."));
+
+            if (errors.Count > 0)
             {
-                var testSet = new ParametersTestSet(i);
-
-                foreach (var paramItem in parameterItems.Where(p => p.ModeIndex == 0))
-                {
-                    var value = paramItem.IsYesNo
-                        ? RandomValueGenerator.GenerateRandomBool()
-                        : RandomValueGenerator.GenerateRandomInt(paramItem.MinValue, paramItem.MaxValue, paramItem.Step);
-
-                    testSet.ParameterValues[paramItem.Name] = value;
-                }
-
-                foreach (var paramItem in parameterItems.Where(p => p.ModeIndex == 1))
-                {
-                    testSet.ParameterValues[paramItem.Name] = paramItem.FixedValue;
-                }
-
-                foreach (var paramItem in parameterItems.Where(p => p.ModeIndex == 2))
-                {
-                    testSet.ParameterValues[paramItem.Name] = RandomValueGenerator.GetRandomValue(paramItem.Values);
-                }
-                
-                foreach (var paramItem in parameterItems.Where(p => p.ModeIndex == 3))
-                {
-                    var table = paramItem.FamilySizeTable;
-                    if (table == null)
-                        continue;
-
-                    var rowNumber = RandomValueGenerator.GenerateRandomInt(1, table.NumberOfRows - 1, 1);
-
-                    var value = table.AsValueString(rowNumber, paramItem.ColumnNumber);
-                    if (value.IsNullOrEmpty())
-                        value = table.AsValueString(rowNumber + 1, paramItem.ColumnNumber);
-
-                    testSet.ParameterValues[paramItem.Name] = value;
-                }
-
-                ParametersTests.Add(testSet);
+                ReportDialog.Show(errors, "Тесты не созданы");
+                return;
             }
 
+            _tests.Clear();
+            for (int i = 0; i < TestsCount; i++)
+            {
+                var values = new Dictionary<string, object>();
+
+                foreach (var paramItem in parameterItems)
+                {
+                    switch (paramItem.ModeIndex)
+                    {
+                        case 0:
+                            values[paramItem.Name] = paramItem.IsYesNo
+                                ? RandomValueGenerator.GenerateRandomBool()
+                                : RandomValueGenerator.GenerateRandomInt(paramItem.MinValue, paramItem.MaxValue, paramItem.Step);
+                            break;
+
+                        case 1:
+                            values[paramItem.Name] = paramItem.FixedValue;
+                            break;
+
+                        case 2:
+                            values[paramItem.Name] = RandomValueGenerator.GetRandomItem(paramItem.GetListValues());
+                            break;
+                    }
+                }
+
+                foreach (var (items, rows) in tables)
+                {
+                    var row = RandomValueGenerator.GetRandomItem(rows);
+                    foreach (var paramItem in items)
+                        values[paramItem.Name] = paramItem.FamilySizeTable.AsValueString(row, paramItem.ColumnNumber);
+                }
+
+                _tests.Add(values);
+            }
+
+            GeneratedCount = TestsCount;
             IsGenerated = true;
 
             if (TestIndex != 1)
                 TestIndex = 1;
             else
-                ExEvent.Raise();
+                _exEvent.Raise();
         }
 
-        private List<FamilyParameter> GetUsedParameters(string formula, List<FamilyParameter> parameters)
+        // Runs in the Revit API context; what could not be set is shown under the slider.
+        private void SetParameters()
         {
-            var usedParameters = new List<FamilyParameter>();
-            string remainingFormula = formula;
+            if (TestIndex < 1 || TestIndex > _tests.Count)
+                return;
 
-            foreach (FamilyParameter parameter in parameters)
+            if (!_famInst.IsValidObject)
             {
-                string name = parameter.Definition.Name;
-
-                string pattern =
-                    $@"(?<![\p{{L}}\p{{N}}_])" +
-                    $@"{Regex.Escape(name)}" +
-                    $@"(?![\p{{L}}\p{{N}}_])";
-
-                if (!Regex.IsMatch(remainingFormula, pattern, RegexOptions.CultureInvariant))
-                    continue;
-
-                usedParameters.Add(parameter);
-
-                remainingFormula = Regex.Replace(remainingFormula, pattern, " ", RegexOptions.CultureInvariant);
+                ErrorText = "Экземпляр семейства удалён.";
+                return;
             }
 
-            return usedParameters
-                .Where(p => p.Formula.IsNullOrEmpty())
-                .ToList();
+            try
+            {
+                var failed = new List<string>();
+
+                using (var t = new Transaction(_doc, "Задать параметры"))
+                {
+                    t.Start();
+
+                    foreach (var kvp in _tests[TestIndex - 1])
+                    {
+                        if (!SetParameter(kvp.Key, kvp.Value))
+                            failed.Add($"{kvp.Key} = {kvp.Value}");
+                    }
+
+                    t.Commit();
+                }
+
+                ErrorText = failed.Count == 0 ? null : "Не удалось задать: " + string.Join("; ", failed);
+            }
+            catch (Exception ex)
+            {
+                ErrorText = ex.Message;
+            }
         }
 
-        private string GetSizeLookupFormula(string formula)
+        private bool SetParameter(string name, object value)
         {
-            string functionName = "size_lookup";
+            var param = _famInst.LookupParameter(name) ?? _famInst.Symbol.LookupParameter(name);
+            if (param == null)
+                return false;
 
-            int functionIndex = formula.IndexOf(
-                functionName,
-                StringComparison.OrdinalIgnoreCase);
+            if (param.StorageType != StorageType.Double)
+                return param.SetValue(value);
 
-            int openParenthesisIndex =
-                formula.IndexOf('(', functionIndex + functionName.Length);
+            if (!TryToDouble(value, out var number))
+                return false;
 
-            int closeParenthesisIndex = formula.IndexOf(')', openParenthesisIndex);
+            number = number.FromUnit(param.GetUnitType());
 
-            string argumentsText = formula.Substring(
-                openParenthesisIndex + 1,
-                closeParenthesisIndex - openParenthesisIndex - 1);
+            if (name != "Длина" || _line == null)
+                return param.SetValue(number);
 
-            return argumentsText;
+            if (number <= _doc.Application.ShortCurveTolerance)
+                return false;
+
+            var start = _line.GetEndPoint(0);
+            ((LocationCurve)_famInst.Location).Curve = Line.CreateBound(start, start + _line.Direction * number);
+            return true;
+        }
+
+        // A number from a whole number or text: lookup tables and lists may use a comma as the decimal separator.
+        private static bool TryToDouble(object value, out double number)
+        {
+            if (value is int integer)
+            {
+                number = integer;
+                return true;
+            }
+
+            return double.TryParse(Convert.ToString(value, CultureInfo.InvariantCulture)?.Trim().Replace(',', '.'),
+                NumberStyles.Float, CultureInfo.InvariantCulture, out number);
         }
     }
 }

@@ -4,7 +4,6 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:behaviors="clr-namespace:BIMPlugins.Windows.Behaviors;assembly=BIMPlugins.Windows"
         xmlns:classes="clr-namespace:BIMPlugins.Families.Classes"
         xmlns:converters="clr-namespace:BIMPlugins.Windows.Converters;assembly=BIMPlugins.Windows"
@@ -21,6 +20,7 @@
             <materialDesign:BooleanToVisibilityConverter x:Key="BoolToVis" />
             <materialDesign:BooleanToVisibilityConverter x:Key="InvertBoolToVis" TrueValue="Collapsed" FalseValue="Visible"/>
             <materialDesign:NullableToVisibilityConverter x:Key="NullToVis" NullValue="Visible" NotNullValue="Collapsed"/>
+            <materialDesign:NullableToVisibilityConverter x:Key="NotNullToVis" NullValue="Collapsed" NotNullValue="Visible"/>
             <converters:EqualsToVisibilityConverter x:Key="EqualsToVis" />
 
             <CollectionViewSource x:Key="cvsItems" Source="{Binding Parameters}">
@@ -212,14 +212,11 @@
                     </Button>
                 </StackPanel>
 
-                <Slider Minimum="1" Maximum="{Binding TestsCount}" Margin="5" TickFrequency="1" Value="{Binding TestIndex}"
-                        Style="{StaticResource MaterialDesign3.MaterialDesignDiscreteSlider}" IsEnabled="{Binding IsGenerated}">
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="ValueChanged">
-                            <i:InvokeCommandAction Command="{Binding UpdateCommand}" />
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </Slider>
+                <Slider Minimum="1" Maximum="{Binding GeneratedCount}" Margin="5" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding TestIndex}"
+                        Style="{StaticResource MaterialDesign3.MaterialDesignDiscreteSlider}" IsEnabled="{Binding IsGenerated}"/>
+
+                <TextBlock Text="{Binding ErrorText}" Margin="5" Foreground="Red" TextWrapping="Wrap"
+                           Visibility="{Binding ErrorText, Converter={StaticResource NotNullToVis}}"/>
             </StackPanel>
         </GroupBox>
     </StackPanel>

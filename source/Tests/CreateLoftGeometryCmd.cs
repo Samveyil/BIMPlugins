@@ -6,7 +6,6 @@ using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.ExtStorage.Extensions.UtilsExtensions;
 using BIMPlugins.ExtStorage.Interfaces;
-using BIMPlugins.ExtStorage.Methods;
 using System.Linq;
 
 #if DEBUG

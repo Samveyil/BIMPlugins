@@ -15,6 +15,12 @@
             </ResourceDictionary.MergedDictionaries>
 
             <materialDesign:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+
+            <CollectionViewSource x:Key="cvsParameters" Source="{Binding Parameters}">
+                <CollectionViewSource.GroupDescriptions>
+                    <PropertyGroupDescription PropertyName="ParameterGroup"/>
+                </CollectionViewSource.GroupDescriptions>
+            </CollectionViewSource>
         </ResourceDictionary>
     </Window.Resources>
 
@@ -29,7 +35,7 @@
         </StackPanel>
 
         <Border Margin="5" BorderThickness="1" BorderBrush="{StaticResource BIMPlugins.PrimaryBrush}">
-            <ListView ItemsSource="{Binding Parameters}" materialDesign:ListViewAssist.ListViewItemPadding="0 2" MaxHeight="570" SelectionMode="Single">
+            <ListView ItemsSource="{Binding Source={StaticResource cvsParameters}}" materialDesign:ListViewAssist.ListViewItemPadding="0 2" MaxHeight="570" SelectionMode="Single">
                 <ListView.ItemContainerStyle>
                     <Style TargetType="ListViewItem" BasedOn="{StaticResource MaterialDesignGridViewItem}">
                         <Setter Property="VerticalAlignment" Value="Center" />
@@ -65,7 +71,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <Label Content="t" FontWeight="DemiBold" ToolTip="Параметр типа" Visibility="{Binding ParameterType, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                        <Label Content="t" FontWeight="DemiBold" ToolTip="Параметр типа" Visibility="{Binding IsType, Converter={StaticResource BooleanToVisibilityConverter}}"
                                                VerticalAlignment="Center" Margin="0 0 2 0"/>
                                         <TextBlock Text="{Binding Parameter.Definition.Name}" VerticalAlignment="Center"/>
                                     </StackPanel>
@@ -87,6 +93,6 @@
             </ListView>
         </Border>
 
-        <Button Grid.Column="1" Content="Выполнить"  Style="{StaticResource MaterialDesignPaperButton}" Command="{Binding RunCommand}" Margin="5 10"/>
+        <Button Content="Выполнить" Style="{StaticResource MaterialDesignPaperButton}" Command="{Binding RunCommand}" Margin="5 10"/>
     </StackPanel>
 </Window>

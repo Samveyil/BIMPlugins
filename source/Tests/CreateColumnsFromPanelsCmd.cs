@@ -6,10 +6,8 @@ using Autodesk.Revit.UI.Selection;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.ExtStorage.Extensions.UtilsExtensions;
-using BIMPlugins.ExtStorage.Methods;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 
 #if DEBUG

@@ -1,9 +1,9 @@
 ﻿using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
-using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.Families.WPF;
+using BIMPlugins.Windows;
 using System.Linq;
 
 namespace BIMPlugins.Families
@@ -14,19 +14,20 @@ namespace BIMPlugins.Families
     {
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
-            var uiDoc = RevitAPI.UIDocument;
+            var uiDoc = commandData.Application.ActiveUIDocument;
 
-            var selectedInstance = uiDoc.ToSelectedElements().FirstOrDefault();
-            if (selectedInstance is not FamilyInstance instance)
+            if (!uiDoc.Document.IsFamilyDocument)
             {
-                selectedInstance = uiDoc.PickElement<FamilyInstance>("Выберите экземпляр семейства");
-                if (selectedInstance == null) { return Result.Cancelled; }
+                MessageDialog.Show("Откройте семейство, в которое вложено связываемое семейство.", "Связать параметры", icon: MessageIcon.Warning);
+                return Result.Cancelled;
             }
 
-            var vm = new BindParametersVM((FamilyInstance)selectedInstance);
-            var window = new BindParametersWindow(vm);
-            vm.CloseRequest += (s, e) => window.Close();
+            var instance = uiDoc.ToSelectedElements().OfType<FamilyInstance>().FirstOrDefault()
+                ?? uiDoc.PickElement<FamilyInstance>("Выберите экземпляр вложенного семейства");
+            if (instance == null)
+                return Result.Cancelled;
 
+            var window = new BindParametersWindow(new BindParametersVM(instance));
             window.ShowDialog();
 
             return Result.Succeeded;

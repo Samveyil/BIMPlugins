@@ -1,5 +1,7 @@
 ﻿using Autodesk.Revit.DB;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Families.Classes;
+using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
@@ -11,8 +13,6 @@ namespace BIMPlugins.Families.WPF
 {
     public partial class BindParametersVM : ObservableObject
     {
-        [ObservableProperty] private ObservableCollection<BindParameterItem> _parameters = [];
-
         private readonly Document _doc;
 
         public BindParametersVM(FamilyInstance familyInstance)
@@ -24,38 +24,18 @@ namespace BIMPlugins.Families.WPF
                 .OrderBy(p => p.Definition.Name)
                 .ToList();
 
-            foreach (Parameter parameter in familyInstance.GetOrderedParameters().Cast<Parameter>().Where(p => famManager.CanElementParameterBeAssociated(p)))
-            {
-                if (famManager.CanElementParameterBeAssociated(parameter))
-                {
-                    var filteredParameters = famParameters.Where(p => p.GetParameterType() == parameter.GetParameterType()).ToList();
+            // The parameters of the instance, then of its type; the sort by group keeps that order inside a group.
+            IEnumerable<BindParameterItem> GetItems(Element element, bool isType) => element.GetOrderedParameters()
+                .Where(famManager.CanElementParameterBeAssociated)
+                .Select(p => new BindParameterItem(p, famParameters.Where(fp => fp.GetParameterType() == p.GetParameterType()).ToList(),
+                    famManager.GetAssociatedFamilyParameter(p), isType));
 
-                    var bindParameterItem = new BindParameterItem(parameter, filteredParameters)
-                    {
-                        BindParameter = famManager.GetAssociatedFamilyParameter(parameter)
-                    };
-
-                    Parameters.Add(bindParameterItem);
-                }
-            }
-
-            foreach (Parameter parameter in familyInstance.Symbol.GetOrderedParameters().Cast<Parameter>().Where(p => famManager.CanElementParameterBeAssociated(p)))
-            {
-                if (famManager.CanElementParameterBeAssociated(parameter))
-                {
-                    var filteredParameters = famParameters.Where(p => p.GetParameterType() == parameter.GetParameterType()).ToList();
-
-                    var bindParameterItem = new BindParameterItem(parameter, filteredParameters, true)
-                    {
-                        BindParameter = famManager.GetAssociatedFamilyParameter(parameter)
-                    };
-
-                    Parameters.Add(bindParameterItem);
-                }
-            }
-
-            Parameters = new(Parameters.OrderBy(p => p.ParameterGroup).ToList());
+            Parameters = new(GetItems(familyInstance, false)
+                .Concat(GetItems(familyInstance.Symbol, true))
+                .OrderBy(p => p.ParameterGroup));
         }
+
+        public ObservableCollection<BindParameterItem> Parameters { get; }
 
         [RelayCommand]
         private void BindByName()
@@ -76,26 +56,37 @@ namespace BIMPlugins.Families.WPF
             }
         }
 
+        // Only the changed bindings are set; one that Revit refuses is told at the end, the others stay set.
         [RelayCommand]
         private void Run()
         {
             var famManager = _doc.FamilyManager;
+            var failed = new List<string>();
 
-            using (Transaction t = new Transaction(_doc, "Связать параметры"))
+            using (var t = new Transaction(_doc, "Связать параметры"))
             {
                 t.Start();
 
-                foreach (var bindParamItem in Parameters)
+                foreach (var bindParamItem in Parameters.Where(p => p.IsChanged))
                 {
-                    famManager.AssociateElementParameterToFamilyParameter(bindParamItem.Parameter, bindParamItem.BindParameter);
+                    try
+                    {
+                        famManager.AssociateElementParameterToFamilyParameter(bindParamItem.Parameter, bindParamItem.BindParameter);
+                    }
+                    catch (Exception ex) when (ex is Autodesk.Revit.Exceptions.ApplicationException or ArgumentException)
+                    {
+                        failed.Add($"{bindParamItem.Parameter.Definition.Name} → {bindParamItem.BindParameter?.Definition.Name ?? "нет"}: {ex.Message}");
+                    }
                 }
 
                 t.Commit();
             }
 
             RaiseCloseRequest();
-        }
 
+            if (failed.Count > 0)
+                ReportDialog.Show(failed, "Не удалось связать");
+        }
 
         public event EventHandler CloseRequest;
         public void RaiseCloseRequest()
@@ -104,13 +95,18 @@ namespace BIMPlugins.Families.WPF
         }
     }
 
-    public partial class BindParameterItem(Parameter parameter, List<FamilyParameter> familyParameters, bool isType=false) : ObservableObject
+    public partial class BindParameterItem(Parameter parameter, List<FamilyParameter> familyParameters, FamilyParameter bindParameter, bool isType)
+        : ObservableObject
     {
-        [ObservableProperty] private FamilyParameter _bindParameter;
+        private readonly FamilyParameter _initialBindParameter = bindParameter;
 
-        public bool ParameterType { get; } = isType;
+        [ObservableProperty] private FamilyParameter _bindParameter = bindParameter;
+
+        public bool IsType { get; } = isType;
         public Parameter Parameter { get; } = parameter;
-        public string ParameterGroup { get; } = LabelUtils.GetLabelFor(parameter.Definition.ParameterGroup);
+        public string ParameterGroup { get; } = ParameterGroups.GetLabel(parameter.GetParameterGroup());
         public List<FamilyParameter> FamilyParameters { get; } = familyParameters;
+
+        public bool IsChanged => !Equals(BindParameter?.Id, _initialBindParameter?.Id);
     }
 }

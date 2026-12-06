@@ -1,15 +1,11 @@
 ﻿using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
-using Autodesk.Revit.UI.Events;
 using BIMPlugins.ExtStorage;
-using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.ExtStorage.Extensions.UtilsExtensions;
-using BIMPlugins.ExtStorage.FailuresProcessing;
 using BIMPlugins.ExtStorage.Interfaces;
 using BIMPlugins.ExtStorage.Methods;
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
