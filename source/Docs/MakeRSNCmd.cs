@@ -66,48 +66,36 @@ namespace BIMPlugins.Docs
                 return Result.Cancelled;
             }
 
-            var servers = serversByVersion
-                .SelectMany(v => v.Value.Select((server, order) => (Version: v.Key, Server: server, Order: order)))
-                .ToList();
-
-            // All the servers are read at the same time, off the Revit thread; the client keeps a few requests to each server at once.
             using var cancellation = new CancellationTokenSource();
-            var client = new RevitServerClient(RevitAPI.Application.Username, cancellation.Token);
-            var reading = Task.Run(() => Task.WhenAll(servers.Select(s => client.ReadServer(s.Version, s.Server))));
+            var username = RevitAPI.Application.Username;
+            var read = new List<(string Version, int Order, RevitServerClient.ServerResult Result)>();
 
-            // The Revit thread shows how far the reading is: the folders read of those found so far.
-            using (var progressBar = new RevitProgressBar(hasCancelButton: true) { InitializeMilliseconds = 0 })
+            // The versions are read one after another, each with its own progress; the servers of a version at the same time,
+            // off the Revit thread, with a few requests to each server at once.
+            foreach (var version in serversByVersion.OrderBy(v => v.Key))
             {
-                while (!reading.Wait(50))
+                var client = new RevitServerClient(username, cancellation.Token);
+                var reading = Task.Run(() => Task.WhenAll(version.Value.Select(server => client.ReadServer(version.Key, server))));
+
+                ShowProgress(version.Key, version.Value.Length, client, reading, cancellation);
+
+                // A part of the servers would make the pickers lose the rest: the file stays as it was.
+                if (cancellation.IsCancellationRequested)
                 {
-                    progressBar
-                        .SetCurrentOperation($"Чтение Revit Server: папок {client.FoldersRead} из {client.FoldersFound}, моделей {client.ModelsFound}")
-                        .SetMaximumValue(Math.Max(client.FoldersFound, 1))
-                        .SetCurrentValue(client.FoldersRead)
-                        .Increment(0);
-
-                    if (progressBar.IsCancelling())
-                        cancellation.Cancel();
+                    MessageDialog.Show("Создание структуры отменено, файл структуры не изменён.", Title, icon: MessageIcon.Information);
+                    return Result.Cancelled;
                 }
+
+                var results = reading.GetAwaiter().GetResult();
+                read.AddRange(results.Select((result, order) => (version.Key, order, result)));
             }
 
-            // A part of the servers would make the pickers lose the rest: the file stays as it was.
-            if (cancellation.IsCancellationRequested)
-            {
-                MessageDialog.Show("Создание структуры отменено, файл структуры не изменён.", Title, icon: MessageIcon.Information);
-                return Result.Cancelled;
-            }
-
-            var results = reading.GetAwaiter().GetResult();
-
-            var read = servers.Zip(results, (s, result) => (s.Version, s.Order, Result: result)).ToList();
-
+            // A server without a single project or model is left out, as the pickers would show it empty.
             // The servers of each version keep the order of RSN.ini.
+            var written = read.Where(r => r.Result.Node?.HasElements == true).ToList();
             var root = new XElement("RevitServer",
-                read
-                    .Where(r => r.Result.Node != null)
+                written
                     .GroupBy(r => r.Version)
-                    .OrderBy(g => g.Key)
                     .Select(g => new XElement("RSN" + g.Key, g.OrderBy(r => r.Order).Select(r => r.Result.Node))));
 
             // The file the Revit Server pickers of BIMPlugins.Windows read.
@@ -115,7 +103,7 @@ namespace BIMPlugins.Docs
             Directory.CreateDirectory(Path.GetDirectoryName(structureFile));
             new XDocument(root).Save(structureFile);
 
-            var serverCount = read.Count(r => r.Result.Node != null);
+            var serverCount = written.Count;
             var notRead = read
                 .OrderBy(r => r.Version)
                 .ThenBy(r => r.Order)
@@ -128,6 +116,32 @@ namespace BIMPlugins.Docs
                 MessageDialog.Show($"Структура сохранена, серверов: {serverCount}.", Title, icon: MessageIcon.Information);
 
             return Result.Succeeded;
+        }
+
+        // The progress of one version on the Revit thread, until its servers are read. While the servers give their lists
+        // of projects, the total is not known and the bar runs without percent; after that it only goes forward,
+        // by the projects read of all the projects of the version.
+        private static void ShowProgress(string version, int serverCount, RevitServerClient client, Task reading, CancellationTokenSource cancellation)
+        {
+            using var progressBar = new RevitProgressBar(hasCancelButton: true) { InitializeMilliseconds = 0 };
+
+            while (!reading.Wait(50))
+            {
+                var isListed = client.ServersListed == serverCount;
+                var operation = isListed
+                    ? $"Revit {version}: проектов {client.ProjectsRead} из {client.ProjectsFound}, моделей {client.ModelsFound}"
+                    : $"Revit {version}: список проектов, серверов {client.ServersListed} из {serverCount}";
+
+                progressBar
+                    .SetCurrentOperation(operation)
+                    .SetIsIndeterminate(!isListed)
+                    .SetMaximumValue(Math.Max(client.ProjectsFound, 1))
+                    .SetCurrentValue(isListed ? client.ProjectsRead : 0)
+                    .Increment(0);
+
+                if (progressBar.IsCancelling())
+                    cancellation.Cancel();
+            }
         }
 
         // The servers of each version: those written in code, otherwise those of RSN.ini of that version.
@@ -167,27 +181,32 @@ namespace BIMPlugins.Docs
     /// </summary>
     internal sealed class RevitServerClient(string username, CancellationToken cancellation)
     {
-        private int _foldersFound;
-        private int _foldersRead;
+        private int _serversListed;
+        private int _projectsFound;
+        private int _projectsRead;
         private int _modelsFound;
 
-        /// <summary>The folders to read, the servers themselves among them, found so far.</summary>
-        public int FoldersFound => Volatile.Read(ref _foldersFound);
+        /// <summary>The servers that gave their list of projects, or failed to; once all have, <see cref="ProjectsFound"/> is final.</summary>
+        public int ServersListed => Volatile.Read(ref _serversListed);
 
-        /// <summary>The folders read, whether or not they could be.</summary>
-        public int FoldersRead => Volatile.Read(ref _foldersRead);
+        /// <summary>The projects of the servers listed so far.</summary>
+        public int ProjectsFound => Volatile.Read(ref _projectsFound);
+
+        /// <summary>The projects read to the end, with all their folders, whether or not every folder could be read.</summary>
+        public int ProjectsRead => Volatile.Read(ref _projectsRead);
 
         /// <summary>The models found so far.</summary>
         public int ModelsFound => Volatile.Read(ref _modelsFound);
 
-        // A request may take a while on a large folder; a server that does not answer at all fails after it.
-        // The time counts from sending: a request waiting for its turn to a server is not timed.
-        private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(60) };
+        // A request may take long: the services of Revit Server 2019 and 2020 give the list of projects in one to two minutes.
+        // The time counts from sending: a request waiting for its turn to a server is not timed. The cancel button stops it sooner.
+        private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromMinutes(5) };
 
         // Requests to one server at once: enough to read a large server quickly, few enough not to load it.
         private const int RequestsPerServer = 6;
 
-        // A request that failed is sent once more before the folder is given up.
+        // A request the network failed is sent once more before the folder is given up; one the server did not answer in time is not,
+        // as it would only make the wait twice as long.
         private const int Attempts = 2;
 
         // Deeper folders are not read: a server that answered a path with another folder would otherwise be read endlessly.
@@ -213,7 +232,6 @@ namespace BIMPlugins.Docs
 
             var errors = new List<string>();
             var node = new XElement("server", new XAttribute("name", XmlSafe(server)));
-            Interlocked.Increment(ref _foldersFound);
 
             // The server is in the structure if at least its list of projects was read.
             var isRead = await AddContents(version, server, [], node, errors).ConfigureAwait(false);
@@ -242,11 +260,10 @@ namespace BIMPlugins.Docs
                         errors.Add(path.Count == 0 ? $": {why}" : $", |{string.Join("|", path)}: {why}");
                 }
 
+                if (path.Count == 0)
+                    Interlocked.Increment(ref _serversListed);
+
                 return false;
-            }
-            finally
-            {
-                Interlocked.Increment(ref _foldersRead);
             }
 
             // An empty folder is not asked for its contents: the server tells it has none.
@@ -275,9 +292,24 @@ namespace BIMPlugins.Docs
                     subfolders.Add((folder, name));
             }
 
-            Interlocked.Add(ref _foldersFound, subfolders.Count);
+            // The list of projects is known: they are counted before the server counts as listed, so that the total is whole by then.
+            // An empty project is read already.
+            var isServer = path.Count == 0;
+            if (isServer)
+            {
+                var projectCount = parent.Elements("project").Count();
+                Interlocked.Add(ref _projectsFound, projectCount);
+                Interlocked.Add(ref _projectsRead, projectCount - subfolders.Count);
+                Interlocked.Increment(ref _serversListed);
+            }
 
-            await Task.WhenAll(subfolders.Select(s => AddContents(version, server, [.. path, s.Name], s.Folder, errors))).ConfigureAwait(false);
+            await Task.WhenAll(subfolders.Select(async s =>
+            {
+                await AddContents(version, server, [.. path, s.Name], s.Folder, errors).ConfigureAwait(false);
+                if (isServer)
+                    Interlocked.Increment(ref _projectsRead);
+            })).ConfigureAwait(false);
+
             return true;
         }
 
@@ -305,7 +337,7 @@ namespace BIMPlugins.Docs
 
                         return JObject.Parse(await response.Content.ReadAsStringAsync().ConfigureAwait(false));
                     }
-                    catch (Exception ex) when (attempt < Attempts && !cancellation.IsCancellationRequested && ex is HttpRequestException or TaskCanceledException)
+                    catch (HttpRequestException) when (attempt < Attempts && !cancellation.IsCancellationRequested)
                     {
                     }
                 }
