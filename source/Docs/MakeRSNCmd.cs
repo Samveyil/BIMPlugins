@@ -214,7 +214,8 @@ namespace BIMPlugins.Docs
         // The time counts from sending: a request waiting for its turn to a server is not timed. The cancel button stops it sooner.
         private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromMinutes(5) };
 
-        // Requests to one server at once: enough to read a large server quickly, few enough not to load it.
+        // Requests to one service of a server (one version of Revit Server) at once: enough to read a large server quickly,
+        // few enough not to load it. The versions on one computer are read each with its own requests.
         private const int RequestsPerServer = 6;
 
         // A request the network failed is sent once more before the folder is given up; one the server did not answer in time is not,
@@ -224,7 +225,11 @@ namespace BIMPlugins.Docs
         // Deeper folders are not read: a server that answered a path with another folder would otherwise be read endlessly.
         private const int MaxDepth = 20;
 
+        // Keyed by "version|server".
         private readonly ConcurrentDictionary<string, SemaphoreSlim> _serverTurns = new(StringComparer.OrdinalIgnoreCase);
+
+        // The versions read on each computer.
+        private readonly ConcurrentDictionary<string, int> _serverVersions = new(StringComparer.OrdinalIgnoreCase);
 
         /// <summary>
         /// The server as an element of the structure, null if it could not be read at all;
@@ -242,8 +247,9 @@ namespace BIMPlugins.Docs
 
         public async Task<ServerResult> ReadServer(string version, string server)
         {
-            // .NET Framework keeps two connections to a server unless told otherwise.
-            ServicePointManager.FindServicePoint(new Uri($"http://{server}/")).ConnectionLimit = RequestsPerServer;
+            // .NET Framework keeps two connections to a computer unless told otherwise; each version on it has its own requests.
+            var versions = _serverVersions.AddOrUpdate(server, 1, (_, count) => count + 1);
+            ServicePointManager.FindServicePoint(new Uri($"http://{server}/")).ConnectionLimit = RequestsPerServer * versions;
 
             var stopwatch = Stopwatch.StartNew();
             var errors = new List<string>();
@@ -335,7 +341,7 @@ namespace BIMPlugins.Docs
             var restPath = "|" + string.Join("|", path.Select(Uri.EscapeDataString));
             var url = $"http://{server}/RevitServerAdminRESTService{version}/AdminRESTService.svc/{restPath}/contents";
 
-            var turn = _serverTurns.GetOrAdd(server, _ => new SemaphoreSlim(RequestsPerServer));
+            var turn = _serverTurns.GetOrAdd($"{version}|{server}", _ => new SemaphoreSlim(RequestsPerServer));
             await turn.WaitAsync(cancellation).ConfigureAwait(false);
             try
             {
