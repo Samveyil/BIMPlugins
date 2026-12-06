@@ -14,9 +14,11 @@ using BIMPlugins.UI;
 using BIMPlugins.UI.Utils;
 using BIMPlugins.Views;
 using BIMPlugins.Windows;
+using BIMPlugins.Windows.RevitServer;
 using MaterialDesignColors;
 using MaterialDesignThemes.Wpf;
 using System;
+using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
 using System.Windows;
@@ -177,13 +179,15 @@ namespace BIMPlugins
 
             //Документы
             RibbonPanel docsPanel = application.CreateRibbonPanel(tabName, "Документы");
-            var serverSplitBtn = docsPanel.CreateSplitButton("RevitServer");
-            serverSplitBtn.CreatePushButton<RSNInfoCmd, AlwaysAvailable>("Найти\nпроект").SetShowText(true)
+            docsPanel.CreatePushButton<RSNInfoCmd, AlwaysAvailable>("Найти\nпроект").SetShowText(true)
                 .SetLargeImage("serverInfo.tiff")
                 .SetToolTip("Позволяет найти и открыть файл с Revit Server");
-            serverSplitBtn.CreatePushButton<MakeRSNCmd, AlwaysAvailable>("Создать\nструктуру").SetShowText(true)
-                .SetLargeImage("serverCreate.tiff")
-                .SetToolTip("Позволяет создать структуру RSN для использования в других плагинах");
+
+            // The Revit Server windows read the structure from the servers of RSN.ini of each version; servers written here
+            // are used for their version instead, for example ["2024"] = ["srv4", "extrevit3"].
+            RSN.Servers = new Dictionary<string, string[]>
+            {
+            };
 
             docsPanel.CreatePushButton<RelinquishCmd, AlwaysAvailable>("Освободить\nэлементы").SetShowText(true)
                 .SetLargeImage("relinquish.tiff")

@@ -71,13 +71,7 @@
 		<PackageReference Include="BIMPlugins.UI" Version="*" />
 		<PackageReference Include="BIMPlugins.Windows" Version="*" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
-		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
 		<PackageReference Include="Revit_All_Main_Versions_API_x64" Version="$(RevitVersion).*" IncludeAssets="build; compile" PrivateAssets="All" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<!-- HttpClient for the Revit Server REST API: a part of .NET Framework that a project does not reference by default. -->
-		<Reference Include="System.Net.Http" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -107,7 +101,6 @@
 		<Resource Include="Resources\revitLink-32.png" />
 		<Resource Include="Resources\rotate-32.png" />
 		<Resource Include="Resources\saveFamily.tiff" />
-		<Resource Include="Resources\serverCreate.tiff" />
 		<Resource Include="Resources\serverInfo.tiff" />
 		<Resource Include="Resources\serverManager.tiff" />
 		<Resource Include="Resources\setFloor.tiff" />
