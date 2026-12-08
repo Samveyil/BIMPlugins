@@ -1,6 +1,7 @@
 ﻿using Autodesk.Revit.DB;
 using BIMPlugins.Bars;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -18,9 +19,9 @@ namespace BIMPlugins.Parameters.WPF
 
     public partial class SetParameterValueVM : ObservableObject
     {
-        private const string Title = "Заполнить параметры";
+        private static string Title => Strings.SetParameter_Title;
 
-        // A parameter in the formula: "[Ширина]".
+        // A parameter in the formula: "[Width]".
         private static readonly Regex FormulaParameter = new(@"\[(.*?)\]");
 
         [ObservableProperty]
@@ -121,7 +122,7 @@ namespace BIMPlugins.Parameters.WPF
 
                 using (var revitProgressBar = new RevitProgressBar(true))
                 {
-                    revitProgressBar.Run("Обработка элементов...", _elements, element =>
+                    revitProgressBar.Run(Strings.SetParameter_Progress, _elements, element =>
                     {
                         var target = FindParameter(element, TargetParameter.Id);
                         if (target == null || target.IsReadOnly)
@@ -152,7 +153,7 @@ namespace BIMPlugins.Parameters.WPF
             }
 
             if (failed.Count != 0)
-                ReportDialog.Show(failed, $"Не удалось записать «{TargetParameter.Definition.Name}»");
+                ReportDialog.Show(failed, string.Format(Strings.SetParameter_WriteFailed, TargetParameter.Definition.Name));
         }
 
         private bool CanRun() => TargetParameter != null && (Source != ValueSource.Parameter || SourceParameter != null);

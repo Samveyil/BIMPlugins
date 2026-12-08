@@ -27,7 +27,7 @@ namespace BIMPlugins.ClashViewer.Classes
         }
         public HistoryItem(string oldStatus, string newStatus)
         {
-            Comment = $"Статус: {oldStatus} => {newStatus}";
+            Comment = $"{ClashData.HistoryStatus} {oldStatus} => {newStatus}";
             OldStatus = oldStatus;
         }
 

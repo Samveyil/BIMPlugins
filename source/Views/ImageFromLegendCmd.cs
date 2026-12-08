@@ -3,6 +3,7 @@ using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Views.WPF;
 using BIMPlugins.Windows;
 using System.Linq;
@@ -22,7 +23,7 @@ namespace BIMPlugins.Views
 
             if (legends.Count == 0)
             {
-                MessageDialog.Show("Выберите легенды в диспетчере проекта!", "Изображения из легенд", icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.Legend_SelectLegends, Strings.Legend_Title, icon: MessageIcon.Warning);
                 return Result.Cancelled;
             }
 

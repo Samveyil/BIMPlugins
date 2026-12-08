@@ -1,13 +1,14 @@
 ﻿<Window x:Class="BIMPlugins.Parameters.WPF.AddParameterToFormulaWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:BIMPlugins.Localization"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:local="clr-namespace:BIMPlugins.Parameters.WPF"
         d:DataContext="{d:DesignInstance local:AddParameterToFormulaVM}"
         mc:Ignorable="d"
-        Title="Параметры" Height="420" Width="280" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" ShowInTaskbar="False">
+        Title="{x:Static loc:Strings.AddParameter_Title}" Height="420" Width="280" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" ShowInTaskbar="False">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -18,10 +19,10 @@
 
     <Border Padding="3">
         <StackPanel>
-            <TextBlock Text="Выберите параметр, который будет&#x0a;добавлен в формулу" Margin="0 2 0 2"/>
+            <TextBlock Text="{x:Static loc:Strings.AddParameter_Prompt}" Margin="0 2 0 2"/>
             <TextBox Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}" Margin="0 5 0 0"
                      Style="{StaticResource MaterialDesignOutlinedTextBox}" Padding="8 4"
-                     materialDesign:HintAssist.Hint="Поиск параметра" materialDesign:HintAssist.IsFloating="False"
+                     materialDesign:HintAssist.Hint="{x:Static loc:Strings.AddParameter_Search}" materialDesign:HintAssist.IsFloating="False"
                      materialDesign:TextFieldAssist.HasLeadingIcon="True" materialDesign:TextFieldAssist.LeadingIcon="Magnify"
                      materialDesign:TextFieldAssist.HasClearButton="True"/>
             <Border BorderThickness="1" BorderBrush="{StaticResource BIMPlugins.PrimaryBrush}" Margin="0 5">
@@ -38,7 +39,7 @@
                 </ListBox>
             </Border>
 
-            <Button Content="ОК" Margin="0 5" Command="{Binding RunCommand}" Style="{StaticResource MaterialDesignPaperButton}" Height="28" Padding="0"/>
+            <Button Content="{x:Static loc:Strings.Ok}" Margin="0 5" Command="{Binding RunCommand}" Style="{StaticResource MaterialDesignPaperButton}" Height="28" Padding="0"/>
         </StackPanel>
     </Border>
 </Window>

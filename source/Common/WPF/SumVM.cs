@@ -4,6 +4,7 @@ using BIMPlugins.Bars;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.ExtStorage.Extensions.UtilsExtensions;
+using BIMPlugins.Localization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.Generic;
@@ -14,7 +15,8 @@ namespace BIMPlugins.Common.WPF
 {
     public partial class SumVM : ObservableObject
     {
-        private const string DefaultParameterName = "Длина";
+        // The built-in "Length" parameter, chosen by default; its name is in the language of Revit.
+        private static readonly string DefaultParameterName = LabelUtils.GetLabelFor(BuiltInParameter.CURVE_ELEM_LENGTH);
 
         [ObservableProperty] private int _count;
         [ObservableProperty] private double _sum;
@@ -40,7 +42,7 @@ namespace BIMPlugins.Common.WPF
 
                 var elements = selectedElems.Count != 0
                     ? selectedElems
-                    : _uiDoc.PickElements("Выберите элементы")?.ToList();
+                    : _uiDoc.PickElements(Strings.SelectElements)?.ToList();
 
                 if (elements != null)
                     SetElements(elements);

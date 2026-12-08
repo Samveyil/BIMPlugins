@@ -3,6 +3,7 @@ using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.Families.WPF;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using System.Linq;
 
@@ -12,20 +13,20 @@ namespace BIMPlugins.Families
     [Regeneration(RegenerationOption.Manual)]
     public class FamilyCheckerCmd : IExternalCommand
     {
-        private const string Title = "Проверить семейство";
+        private static string Title => Strings.FamilyChecker_Title;
 
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
             var uiDoc = commandData.Application.ActiveUIDocument;
 
             var famInstance = uiDoc.ToSelectedElements().OfType<FamilyInstance>().FirstOrDefault()
-                ?? uiDoc.PickElement<FamilyInstance>("Выберите экземпляр семейства");
+                ?? uiDoc.PickElement<FamilyInstance>(Strings.FamilyChecker_PickInstance);
             if (famInstance == null)
                 return Result.Cancelled;
 
             if (!famInstance.Symbol.Family.IsEditable)
             {
-                MessageDialog.Show("Это семейство нельзя открыть для редактирования.", Title, icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.FamilyChecker_NotEditable, Title, icon: MessageIcon.Warning);
                 return Result.Cancelled;
             }
 
@@ -36,7 +37,7 @@ namespace BIMPlugins.Families
             }
             catch (Autodesk.Revit.Exceptions.ApplicationException ex)
             {
-                MessageDialog.Show($"Не удалось прочитать семейство: {ex.Message}", Title, icon: MessageIcon.Error);
+                MessageDialog.Show(string.Format(Strings.FamilyChecker_ReadFailed, ex.Message), Title, icon: MessageIcon.Error);
                 return Result.Failed;
             }
 

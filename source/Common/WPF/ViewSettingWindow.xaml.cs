@@ -1,21 +1,21 @@
 ﻿using Autodesk.Revit.DB.Events;
 using Autodesk.Revit.UI;
 using Autodesk.Revit.UI.Events;
+using BIMPlugins.Localization;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Controls;
 
 namespace BIMPlugins.Common.WPF
 {
-    /// <summary>
-    /// Логика взаимодействия для ViewSettingWindow.xaml
-    /// </summary>
     public partial class ViewSettingWindow : UserControl, IDockablePaneProvider
     {
         private readonly UIControlledApplication uiControlApp;
 
         public static readonly DockablePaneId PaneId = new DockablePaneId(new Guid("7C1430C2-03B8-4026-826A-DC542003CD8E"));
 
-        public const string Title = "Управление видимостью";
+        public static string Title => Strings.ViewSettings_Title;
 
         private ViewSettingsVM VM { get; } = new();
 
@@ -85,13 +85,26 @@ namespace BIMPlugins.Common.WPF
                 catch { }
             }
         }
+        // The transactions that change filters or the temporary view properties, in a Russian and an English Revit.
+        private static readonly HashSet<string> RefreshTransactions = new(StringComparer.OrdinalIgnoreCase)
+        {
+            "Фильтр", "Свойства временного вида",
+            "Filter", "Temporary View Properties"
+        };
+
+        // Activating a viewport on a sheet by double-clicking it, in a Russian and an English Revit.
+        private static readonly HashSet<string> ActivateViewportTransactions = new(StringComparer.OrdinalIgnoreCase)
+        {
+            "Активация видового экрана",
+            "Activate viewport"
+        };
+
         private void Application_DocumentChanged(object sender, DocumentChangedEventArgs e)
         {
             try
             {
-                var names = e.GetTransactionNames();
                 var refresh = e.Operation == UndoOperation.TransactionCommitted
-                    ? names.Contains("Фильтр") || names.Contains("Свойства временного вида")
+                    ? e.GetTransactionNames().Any(RefreshTransactions.Contains)
                     : e.Operation == UndoOperation.TransactionUndone || e.Operation == UndoOperation.TransactionRedone;
 
                 if (refresh)
@@ -103,7 +116,7 @@ namespace BIMPlugins.Common.WPF
         {
             try
             {
-                if (e.GetFailuresAccessor().GetTransactionName() == "Активация видового экрана")
+                if (ActivateViewportTransactions.Contains(e.GetFailuresAccessor().GetTransactionName()))
                 {
                     VM.Refresh();
                 }

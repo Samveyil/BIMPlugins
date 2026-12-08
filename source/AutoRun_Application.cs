@@ -4,6 +4,7 @@ using Autodesk.Revit.UI.Events;
 using BIMPlugins.Docs.Classes;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using System;
 using System.Collections.Generic;
@@ -32,6 +33,7 @@ namespace BIMPlugins
         public Result OnStartup(UIControlledApplication application)
         {
             _uiControlApp = application;
+            StringsCulture.Apply(application);
             _versionNumber = _uiApp.Application.VersionNumber;
 
             switch (Environment.GetCommandLineArgs().FirstOrDefault(arg => arg.StartsWith("/")))
@@ -64,7 +66,7 @@ namespace BIMPlugins
                 var xVersion = ReadVersion(settingsFile);
                 if (xVersion == null)
                 {
-                    MessageDialog.Show($"Нет проектов для открытия в Revit {_versionNumber}.", "Найти проект", icon: MessageIcon.Warning);
+                    MessageDialog.Show(string.Format(Strings.Docs_NoProjectsToOpen, _versionNumber), Strings.Docs_FindProject, icon: MessageIcon.Warning);
                     return;
                 }
 
@@ -86,11 +88,11 @@ namespace BIMPlugins
                 }
 
                 if (errors.Count != 0)
-                    ReportDialog.Show(errors, "Не удалось открыть");
+                    ReportDialog.Show(errors, Strings.Docs_OpenFailed);
             }
             catch (Exception ex)
             {
-                MessageDialog.Show(ex.Message, "Найти проект", icon: MessageIcon.Error);
+                MessageDialog.Show(ex.Message, Strings.Docs_FindProject, icon: MessageIcon.Error);
             }
             finally
             {
@@ -109,13 +111,13 @@ namespace BIMPlugins
             }
             catch (Exception ex)
             {
-                MessageDialog.Show(ex.Message, "Освобождение элементов", icon: MessageIcon.Error);
+                MessageDialog.Show(ex.Message, Strings.Relinquish_Relinquishing, icon: MessageIcon.Error);
                 return;
             }
 
             if (xVersion == null)
             {
-                MessageDialog.Show($"Нет проектов для освобождения элементов в Revit {_versionNumber}.", "Освобождение элементов", icon: MessageIcon.Warning);
+                MessageDialog.Show(string.Format(Strings.Docs_NoProjectsToRelinquish, _versionNumber), Strings.Relinquish_Relinquishing, icon: MessageIcon.Warning);
                 return;
             }
 
@@ -145,7 +147,7 @@ namespace BIMPlugins
                     toShow.Add(error);
             }
 
-            ReportDialog.Show(toShow, "Освобождение элементов");
+            ReportDialog.Show(toShow, Strings.Relinquish_Relinquishing);
 
             // This Revit was started only to relinquish: it closes without asking about the projects.
             Process.GetCurrentProcess().Kill();
@@ -163,12 +165,12 @@ namespace BIMPlugins
             var relinquished = WorksharingUtils.RelinquishOwnership(doc, new RelinquishOptions(true), null);
             if (relinquished.GetRelinquishedWorksets().Count != 0 || relinquished.GetRelinquishedElements().Count != 0)
             {
-                result = $"{fileName}: элементы пользователя {username} освобождены";
+                result = string.Format(Strings.Relinquish_Done, fileName, username);
             }
             else
             {
-                doc.SynchronizeWithCentral("Освобождение элементов за пользователя");
-                result = $"{fileName}: элементы пользователя {username} освобождены синхронизацией";
+                doc.SynchronizeWithCentral(Strings.Relinquish_SyncComment);
+                result = string.Format(Strings.Relinquish_DoneBySync, fileName, username);
             }
 
             doc.Close(false);

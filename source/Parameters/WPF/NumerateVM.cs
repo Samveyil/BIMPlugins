@@ -3,6 +3,7 @@ using Autodesk.Revit.UI;
 using BIMPlugins.Bars;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -13,7 +14,7 @@ namespace BIMPlugins.Parameters.WPF
 {
     public partial class NumerateVM : ObservableObject
     {
-        public const string Title = "Нумерация элементов";
+        public static string Title => Strings.Numerate_Title;
 
         [ObservableProperty] private string _prefix;
         [ObservableProperty] private int _number = 1;
@@ -60,14 +61,14 @@ namespace BIMPlugins.Parameters.WPF
 
                     while (true)
                     {
-                        var element = _uiDoc.PickElement($"Выберите элемент с номером {Prefix}{Number}. Esc — завершить нумерацию");
+                        var element = _uiDoc.PickElement(string.Format(Strings.Numerate_PickNext, $"{Prefix}{Number}"));
                         if (element == null)
                             break;
 
                         var parameter = element.ToParameter(SelectedParameter.Id);
                         if (parameter == null || parameter.IsReadOnly)
                         {
-                            MessageDialog.Show($"У элемента «{element.Name}» нет параметра «{parameterName}» или его нельзя изменить. Выберите другой элемент.",
+                            MessageDialog.Show(string.Format(Strings.Numerate_NoParameter, element.Name, parameterName),
                                 Title, icon: MessageIcon.Warning);
                             continue;
                         }
@@ -87,7 +88,7 @@ namespace BIMPlugins.Parameters.WPF
             }
             catch (Autodesk.Revit.Exceptions.ApplicationException ex)
             {
-                MessageDialog.Show($"Нумерация остановлена: {ex.Message}", Title, icon: MessageIcon.Error);
+                MessageDialog.Show(string.Format(Strings.Numerate_Stopped, ex.Message), Title, icon: MessageIcon.Error);
             }
             finally
             {

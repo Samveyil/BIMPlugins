@@ -4,6 +4,7 @@ using Autodesk.Revit.UI;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.ExtStorage.FailuresProcessing;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,8 +15,8 @@ namespace BIMPlugins.Parameters
     [Regeneration(RegenerationOption.Manual)]
     public class CopyPropertiesCmd : IExternalCommand
     {
-        private const string Title = "Копировать свойства";
-        private const string TargetPrompt = "Выберите элемент для копирования свойств. Esc — завершить";
+        private static string Title => Strings.CopyProperties_Title;
+        private static string TargetPrompt => Strings.CopyProperties_PickTarget;
 
         // The type is changed as a whole, not through these parameters.
         private static readonly HashSet<BuiltInParameter> TypeParameters =
@@ -31,7 +32,7 @@ namespace BIMPlugins.Parameters
             var uiDoc = RevitAPI.UIDocument;
             var doc = uiDoc.Document;
 
-            var hostElement = uiDoc.PickElement("Выберите элемент, с которого нужно копировать свойства");
+            var hostElement = uiDoc.PickElement(Strings.CopyProperties_PickSource);
             if (hostElement == null)
                 return Result.Cancelled;
 
@@ -94,7 +95,7 @@ namespace BIMPlugins.Parameters
             }
 
             if (failed.Count != 0)
-                ReportDialog.Show(failed, "Не удалось скопировать");
+                ReportDialog.Show(failed, Strings.CopyProperties_Failed);
 
             return Result.Succeeded;
         }

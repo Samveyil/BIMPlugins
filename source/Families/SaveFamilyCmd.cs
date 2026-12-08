@@ -2,6 +2,7 @@
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using System;
 using System.IO;
@@ -14,7 +15,7 @@ namespace BIMPlugins.Families
     [Regeneration(RegenerationOption.Manual)]
     public class SaveFamilyCmd : IExternalCommand
     {
-        private const string Title = "Сохранить семейство";
+        private static string Title => Strings.SaveFamily_Title;
 
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
@@ -24,13 +25,13 @@ namespace BIMPlugins.Families
 
             if (!doc.IsFamilyDocument)
             {
-                MessageDialog.Show("Откройте семейство.", Title, icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.SaveFamily_OpenFamily, Title, icon: MessageIcon.Warning);
                 return Result.Cancelled;
             }
 
             if (path.IsNullOrEmpty())
             {
-                MessageDialog.Show("Семейство ещё не сохранено: сохраните его в первый раз обычным способом.", Title, icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.SaveFamily_NotSaved, Title, icon: MessageIcon.Warning);
                 return Result.Cancelled;
             }
 
@@ -38,7 +39,7 @@ namespace BIMPlugins.Families
             var template = uiApp.Application.DefaultProjectTemplate;
             if (!File.Exists(template))
             {
-                MessageDialog.Show("Не найден шаблон проекта по умолчанию (Параметры → Расположение файлов), который откроется вместо семейства.", Title, icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.SaveFamily_NoTemplate, Title, icon: MessageIcon.Warning);
                 return Result.Cancelled;
             }
 
@@ -58,7 +59,7 @@ namespace BIMPlugins.Families
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                MessageDialog.Show($"Не удалось заменить файл семейства: {ex.Message}\n\nСохранённое семейство: {newPath}", Title, icon: MessageIcon.Error);
+                MessageDialog.Show(string.Format(Strings.SaveFamily_ReplaceFailed, ex.Message, newPath), Title, icon: MessageIcon.Error);
                 return Result.Failed;
             }
 

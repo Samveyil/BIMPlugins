@@ -3,6 +3,7 @@ using Autodesk.Revit.UI;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Comparers;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System;
 using System.Collections.Generic;
@@ -13,10 +14,10 @@ namespace BIMPlugins.Common.WPF
 {
     public partial class ViewSettingsVM : ObservableObject
     {
-        private const string Show = "Показать";
-        private const string Hide = "Скрыть";
-        private const string GlobalVisible = "Глобальная настройка (видимые)";
-        private const string GlobalHidden = "Глобальная настройка (скрытые)";
+        private static string Show => Strings.ViewSettings_Show;
+        private static string Hide => Strings.ViewSettings_Hide;
+        private static string GlobalVisible => Strings.ViewSettings_GlobalVisible;
+        private static string GlobalHidden => Strings.ViewSettings_GlobalHidden;
 
         [ObservableProperty] private ObservableCollection<ViewFilter> _viewFilters = [];
         [ObservableProperty] private ObservableCollection<ViewWorkset> _viewWorksets = [];
@@ -97,12 +98,10 @@ namespace BIMPlugins.Common.WPF
             _ => isVisibleByDefault ? GlobalVisible : GlobalHidden
         };
 
-        private static WorksetVisibility ToWorksetVisibility(string visibility) => visibility switch
-        {
-            Show => WorksetVisibility.Visible,
-            Hide => WorksetVisibility.Hidden,
-            _ => WorksetVisibility.UseGlobalSetting
-        };
+        private static WorksetVisibility ToWorksetVisibility(string visibility) =>
+            visibility == Show ? WorksetVisibility.Visible
+            : visibility == Hide ? WorksetVisibility.Hidden
+            : WorksetVisibility.UseGlobalSetting;
 
         private void Enqueue(VisibilityChange change)
         {
@@ -129,7 +128,7 @@ namespace BIMPlugins.Common.WPF
 
             if (changes.Count == 0) return;
 
-            using (Transaction t = new Transaction(view.Document, "Изменить видимость"))
+            using (Transaction t = new Transaction(view.Document, Strings.ViewSettings_Transaction))
             {
                 t.Start();
 

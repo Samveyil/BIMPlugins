@@ -5,6 +5,7 @@ using Autodesk.Revit.UI.Selection;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.ExtStorage.Extensions.UtilsExtensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using System.Linq;
 
@@ -19,14 +20,14 @@ namespace BIMPlugins.Common
             var uiDoc = RevitAPI.UIDocument;
             var doc = uiDoc.Document;
 
-            var references = uiDoc.PickObjects(ObjectType.Face, "Выберите грани");
+            var references = uiDoc.PickObjects(ObjectType.Face, Strings.FaceArea_SelectFaces);
             if (references == null)
                 return Result.Cancelled;
 
             var area = references
                 .Sum(r => ((Face)r.ToElement(doc).GetGeometryObjectFromReference(r)).Area);
 
-            MessageDialog.Show($"{area.ToUnit("m2").Round(3)} м2", "Суммарная площадь", icon: MessageIcon.Information);
+            MessageDialog.Show(string.Format(Strings.FaceArea_Result, area.ToUnit("m2").Round(3)), Strings.FaceArea_Title, icon: MessageIcon.Information);
 
             return Result.Succeeded;
         }

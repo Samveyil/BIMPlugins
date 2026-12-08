@@ -4,6 +4,7 @@ using BIMPlugins.Bars;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.Levels.Classes;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -14,7 +15,7 @@ namespace BIMPlugins.Levels.WPF
 {
     public partial class SetNewLevelVM : ObservableObject
     {
-        private const string Title = "Назначить уровень";
+        private static string Title => Strings.SetNewLevel_Title;
 
         [ObservableProperty] private int _count;
         [ObservableProperty][NotifyCanExecuteChangedFor(nameof(SelectAllCommand))] private Level _oldLevel;
@@ -50,7 +51,7 @@ namespace BIMPlugins.Levels.WPF
                 var selectedElements = _uiDoc.ToSelectedElements();
                 var elements = selectedElements.Count != 0
                     ? selectedElements
-                    : _uiDoc.PickElements("Выберите элементы");
+                    : _uiDoc.PickElements(Strings.SelectElements);
 
                 if (elements != null)
                     SetElements(elements);
@@ -87,7 +88,7 @@ namespace BIMPlugins.Levels.WPF
             RevitOptionsBar.Hide();
 
             var notChanged = _groupElements
-                .Select(e => LevelBindings.Describe(e) + ": в группе")
+                .Select(e => string.Format(Strings.SetNewLevel_InGroup, LevelBindings.Describe(e)))
                 .ToList();
 
             using (Transaction t = new Transaction(_doc, Title))
@@ -96,10 +97,10 @@ namespace BIMPlugins.Levels.WPF
 
                 using (var revitProgressBar = new RevitProgressBar(true))
                 {
-                    revitProgressBar.Run("Назначение нового уровня...", _elements, element =>
+                    revitProgressBar.Run(Strings.SetNewLevel_Progress, _elements, element =>
                     {
                         if (!SetLevel(element))
-                            notChanged.Add(LevelBindings.Describe(element) + ": нет параметра уровня, который можно изменить");
+                            notChanged.Add(string.Format(Strings.SetNewLevel_NoLevelParameter, LevelBindings.Describe(element)));
                     });
 
                     if (revitProgressBar.IsCancelling())
@@ -113,7 +114,7 @@ namespace BIMPlugins.Levels.WPF
             }
 
             if (notChanged.Count != 0)
-                ReportDialog.Show(notChanged, "Уровень не назначен");
+                ReportDialog.Show(notChanged, Strings.SetNewLevel_NotAssigned);
         }
 
         // The element goes to the new level and keeps its place: its offset changes by the height between the levels.

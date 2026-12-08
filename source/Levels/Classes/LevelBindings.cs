@@ -90,7 +90,7 @@ namespace BIMPlugins.Levels.Classes
 
         /// <summary>
         /// Family instances on the work plane of the level: their host is the level and their height is the offset from it,
-        /// "Смещение от главной модели", not a level parameter.
+        /// "Offset from Host", not a level parameter.
         /// </summary>
         public static List<FamilyInstance> FindHosted(Document doc, ElementId levelId, bool withGroupMembers) => new FilteredElementCollector(doc)
             .OfClass(typeof(FamilyInstance))
@@ -101,7 +101,7 @@ namespace BIMPlugins.Levels.Classes
 
         /// <summary>
         /// The offsets of a family instance from the level it stands on: the two ends of a beam,
-        /// or "Смещение от главной модели" of other instances. Empty if none can be changed.
+        /// or "Offset from Host" of other instances. Empty if none can be changed.
         /// </summary>
         public static List<Parameter> GetHostOffsets(Element element)
         {

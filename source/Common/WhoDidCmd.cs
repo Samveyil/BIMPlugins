@@ -3,6 +3,7 @@ using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using System.Linq;
 
@@ -19,7 +20,7 @@ namespace BIMPlugins.Common
 
             if (!doc.IsWorkshared)
             {
-                MessageDialog.Show("Модель не является файлом совместной работы!", "Кто сделал это?", icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.WhoDid_NotWorkshared, Strings.WhoDid_Title, icon: MessageIcon.Warning);
                 return Result.Cancelled;
             }
 
@@ -28,15 +29,15 @@ namespace BIMPlugins.Common
 
             if (selectedElement == null)
             {
-                MessageDialog.Show("Сначала выберите элемент!", "Кто сделал это?", icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.WhoDid_SelectElement, Strings.WhoDid_Title, icon: MessageIcon.Warning);
                 return Result.Cancelled;
             }
 
             var workInfo = WorksharingUtils.GetWorksharingTooltipInfo(doc, selectedElement.Id);
 
             MessageDialog.Show(
-                $"Создатель: {workInfo.Creator}\nВладелец: {workInfo.Owner}\nПоследнее изменение: {workInfo.LastChangedBy}",
-                "Кто сделал это?", icon: MessageIcon.Information);
+                string.Format(Strings.WhoDid_Result, workInfo.Creator, workInfo.Owner, workInfo.LastChangedBy),
+                Strings.WhoDid_Title, icon: MessageIcon.Information);
 
             return Result.Succeeded;
         }

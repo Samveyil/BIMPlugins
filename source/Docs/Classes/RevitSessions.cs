@@ -1,4 +1,5 @@
 using Autodesk.Revit.UI.Events;
+using BIMPlugins.Localization;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -42,7 +43,7 @@ namespace BIMPlugins.Docs.Classes
 
             if (!File.Exists(revitPath))
             {
-                error = $"Revit {version} не найден: {revitPath}";
+                error = string.Format(Strings.Docs_RevitNotFound, version, revitPath);
                 return false;
             }
 
@@ -54,7 +55,7 @@ namespace BIMPlugins.Docs.Classes
             }
             catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
             {
-                error = $"Revit {version} не запустился: {ex.Message}";
+                error = string.Format(Strings.Docs_RevitNotStarted, version, ex.Message);
                 return false;
             }
         }
@@ -86,7 +87,7 @@ namespace BIMPlugins.Docs.Classes
             var path = IniPath(version);
             if (!File.Exists(path))
             {
-                error = $"Revit {version}: нет файла настроек {path}. Запустите эту версию Revit хотя бы раз.";
+                error = string.Format(Strings.Docs_NoSettingsFile, version, path);
                 return false;
             }
 
@@ -112,7 +113,7 @@ namespace BIMPlugins.Docs.Classes
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                error = $"Revit {version}: не удалось записать имя пользователя: {ex.Message}";
+                error = string.Format(Strings.Docs_UsernameFailed, version, ex.Message);
                 return false;
             }
         }

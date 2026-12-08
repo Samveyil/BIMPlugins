@@ -2,6 +2,7 @@
 using Autodesk.Revit.UI;
 using BIMPlugins.Bars;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -33,7 +34,7 @@ namespace BIMPlugins.Common.WPF
         {
             if (_selectedElement is not FamilyInstance familyInstance)
             {
-                MessageDialog.Show("Выбранный элемент не является семейством!", "Быстрый выбор", icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.FastSelect_NotFamily, Strings.FastSelect_Title, icon: MessageIcon.Warning);
                 return;
             }
 

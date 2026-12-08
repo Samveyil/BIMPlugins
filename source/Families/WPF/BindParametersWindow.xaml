@@ -1,13 +1,14 @@
 ﻿<Window x:Class="BIMPlugins.Families.WPF.BindParametersWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:BIMPlugins.Localization"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:local="clr-namespace:BIMPlugins.Families.WPF"
         d:DataContext="{d:DesignInstance local:BindParametersVM}"
         mc:Ignorable="d"
-        Title="Связать параметры" Height="700" Width="550" WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+        Title="{x:Static loc:Strings.BindParameters_Title}" Height="700" Width="550" WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -26,10 +27,10 @@
 
     <StackPanel>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button Width="25" Height="25" Padding="0" Margin="0 0 5 0" Command="{Binding BindByNameCommand}" Style="{StaticResource MaterialDesignFlatButton}" ToolTip="Привязать по имени">
+            <Button Width="25" Height="25" Padding="0" Margin="0 0 5 0" Command="{Binding BindByNameCommand}" Style="{StaticResource MaterialDesignFlatButton}" ToolTip="{x:Static loc:Strings.BindParameters_ByName}">
                 <materialDesign:PackIcon Kind="SwapHorizontalBold" Width="25" Height="25" Foreground="#CC000000"/>
             </Button>
-            <Button Width="25" Height="25" Padding="0" Margin="5 0 5 0" Command="{Binding ClearBindingsCommand}" Style="{StaticResource MaterialDesignFlatButton}" ToolTip="Очистить выбор">
+            <Button Width="25" Height="25" Padding="0" Margin="5 0 5 0" Command="{Binding ClearBindingsCommand}" Style="{StaticResource MaterialDesignFlatButton}" ToolTip="{x:Static loc:Strings.ClearSelection}">
                 <materialDesign:PackIcon Kind="Broom" Width="25" Height="25" Foreground="#CC000000"/>
             </Button>
         </StackPanel>
@@ -67,11 +68,11 @@
                             </Style>
                         </GridView.ColumnHeaderContainerStyle>
 
-                        <GridViewColumn Header="Вложенное семейство" Width="220">
+                        <GridViewColumn Header="{x:Static loc:Strings.BindParameters_Nested}" Width="220">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <Label Content="t" FontWeight="DemiBold" ToolTip="Параметр типа" Visibility="{Binding IsType, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                        <Label Content="t" FontWeight="DemiBold" ToolTip="{x:Static loc:Strings.TypeParameter}" Visibility="{Binding IsType, Converter={StaticResource BooleanToVisibilityConverter}}"
                                                VerticalAlignment="Center" Margin="0 0 2 0"/>
                                         <TextBlock Text="{Binding Parameter.Definition.Name}" VerticalAlignment="Center"/>
                                     </StackPanel>
@@ -79,12 +80,12 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         
-                        <GridViewColumn Header="Родительское семейство" Width="274">
+                        <GridViewColumn Header="{x:Static loc:Strings.BindParameters_Host}" Width="274">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <ComboBox ItemsSource="{Binding FamilyParameters}" SelectedItem="{Binding BindParameter}" Style="{StaticResource MaterialDesignOutlinedComboBox}" Padding="5 3"
                                               materialDesign:TextFieldAssist.HasClearButton="True"
-                                              materialDesign:HintAssist.Hint="– нет –" materialDesign:HintAssist.IsFloating="False" DisplayMemberPath="Definition.Name" Width="260"/>
+                                              materialDesign:HintAssist.Hint="{x:Static loc:Strings.None}" materialDesign:HintAssist.IsFloating="False" DisplayMemberPath="Definition.Name" Width="260"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -93,6 +94,6 @@
             </ListView>
         </Border>
 
-        <Button Content="Выполнить" Style="{StaticResource MaterialDesignPaperButton}" Command="{Binding RunCommand}" Margin="5 10"/>
+        <Button Content="{x:Static loc:Strings.Run}" Style="{StaticResource MaterialDesignPaperButton}" Command="{Binding RunCommand}" Margin="5 10"/>
     </StackPanel>
 </Window>

@@ -5,6 +5,7 @@ using BIMPlugins.ExtStorage.Comparers;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.ExtStorage.Extensions.UtilsExtensions;
 using BIMPlugins.ExtStorage.Methods;
+using BIMPlugins.Localization;
 using BIMPlugins.Views.Classes;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -109,7 +110,7 @@ namespace BIMPlugins.Views.WPF
 
             if (leftShapeIds.Count == 0) return;
 
-            using (Transaction t = new Transaction(Doc, "Удаление оставшихся диапазонов видимости"))
+            using (Transaction t = new Transaction(Doc, Strings.CropBox_DeleteRest))
             {
                 t.Start();
                 Doc.Delete(leftShapeIds);
@@ -119,7 +120,7 @@ namespace BIMPlugins.Views.WPF
 
         private void DeletePlanes()
         {
-            using (Transaction t = new Transaction(Doc, "Скрыть секущую плоскость диапазона видимости"))
+            using (Transaction t = new Transaction(Doc, Strings.CropBox_HidePlaneTransaction))
             {
                 t.Start();
 
@@ -135,7 +136,7 @@ namespace BIMPlugins.Views.WPF
 
         private void DeleteAllShapes()
         {
-            using (Transaction t = new Transaction(Doc, "Удаление всех диапазонов видимости"))
+            using (Transaction t = new Transaction(Doc, Strings.CropBox_DeleteAll))
             {
                 t.Start();
 
@@ -238,11 +239,11 @@ namespace BIMPlugins.Views.WPF
         {
             var doc = _owner.Doc;
 
-            using (TransactionGroup tGroup = new TransactionGroup(doc, "Создание диапазона видимости"))
+            using (TransactionGroup tGroup = new TransactionGroup(doc, Strings.CropBox_Create))
             {
                 tGroup.Start();
 
-                using (Transaction t = new Transaction(doc, "Создание диапазона видимости"))
+                using (Transaction t = new Transaction(doc, Strings.CropBox_Create))
                 {
                     t.Start();
 
@@ -303,7 +304,7 @@ namespace BIMPlugins.Views.WPF
 
         private void DeleteShape()
         {
-            using (Transaction t = new Transaction(_owner.Doc, "Удаление диапазона видимости"))
+            using (Transaction t = new Transaction(_owner.Doc, Strings.CropBox_Delete))
             {
                 t.Start();
 
@@ -322,7 +323,7 @@ namespace BIMPlugins.Views.WPF
             var view3D = _owner.View3D;
             var bbox = DirectShapeId.ToElement(_owner.Doc).get_BoundingBox(view3D);
 
-            using (Transaction t = new Transaction(_owner.Doc, "Обрезка вида по диапазону видимости"))
+            using (Transaction t = new Transaction(_owner.Doc, Strings.CropBox_Crop))
             {
                 t.Start();
                 view3D.SetSectionBox(bbox);
@@ -341,7 +342,7 @@ namespace BIMPlugins.Views.WPF
 
             var cropBox = viewPlan.CropBox;
 
-            using (Transaction t = new Transaction(_owner.Doc, "Показать секущую плоскость диапазона видимости"))
+            using (Transaction t = new Transaction(_owner.Doc, Strings.CropBox_ShowPlaneTransaction))
             {
                 t.Start();
 

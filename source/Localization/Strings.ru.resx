@@ -43,8 +43,7 @@
     <value>Утилиты</value>
   </data>
   <data name="Ribbon_WhoDid" xml:space="preserve">
-    <value>Кто сделал
-это?</value>
+    <value>Кто сделал&#xA;это?</value>
   </data>
   <data name="Ribbon_WhoDidTip" xml:space="preserve">
     <value>Позволяет узнать создателя, владельца и последнего редактора выбранного элемента</value>
@@ -74,22 +73,19 @@
     <value>Поиск отзеркаленных семейств</value>
   </data>
   <data name="Ribbon_ViewSettings" xml:space="preserve">
-    <value>Настройка
-видимости</value>
+    <value>Настройка&#xA;видимости</value>
   </data>
   <data name="Ribbon_ViewSettingsTip" xml:space="preserve">
     <value>Настроить видимость фильтров и рабочих наборов</value>
   </data>
   <data name="Ribbon_FaceArea" xml:space="preserve">
-    <value>Площадь
-граней</value>
+    <value>Площадь&#xA;граней</value>
   </data>
   <data name="Ribbon_FaceAreaTip" xml:space="preserve">
     <value>Вычисляет суммарную площадь выбранных граней</value>
   </data>
   <data name="Ribbon_FastSelect" xml:space="preserve">
-    <value>Быстрый
-выбор</value>
+    <value>Быстрый&#xA;выбор</value>
   </data>
   <data name="Ribbon_FastSelectTip" xml:space="preserve">
     <value>Позволяет выбрать элементы одинаковой категории или все экземпляры одного семейства</value>
@@ -107,36 +103,31 @@
     <value>Виды</value>
   </data>
   <data name="Ribbon_ColourFilter" xml:space="preserve">
-    <value>Цветные
-фильтры</value>
+    <value>Цветные&#xA;фильтры</value>
   </data>
   <data name="Ribbon_ColourFilterTip" xml:space="preserve">
     <value>Позволяет создавать цветные фильтры на виде по значениям выбранного параметра выбранных категорий</value>
   </data>
   <data name="Ribbon_ImageFromLegend" xml:space="preserve">
-    <value>Изображения
-из легенд</value>
+    <value>Изображения&#xA;из легенд</value>
   </data>
   <data name="Ribbon_ImageFromLegendTip" xml:space="preserve">
     <value>Позволяет сохранить в проекте изображения из легенд</value>
   </data>
   <data name="Ribbon_SectionBox" xml:space="preserve">
-    <value>Обрезка
-по уровням</value>
+    <value>Обрезка&#xA;по уровням</value>
   </data>
   <data name="Ribbon_SectionBoxTip" xml:space="preserve">
     <value>Обрезка 3D-вида по выбранным уровням</value>
   </data>
   <data name="Ribbon_CropBox" xml:space="preserve">
-    <value>Секущий
-диапазон</value>
+    <value>Секущий&#xA;диапазон</value>
   </data>
   <data name="Ribbon_CropBoxTip" xml:space="preserve">
     <value>Показ секущего диапазона видов в цвете на 3D</value>
   </data>
   <data name="Ribbon_ActivateById" xml:space="preserve">
-    <value>Перейти
-по Id</value>
+    <value>Перейти&#xA;по Id</value>
   </data>
   <data name="Ribbon_ActivateByIdTip" xml:space="preserve">
     <value>Позволяет открыть вид по его Id или по Id элемента, привязанному к этому виду, из буфера обмена</value>
@@ -151,8 +142,7 @@
     <value>Позволяет заполнить параметр у выбранных элементов по выбранной логике работы</value>
   </data>
   <data name="Ribbon_CopyProperties" xml:space="preserve">
-    <value>Копирование
-свойств</value>
+    <value>Копирование&#xA;свойств</value>
   </data>
   <data name="Ribbon_CopyPropertiesTip" xml:space="preserve">
     <value>Позволяет скопировать свойства с одного элемента на другой</value>
@@ -167,15 +157,13 @@
     <value>Уровни</value>
   </data>
   <data name="Ribbon_MoveLevel" xml:space="preserve">
-    <value>Переместить
-уровень</value>
+    <value>Переместить&#xA;уровень</value>
   </data>
   <data name="Ribbon_MoveLevelTip" xml:space="preserve">
     <value>Позволяет переместить уровень на нужную отметку, не меняя положение элементов в модели</value>
   </data>
   <data name="Ribbon_SetNewLevel" xml:space="preserve">
-    <value>Назначить
-уровень</value>
+    <value>Назначить&#xA;уровень</value>
   </data>
   <data name="Ribbon_SetNewLevelTip" xml:space="preserve">
     <value>Позволяет изменить привязку элемента к уровню</value>
@@ -184,15 +172,13 @@
     <value>Документы</value>
   </data>
   <data name="Ribbon_RSNInfo" xml:space="preserve">
-    <value>Найти
-проект</value>
+    <value>Найти&#xA;проект</value>
   </data>
   <data name="Ribbon_RSNInfoTip" xml:space="preserve">
     <value>Позволяет найти и открыть файл с Revit Server</value>
   </data>
   <data name="Ribbon_Relinquish" xml:space="preserve">
-    <value>Освободить
-элементы</value>
+    <value>Освободить&#xA;элементы</value>
   </data>
   <data name="Ribbon_RelinquishTip" xml:space="preserve">
     <value>Позволяет освободить все забранные элементы в проектах</value>
@@ -213,15 +199,13 @@
     <value>Позволяет пересохранить семейство без увеличения размера файла</value>
   </data>
   <data name="Ribbon_BindParameters" xml:space="preserve">
-    <value>Связать
-параметры</value>
+    <value>Связать&#xA;параметры</value>
   </data>
   <data name="Ribbon_BindParametersTip" xml:space="preserve">
     <value>Позволяет связать параметры между родительским и вложенным семействами</value>
   </data>
   <data name="Ribbon_FamilyChecker" xml:space="preserve">
-    <value>Проверить
-семейство</value>
+    <value>Проверить&#xA;семейство</value>
   </data>
   <data name="Ribbon_FamilyCheckerTip" xml:space="preserve">
     <value>Позволяет проверить работу семейства при изменении параметров</value>
@@ -290,8 +274,7 @@
     <value>Нумерация:</value>
   </data>
   <data name="CopySheets_NumberPosition" xml:space="preserve">
-    <value>При формировании нового номера
-добавлять нумерацию в</value>
+    <value>При формировании нового номера&#xA;добавлять нумерацию в</value>
   </data>
   <data name="CopySheets_Start" xml:space="preserve">
     <value>Начале</value>
@@ -462,13 +445,1017 @@
     <value>Не отмечены листы для нумерации!</value>
   </data>
   <data name="Numbering_NumbersTaken" xml:space="preserve">
-    <value>Номера повторяются или уже заняты листами других групп: {0}.
-Включите «{1}», чтобы оставить эти номера.</value>
+    <value>Номера повторяются или уже заняты листами других групп: {0}.&#xA;Включите «{1}», чтобы оставить эти номера.</value>
   </data>
   <data name="Numbering_Progress" xml:space="preserve">
     <value>Нумерация листов...</value>
   </data>
   <data name="Numbering_Done" xml:space="preserve">
     <value>Листы успешно пронумерованы!</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>Выбрать</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="SelectElements" xml:space="preserve">
+    <value>Выберите элементы</value>
+  </data>
+  <data name="SelectedCount" xml:space="preserve">
+    <value>Выбрано элементов:</value>
+  </data>
+  <data name="ClearSelection" xml:space="preserve">
+    <value>Очистить выбор</value>
+  </data>
+  <data name="TypeParameter" xml:space="preserve">
+    <value>Параметр типа</value>
+  </data>
+  <data name="FastSelect_Title" xml:space="preserve">
+    <value>Быстрый выбор</value>
+  </data>
+  <data name="FastSelect_SelectElement" xml:space="preserve">
+    <value>Выберите элемент!</value>
+  </data>
+  <data name="FastSelect_NotFamily" xml:space="preserve">
+    <value>Выбранный элемент не является семейством!</value>
+  </data>
+  <data name="FastSelect_ActiveView" xml:space="preserve">
+    <value>Текущий вид</value>
+  </data>
+  <data name="FastSelect_WholeModel" xml:space="preserve">
+    <value>Вся модель</value>
+  </data>
+  <data name="FastSelect_ByCategory" xml:space="preserve">
+    <value>По категории</value>
+  </data>
+  <data name="FastSelect_ByFamily" xml:space="preserve">
+    <value>По семейству</value>
+  </data>
+  <data name="FaceArea_SelectFaces" xml:space="preserve">
+    <value>Выберите грани</value>
+  </data>
+  <data name="FaceArea_Title" xml:space="preserve">
+    <value>Суммарная площадь</value>
+  </data>
+  <data name="FaceArea_Result" xml:space="preserve">
+    <value>{0} м2</value>
+  </data>
+  <data name="Mirror_Title" xml:space="preserve">
+    <value>Зеркало</value>
+  </data>
+  <data name="Mirror_NoneFound" xml:space="preserve">
+    <value>Не было найдено отзеркаленных элементов</value>
+  </data>
+  <data name="Mirror_WholeModel" xml:space="preserve">
+    <value>Проверка по всей модели</value>
+  </data>
+  <data name="Mirror_ActiveView" xml:space="preserve">
+    <value>Проверка на активном виде</value>
+  </data>
+  <data name="Rotate_Transaction" xml:space="preserve">
+    <value>Поворот элемента вокруг своей оси</value>
+  </data>
+  <data name="Rotate_Angle" xml:space="preserve">
+    <value>Угол поворота:</value>
+  </data>
+  <data name="Sum_SelectParameter" xml:space="preserve">
+    <value>Выберите параметр:</value>
+  </data>
+  <data name="Sum_Sum" xml:space="preserve">
+    <value>Сумма:</value>
+  </data>
+  <data name="SuperFilter_Title" xml:space="preserve">
+    <value>Суперфильтр</value>
+  </data>
+  <data name="SuperFilter_NotSet" xml:space="preserve">
+    <value>[Не задан]</value>
+  </data>
+  <data name="SuperFilter_NoValue" xml:space="preserve">
+    <value>[Нет значения]</value>
+  </data>
+  <data name="SuperFilter_ScopeWholeModel" xml:space="preserve">
+    <value>Выборка по всем элементам</value>
+  </data>
+  <data name="SuperFilter_ScopeActiveView" xml:space="preserve">
+    <value>Выборка по текущему виду</value>
+  </data>
+  <data name="SuperFilter_ScopeSelection" xml:space="preserve">
+    <value>Выборка по выделенным элементам</value>
+  </data>
+  <data name="SuperFilter_And" xml:space="preserve">
+    <value>И</value>
+  </data>
+  <data name="SuperFilter_Or" xml:space="preserve">
+    <value>Или</value>
+  </data>
+  <data name="SuperFilter_IsolateTransaction" xml:space="preserve">
+    <value>Изолировать выбранные элементы</value>
+  </data>
+  <data name="SuperFilter_HideTransaction" xml:space="preserve">
+    <value>Скрыть выбранные элементы</value>
+  </data>
+  <data name="SuperFilter_SearchCategories" xml:space="preserve">
+    <value>Поиск категорий</value>
+  </data>
+  <data name="SuperFilter_FilterParameters" xml:space="preserve">
+    <value>Фильтр параметров</value>
+  </data>
+  <data name="SuperFilter_Rule" xml:space="preserve">
+    <value>Условие фильтрации:</value>
+  </data>
+  <data name="SuperFilter_SelectChecked" xml:space="preserve">
+    <value>Выбрать отмеченные элементы</value>
+  </data>
+  <data name="SuperFilter_ExcludeChecked" xml:space="preserve">
+    <value>Исключить отмеченные элементы из текущего выбора</value>
+  </data>
+  <data name="SuperFilter_IsolateChecked" xml:space="preserve">
+    <value>Изолировать отмеченные элементы</value>
+  </data>
+  <data name="SuperFilter_HideChecked" xml:space="preserve">
+    <value>Скрыть отмеченные элементы</value>
+  </data>
+  <data name="ViewSettings_Title" xml:space="preserve">
+    <value>Управление видимостью</value>
+  </data>
+  <data name="ViewSettings_Filters" xml:space="preserve">
+    <value>Фильтры</value>
+  </data>
+  <data name="ViewSettings_Worksets" xml:space="preserve">
+    <value>Рабочие наборы</value>
+  </data>
+  <data name="ViewSettings_Name" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="ViewSettings_Visibility" xml:space="preserve">
+    <value>Видимость</value>
+  </data>
+  <data name="ViewSettings_Show" xml:space="preserve">
+    <value>Показать</value>
+  </data>
+  <data name="ViewSettings_Hide" xml:space="preserve">
+    <value>Скрыть</value>
+  </data>
+  <data name="ViewSettings_GlobalVisible" xml:space="preserve">
+    <value>Глобальная настройка (видимые)</value>
+  </data>
+  <data name="ViewSettings_GlobalHidden" xml:space="preserve">
+    <value>Глобальная настройка (скрытые)</value>
+  </data>
+  <data name="ViewSettings_Transaction" xml:space="preserve">
+    <value>Изменить видимость</value>
+  </data>
+  <data name="WhoDid_Title" xml:space="preserve">
+    <value>Кто сделал это?</value>
+  </data>
+  <data name="WhoDid_NotWorkshared" xml:space="preserve">
+    <value>Модель не является файлом совместной работы!</value>
+  </data>
+  <data name="WhoDid_SelectElement" xml:space="preserve">
+    <value>Сначала выберите элемент!</value>
+  </data>
+  <data name="WhoDid_Result" xml:space="preserve">
+    <value>Создатель: {0}&#xA;Владелец: {1}&#xA;Последнее изменение: {2}</value>
+  </data>
+  <data name="Clash_Title" xml:space="preserve">
+    <value>Просмотр коллизий</value>
+  </data>
+  <data name="Clash_StatusActive" xml:space="preserve">
+    <value>Активная</value>
+  </data>
+  <data name="Clash_StatusFixed" xml:space="preserve">
+    <value>Исправленная</value>
+  </data>
+  <data name="Clash_StatusNotClash" xml:space="preserve">
+    <value>Не коллизия</value>
+  </data>
+  <data name="Clash_SetActive" xml:space="preserve">
+    <value>В работу</value>
+  </data>
+  <data name="Clash_SetFixed" xml:space="preserve">
+    <value>Исправлен</value>
+  </data>
+  <data name="Clash_SelectReport" xml:space="preserve">
+    <value>Выберите файл отчета</value>
+  </data>
+  <data name="Clash_ReportFilter" xml:space="preserve">
+    <value>файл XML|*.xml</value>
+  </data>
+  <data name="Clash_ReportIncomplete" xml:space="preserve">
+    <value>Файл отчета не сформирован полностью! Повторите попытку позже.</value>
+  </data>
+  <data name="Clash_NoTestElements" xml:space="preserve">
+    <value>В открытом проекте отсутствуют элементы из этой проверки!</value>
+  </data>
+  <data name="Clash_OverwriteComment" xml:space="preserve">
+    <value>Перезаписать существующий комментарий?</value>
+  </data>
+  <data name="Clash_CommentToRole" xml:space="preserve">
+    <value>Добавить комментарий к ответственному?</value>
+  </data>
+  <data name="Clash_NoElements" xml:space="preserve">
+    <value>В проекте отсутствуют элементы!</value>
+  </data>
+  <data name="Clash_CropTransaction" xml:space="preserve">
+    <value>Обрезать 3D вид</value>
+  </data>
+  <data name="Clash_NoElementsToCheck" xml:space="preserve">
+    <value>В проекте отсутствуют элементы для проверки!</value>
+  </data>
+  <data name="Clash_ElementMissing" xml:space="preserve">
+    <value>В проекте отсутствует один из элементов конфликта</value>
+  </data>
+  <data name="Clash_IntersectError" xml:space="preserve">
+    <value>Невозможно проверить данные элементы на пересечение!&#xA;Это может быть связано с геометрическими неточностями в твердых телах, такими как слегка неровные грани или ребра.&#xA;Также проблема может возникать из-за сложной геометрии одного или обоих тел, например, когда более двух граней сходятся вдоль одного ребра, или присутствуют совпадающие ребра и т. д.</value>
+  </data>
+  <data name="Clash_LinkNotLoaded" xml:space="preserve">
+    <value>Связь {0}.rvt не загружена в проект!</value>
+  </data>
+  <data name="Clash_ViewName" xml:space="preserve">
+    <value>Просмотр коллизий - {0}</value>
+  </data>
+  <data name="Clash_SyncTimeout" xml:space="preserve">
+    <value>Превышено время ожидания.&#xA;Повторите попытку позже</value>
+  </data>
+  <data name="Clash_SyncError" xml:space="preserve">
+    <value>Ошибка при синхронизации!&#xA;Повторите попытку позже</value>
+  </data>
+  <data name="Clash_Browse" xml:space="preserve">
+    <value>Обзор</value>
+  </data>
+  <data name="Clash_Sync" xml:space="preserve">
+    <value>Синхронизация</value>
+  </data>
+  <data name="Clash_ReportPath" xml:space="preserve">
+    <value>Путь до файла отчета</value>
+  </data>
+  <data name="Clash_ReportDate" xml:space="preserve">
+    <value>Дата создания отчета: </value>
+  </data>
+  <data name="Clash_LastSync" xml:space="preserve">
+    <value>Время последней синхронизации: </value>
+  </data>
+  <data name="Clash_SearchTests" xml:space="preserve">
+    <value>Поиск проверок</value>
+  </data>
+  <data name="Clash_Tests" xml:space="preserve">
+    <value>Список проверок</value>
+  </data>
+  <data name="Clash_ActiveTest" xml:space="preserve">
+    <value>Активная проверка</value>
+  </data>
+  <data name="Clash_Clear" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="Clash_FilterStatus" xml:space="preserve">
+    <value>Фильтр по статусу</value>
+  </data>
+  <data name="Clash_FilterLevel" xml:space="preserve">
+    <value>Фильтр по уровню</value>
+  </data>
+  <data name="Clash_FilterRole" xml:space="preserve">
+    <value>Фильтр по ответств.</value>
+  </data>
+  <data name="Clash_FilterFamily" xml:space="preserve">
+    <value>Фильтр по имени семейства</value>
+  </data>
+  <data name="Clash_BothElements" xml:space="preserve">
+    <value>Оба элемента</value>
+  </data>
+  <data name="Clash_UserFilter" xml:space="preserve">
+    <value>Пользовательский фильтр</value>
+  </data>
+  <data name="Clash_FilterSettings" xml:space="preserve">
+    <value>Настройки фильтра</value>
+  </data>
+  <data name="Clash_Name" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Clash_Status" xml:space="preserve">
+    <value>Статус</value>
+  </data>
+  <data name="Clash_LastComment" xml:space="preserve">
+    <value>Последний комментарий</value>
+  </data>
+  <data name="Clash_SelectElements" xml:space="preserve">
+    <value>Выделить элементы</value>
+  </data>
+  <data name="Clash_ShowElements" xml:space="preserve">
+    <value>Показать элементы</value>
+  </data>
+  <data name="Clash_CheckIntersection" xml:space="preserve">
+    <value>Проверить пересечение</value>
+  </data>
+  <data name="Clash_Progress" xml:space="preserve">
+    <value>Прогресс:</value>
+  </data>
+  <data name="Clash_ProgressTip" xml:space="preserve">
+    <value>Процент отработанных конфликтов</value>
+  </data>
+  <data name="Clash_CropSize" xml:space="preserve">
+    <value>Габариты 3D-обрезки</value>
+  </data>
+  <data name="Clash_Mm" xml:space="preserve">
+    <value>мм</value>
+  </data>
+  <data name="Clash_IsolateOnCrop" xml:space="preserve">
+    <value>Изолировать при 3D-обрезке</value>
+  </data>
+  <data name="Clash_Info" xml:space="preserve">
+    <value>Информация об конфликте</value>
+  </data>
+  <data name="Clash_NameLabel" xml:space="preserve">
+    <value>Имя:</value>
+  </data>
+  <data name="Clash_Found" xml:space="preserve">
+    <value>Найден:</value>
+  </data>
+  <data name="Clash_Level" xml:space="preserve">
+    <value>Уровень:</value>
+  </data>
+  <data name="Clash_StatusLabel" xml:space="preserve">
+    <value>Статус:</value>
+  </data>
+  <data name="Clash_Role" xml:space="preserve">
+    <value>Ответственный:</value>
+  </data>
+  <data name="Clash_Comment" xml:space="preserve">
+    <value>Комментарий:</value>
+  </data>
+  <data name="Clash_NewComment" xml:space="preserve">
+    <value>Добавить новый комментарий</value>
+  </data>
+  <data name="Clash_AddComment" xml:space="preserve">
+    <value>Добавить комментарий</value>
+  </data>
+  <data name="Clash_Element1" xml:space="preserve">
+    <value>Элемент 1</value>
+  </data>
+  <data name="Clash_Element2" xml:space="preserve">
+    <value>Элемент 2</value>
+  </data>
+  <data name="Clash_Document" xml:space="preserve">
+    <value>Документ:</value>
+  </data>
+  <data name="Clash_ElementId" xml:space="preserve">
+    <value>Id элемента:</value>
+  </data>
+  <data name="Clash_FamilyName" xml:space="preserve">
+    <value>Имя семейства:</value>
+  </data>
+  <data name="Clash_TypeName" xml:space="preserve">
+    <value>Имя типа:</value>
+  </data>
+  <data name="Clash_Copy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="Clash_History" xml:space="preserve">
+    <value>История изменений</value>
+  </data>
+  <data name="Clash_FilterTitle" xml:space="preserve">
+    <value>Фильтр</value>
+  </data>
+  <data name="Clash_SearchParameter" xml:space="preserve">
+    <value>Поиск параметра</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Поиск</value>
+  </data>
+  <data name="ActivateById_Title" xml:space="preserve">
+    <value>Перейти по Id</value>
+  </data>
+  <data name="ActivateById_NoId" xml:space="preserve">
+    <value>В буфере обмена нет Id элемента этого проекта!</value>
+  </data>
+  <data name="ActivateById_NoView" xml:space="preserve">
+    <value>Элемент не принадлежит ни одному виду!</value>
+  </data>
+  <data name="ColourFilter_Title" xml:space="preserve">
+    <value>Цветные фильтры</value>
+  </data>
+  <data name="ColourFilter_WholeModel" xml:space="preserve">
+    <value>Со всей модели</value>
+  </data>
+  <data name="ColourFilter_ActiveView" xml:space="preserve">
+    <value>С текущего вида</value>
+  </data>
+  <data name="ColourFilter_SurfacesAndLines" xml:space="preserve">
+    <value>Поверхности и линии</value>
+  </data>
+  <data name="ColourFilter_LinesOnly" xml:space="preserve">
+    <value>Только линии</value>
+  </data>
+  <data name="ColourFilter_SurfacesOnly" xml:space="preserve">
+    <value>Только поверхности</value>
+  </data>
+  <data name="ColourFilter_NoSolidFill" xml:space="preserve">
+    <value>В проекте нет образца сплошной заливки!</value>
+  </data>
+  <data name="ColourFilter_HideUnchecked" xml:space="preserve">
+    <value>Скрыть неотмеченные категории</value>
+  </data>
+  <data name="ColourFilter_SelectVisible" xml:space="preserve">
+    <value>Выбрать видимые на виде</value>
+  </data>
+  <data name="ColourFilter_GetValues" xml:space="preserve">
+    <value>Получить значения:</value>
+  </data>
+  <data name="ColourFilter_RandomColors" xml:space="preserve">
+    <value>Задать случайные цвета</value>
+  </data>
+  <data name="ColourFilter_Parameter" xml:space="preserve">
+    <value>Параметр:</value>
+  </data>
+  <data name="ColourFilter_ParameterHint" xml:space="preserve">
+    <value>Укажите параметр для фильтрации</value>
+  </data>
+  <data name="ColourFilter_Color" xml:space="preserve">
+    <value>Цвет фильтра</value>
+  </data>
+  <data name="ColourFilter_Area" xml:space="preserve">
+    <value>Область раскраски элементов:</value>
+  </data>
+  <data name="CropBox_Title" xml:space="preserve">
+    <value>Секущий диапазон на 3D</value>
+  </data>
+  <data name="CropBox_DeleteRest" xml:space="preserve">
+    <value>Удаление оставшихся диапазонов видимости</value>
+  </data>
+  <data name="CropBox_HidePlaneTransaction" xml:space="preserve">
+    <value>Скрыть секущую плоскость диапазона видимости</value>
+  </data>
+  <data name="CropBox_DeleteAll" xml:space="preserve">
+    <value>Удаление всех диапазонов видимости</value>
+  </data>
+  <data name="CropBox_Create" xml:space="preserve">
+    <value>Создание диапазона видимости</value>
+  </data>
+  <data name="CropBox_Delete" xml:space="preserve">
+    <value>Удаление диапазона видимости</value>
+  </data>
+  <data name="CropBox_Crop" xml:space="preserve">
+    <value>Обрезка вида по диапазону видимости</value>
+  </data>
+  <data name="CropBox_ShowPlaneTransaction" xml:space="preserve">
+    <value>Показать секущую плоскость диапазона видимости</value>
+  </data>
+  <data name="CropBox_ShowRange" xml:space="preserve">
+    <value>Показать диапазон видимости вида</value>
+  </data>
+  <data name="CropBox_SectionBox" xml:space="preserve">
+    <value>3D подрезка по диапазону видимости вида</value>
+  </data>
+  <data name="CropBox_OpenView" xml:space="preserve">
+    <value>Открыть вид</value>
+  </data>
+  <data name="CropBox_ShowPlane" xml:space="preserve">
+    <value>Показать секущую плоскость</value>
+  </data>
+  <data name="Legend_Title" xml:space="preserve">
+    <value>Изображения из легенд</value>
+  </data>
+  <data name="Legend_WindowTitle" xml:space="preserve">
+    <value>Изображения из легенды</value>
+  </data>
+  <data name="Legend_SelectLegends" xml:space="preserve">
+    <value>Выберите легенды в диспетчере проекта!</value>
+  </data>
+  <data name="Legend_Transaction" xml:space="preserve">
+    <value>Создание изображений</value>
+  </data>
+  <data name="Legend_Progress" xml:space="preserve">
+    <value>Генерация изображений...</value>
+  </data>
+  <data name="Legend_Done" xml:space="preserve">
+    <value>Изображения созданы и добавлены в проект</value>
+  </data>
+  <data name="Legend_Info" xml:space="preserve">
+    <value>Изображения будут сохранены в узле Визуализация Диспетчера проекта</value>
+  </data>
+  <data name="Legend_Size" xml:space="preserve">
+    <value>Размер</value>
+  </data>
+  <data name="Legend_SetSize" xml:space="preserve">
+    <value>Установить размер</value>
+  </data>
+  <data name="Legend_Pixels" xml:space="preserve">
+    <value>пикселей</value>
+  </data>
+  <data name="Legend_Direction" xml:space="preserve">
+    <value>Направление:</value>
+  </data>
+  <data name="Legend_Vertical" xml:space="preserve">
+    <value>Вертикально</value>
+  </data>
+  <data name="Legend_Horizontal" xml:space="preserve">
+    <value>Горизонтально</value>
+  </data>
+  <data name="Legend_Zoom" xml:space="preserve">
+    <value>Зумирование</value>
+  </data>
+  <data name="Legend_ZoomTo" xml:space="preserve">
+    <value>Выполнить зумирование</value>
+  </data>
+  <data name="Legend_Percent" xml:space="preserve">
+    <value>процентов фактического размера</value>
+  </data>
+  <data name="Legend_Quality" xml:space="preserve">
+    <value>Качество растрового изображения:</value>
+  </data>
+  <data name="SectionBox_Title" xml:space="preserve">
+    <value>Обрезка по уровням</value>
+  </data>
+  <data name="SectionBox_BottomLevel" xml:space="preserve">
+    <value>Нижний уровень:</value>
+  </data>
+  <data name="SectionBox_BottomOffset" xml:space="preserve">
+    <value>Смещение снизу:</value>
+  </data>
+  <data name="SectionBox_TopLevel" xml:space="preserve">
+    <value>Верхний уровень:</value>
+  </data>
+  <data name="SectionBox_TopOffset" xml:space="preserve">
+    <value>Смещение сверху:</value>
+  </data>
+  <data name="SectionBox_BottomAboveTop" xml:space="preserve">
+    <value>Отметка низа выше отметки верха!</value>
+  </data>
+  <data name="SectionBox_Transaction" xml:space="preserve">
+    <value>Граница 3Д вида</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>ОК</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Выбрать все</value>
+  </data>
+  <data name="WhereIsView_Title" xml:space="preserve">
+    <value>Где вид?</value>
+  </data>
+  <data name="WhereIsView_ActiveIsSheet" xml:space="preserve">
+    <value>Активным видом не должен быть лист!</value>
+  </data>
+  <data name="WhereIsView_NotPlaced" xml:space="preserve">
+    <value>Вид: {0} не размещен ни на одном листе!</value>
+  </data>
+  <data name="WhereIsView_SheetId" xml:space="preserve">
+    <value>Id листа</value>
+  </data>
+  <data name="WhereIsView_SheetName" xml:space="preserve">
+    <value>Имя листа</value>
+  </data>
+  <data name="WhereIsView_GoToSheet" xml:space="preserve">
+    <value>Перейти на лист</value>
+  </data>
+  <data name="SpecSchedule_Title" xml:space="preserve">
+    <value>Ведомость спецификаций</value>
+  </data>
+  <data name="SpecSchedule_ScheduleName" xml:space="preserve">
+    <value>Спецификация: {0}</value>
+  </data>
+  <data name="SpecSchedule_ExcelReadError" xml:space="preserve">
+    <value>Не удалось прочитать файл Excel. Если он открыт в Excel, закройте его.&#xA;&#xA;{0}</value>
+  </data>
+  <data name="SpecSchedule_ExcelFile" xml:space="preserve">
+    <value>Файл Excel</value>
+  </data>
+  <data name="SpecSchedule_MissingSheets" xml:space="preserve">
+    <value>В проекте нет листов с номерами: {0}</value>
+  </data>
+  <data name="SpecSchedule_SelectExcel" xml:space="preserve">
+    <value>Выберите файл Excel</value>
+  </data>
+  <data name="SpecSchedule_ExcelFilter" xml:space="preserve">
+    <value>файл Excel|*.xlsx</value>
+  </data>
+  <data name="SpecSchedule_UniqueName" xml:space="preserve">
+    <value>Введите уникальное имя ведомости!</value>
+  </data>
+  <data name="SpecSchedule_Transaction" xml:space="preserve">
+    <value>Генерация спецификаций из Excel</value>
+  </data>
+  <data name="SpecSchedule_Renamed" xml:space="preserve">
+    <value>Спецификации с этими именами уже есть в проекте, новые получили имена по умолчанию:&#xA;{0}</value>
+  </data>
+  <data name="SpecSchedule_HeaderSheet" xml:space="preserve">
+    <value>Лист</value>
+  </data>
+  <data name="SpecSchedule_HeaderName" xml:space="preserve">
+    <value>Наименование</value>
+  </data>
+  <data name="SpecSchedule_HeaderNote" xml:space="preserve">
+    <value>Примечание</value>
+  </data>
+  <data name="SpecSchedule_SheetsWithSchedules" xml:space="preserve">
+    <value>Листы со спецификациями</value>
+  </data>
+  <data name="SpecSchedule_Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="SpecSchedule_NewName" xml:space="preserve">
+    <value>Имя новой ведомости</value>
+  </data>
+  <data name="SpecSchedule_Refresh" xml:space="preserve">
+    <value>Обновить ведомость</value>
+  </data>
+  <data name="SpecSchedule_SelectExisting" xml:space="preserve">
+    <value>Выберите существующую ведомость</value>
+  </data>
+  <data name="SpecSchedule_UseTitle" xml:space="preserve">
+    <value>Поиск заголовка спецификации</value>
+  </data>
+  <data name="SpecSchedule_SheetNumberParameter" xml:space="preserve">
+    <value>Параметр номера листа</value>
+  </data>
+  <data name="SpecSchedule_Font" xml:space="preserve">
+    <value>Шрифт</value>
+  </data>
+  <data name="SpecSchedule_Italic" xml:space="preserve">
+    <value>Курсив</value>
+  </data>
+  <data name="SpecSchedule_UseExcel" xml:space="preserve">
+    <value>Использовать файл Excel</value>
+  </data>
+  <data name="SpecSchedule_FilePath" xml:space="preserve">
+    <value>Путь до файла</value>
+  </data>
+  <data name="SpecSchedule_Sort" xml:space="preserve">
+    <value>Отсортировать</value>
+  </data>
+  <data name="SpecSchedule_SortTip" xml:space="preserve">
+    <value>Сортировка ведомости спецификаций</value>
+  </data>
+  <data name="SpecSchedule_ColumnSchedule" xml:space="preserve">
+    <value>Имя спецификации</value>
+  </data>
+  <data name="SpecSchedule_ColumnIndexName" xml:space="preserve">
+    <value>Имя в ведомости</value>
+  </data>
+  <data name="SpecSchedule_ColumnSheetNumber" xml:space="preserve">
+    <value>Номер&#xA;листа</value>
+  </data>
+  <data name="CopyProperties_Title" xml:space="preserve">
+    <value>Копировать свойства</value>
+  </data>
+  <data name="CopyProperties_PickTarget" xml:space="preserve">
+    <value>Выберите элемент для копирования свойств. Esc — завершить</value>
+  </data>
+  <data name="CopyProperties_PickSource" xml:space="preserve">
+    <value>Выберите элемент, с которого нужно копировать свойства</value>
+  </data>
+  <data name="CopyProperties_Failed" xml:space="preserve">
+    <value>Не удалось скопировать</value>
+  </data>
+  <data name="Numerate_Title" xml:space="preserve">
+    <value>Нумерация элементов</value>
+  </data>
+  <data name="Numerate_PickElement" xml:space="preserve">
+    <value>Выберите элемент, параметры которого нужно нумеровать</value>
+  </data>
+  <data name="Numerate_NoTextParameters" xml:space="preserve">
+    <value>У элемента нет текстовых параметров, в которые можно записать номер.</value>
+  </data>
+  <data name="Numerate_PickNext" xml:space="preserve">
+    <value>Выберите элемент с номером {0}. Esc — завершить нумерацию</value>
+  </data>
+  <data name="Numerate_NoParameter" xml:space="preserve">
+    <value>У элемента «{0}» нет параметра «{1}» или его нельзя изменить. Выберите другой элемент.</value>
+  </data>
+  <data name="Numerate_Stopped" xml:space="preserve">
+    <value>Нумерация остановлена: {0}</value>
+  </data>
+  <data name="Numerate_Prefix" xml:space="preserve">
+    <value>Префикс:</value>
+  </data>
+  <data name="Numerate_StartNumber" xml:space="preserve">
+    <value>Стартовый номер:</value>
+  </data>
+  <data name="Numerate_Parameter" xml:space="preserve">
+    <value>Параметр для нумерации:</value>
+  </data>
+  <data name="SetParameter_Title" xml:space="preserve">
+    <value>Заполнить параметры</value>
+  </data>
+  <data name="SetParameter_Progress" xml:space="preserve">
+    <value>Обработка элементов...</value>
+  </data>
+  <data name="SetParameter_WriteFailed" xml:space="preserve">
+    <value>Не удалось записать «{0}»</value>
+  </data>
+  <data name="SetParameter_Source" xml:space="preserve">
+    <value>Источник данных</value>
+  </data>
+  <data name="SetParameter_FixedValue" xml:space="preserve">
+    <value>Фиксированное значение</value>
+  </data>
+  <data name="SetParameter_FromParameter" xml:space="preserve">
+    <value>Из другого параметра</value>
+  </data>
+  <data name="SetParameter_SourceParameter" xml:space="preserve">
+    <value>Исходный параметр</value>
+  </data>
+  <data name="SetParameter_ByFormula" xml:space="preserve">
+    <value>По конструктору</value>
+  </data>
+  <data name="SetParameter_FormulaHint" xml:space="preserve">
+    <value>[Ширина]x[Высота]</value>
+  </data>
+  <data name="SetParameter_PickParameter" xml:space="preserve">
+    <value>Выбрать параметр</value>
+  </data>
+  <data name="SetParameter_Target" xml:space="preserve">
+    <value>Целевой параметр</value>
+  </data>
+  <data name="SetParameter_TargetHint" xml:space="preserve">
+    <value>Параметр для записи</value>
+  </data>
+  <data name="AddParameter_Title" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="AddParameter_Prompt" xml:space="preserve">
+    <value>Выберите параметр, который будет&#xA;добавлен в формулу</value>
+  </data>
+  <data name="AddParameter_Search" xml:space="preserve">
+    <value>Поиск параметра</value>
+  </data>
+  <data name="MoveLevel_Title" xml:space="preserve">
+    <value>Переместить уровень</value>
+  </data>
+  <data name="MoveLevel_Progress" xml:space="preserve">
+    <value>Перемещение уровня...</value>
+  </data>
+  <data name="MoveLevel_Top" xml:space="preserve">
+    <value>{0}, верх</value>
+  </data>
+  <data name="MoveLevel_LeftOnCopy" xml:space="preserve">
+    <value>Остались на уровне «{0}»: {1}</value>
+  </data>
+  <data name="MoveLevel_Moved" xml:space="preserve">
+    <value>Переместились вместе с уровнем</value>
+  </data>
+  <data name="MoveLevel_Level" xml:space="preserve">
+    <value>Уровень:</value>
+  </data>
+  <data name="MoveLevel_Elevation" xml:space="preserve">
+    <value>Высотная отметка:</value>
+  </data>
+  <data name="SetNewLevel_Title" xml:space="preserve">
+    <value>Назначить уровень</value>
+  </data>
+  <data name="SetNewLevel_InGroup" xml:space="preserve">
+    <value>{0}: в группе</value>
+  </data>
+  <data name="SetNewLevel_Progress" xml:space="preserve">
+    <value>Назначение нового уровня...</value>
+  </data>
+  <data name="SetNewLevel_NoLevelParameter" xml:space="preserve">
+    <value>{0}: нет параметра уровня, который можно изменить</value>
+  </data>
+  <data name="SetNewLevel_NotAssigned" xml:space="preserve">
+    <value>Уровень не назначен</value>
+  </data>
+  <data name="SetNewLevel_OldLevel" xml:space="preserve">
+    <value>Старый уровень:</value>
+  </data>
+  <data name="SetNewLevel_NewLevel" xml:space="preserve">
+    <value>Новый уровень:</value>
+  </data>
+  <data name="Docs_RevitNotFound" xml:space="preserve">
+    <value>Revit {0} не найден: {1}</value>
+  </data>
+  <data name="Docs_RevitNotStarted" xml:space="preserve">
+    <value>Revit {0} не запустился: {1}</value>
+  </data>
+  <data name="Docs_NoSettingsFile" xml:space="preserve">
+    <value>Revit {0}: нет файла настроек {1}. Запустите эту версию Revit хотя бы раз.</value>
+  </data>
+  <data name="Docs_UsernameFailed" xml:space="preserve">
+    <value>Revit {0}: не удалось записать имя пользователя: {1}</value>
+  </data>
+  <data name="Docs_FindProject" xml:space="preserve">
+    <value>Найти проект</value>
+  </data>
+  <data name="Docs_OpenFailed" xml:space="preserve">
+    <value>Не удалось открыть</value>
+  </data>
+  <data name="Docs_NoProjectsToOpen" xml:space="preserve">
+    <value>Нет проектов для открытия в Revit {0}.</value>
+  </data>
+  <data name="Docs_NoProjectsToRelinquish" xml:space="preserve">
+    <value>Нет проектов для освобождения элементов в Revit {0}.</value>
+  </data>
+  <data name="Docs_Detach" xml:space="preserve">
+    <value>Отсоединить модель?</value>
+  </data>
+  <data name="Docs_OpenInThisSession" xml:space="preserve">
+    <value>Открыть в текущем сеансе?</value>
+  </data>
+  <data name="CloseDocs_Title" xml:space="preserve">
+    <value>Закрыть документы</value>
+  </data>
+  <data name="CloseDocs_NoBackground" xml:space="preserve">
+    <value>Фоновых документов нет.</value>
+  </data>
+  <data name="CloseDocs_NotClosed" xml:space="preserve">
+    <value>{0} — не удалось закрыть</value>
+  </data>
+  <data name="CloseDocs_Closed" xml:space="preserve">
+    <value>Закрытые документы</value>
+  </data>
+  <data name="Relinquish_Title" xml:space="preserve">
+    <value>Освободить элементы</value>
+  </data>
+  <data name="Relinquish_Relinquishing" xml:space="preserve">
+    <value>Освобождение элементов</value>
+  </data>
+  <data name="Relinquish_SyncComment" xml:space="preserve">
+    <value>Освобождение элементов за пользователя</value>
+  </data>
+  <data name="Relinquish_Done" xml:space="preserve">
+    <value>{0}: элементы пользователя {1} освобождены</value>
+  </data>
+  <data name="Relinquish_DoneBySync" xml:space="preserve">
+    <value>{0}: элементы пользователя {1} освобождены синхронизацией</value>
+  </data>
+  <data name="Relinquish_RevitProjects" xml:space="preserve">
+    <value>Проекты Revit|*.rvt</value>
+  </data>
+  <data name="Relinquish_SelectProject" xml:space="preserve">
+    <value>Выберите проект Revit</value>
+  </data>
+  <data name="Relinquish_User" xml:space="preserve">
+    <value>Пользователь</value>
+  </data>
+  <data name="Relinquish_EnterName" xml:space="preserve">
+    <value>Укажите имя</value>
+  </data>
+  <data name="Relinquish_Browse" xml:space="preserve">
+    <value>Проводник</value>
+  </data>
+  <data name="Relinquish_Projects" xml:space="preserve">
+    <value>Проект(ы)</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>– нет –</value>
+  </data>
+  <data name="Families_OtherGroup" xml:space="preserve">
+    <value>Прочее</value>
+  </data>
+  <data name="BindParameters_Title" xml:space="preserve">
+    <value>Связать параметры</value>
+  </data>
+  <data name="BindParameters_OpenHost" xml:space="preserve">
+    <value>Откройте семейство, в которое вложено связываемое семейство.</value>
+  </data>
+  <data name="BindParameters_PickNested" xml:space="preserve">
+    <value>Выберите экземпляр вложенного семейства</value>
+  </data>
+  <data name="BindParameters_NoParameter" xml:space="preserve">
+    <value>нет</value>
+  </data>
+  <data name="BindParameters_Failed" xml:space="preserve">
+    <value>Не удалось связать</value>
+  </data>
+  <data name="BindParameters_ByName" xml:space="preserve">
+    <value>Привязать по имени</value>
+  </data>
+  <data name="BindParameters_Nested" xml:space="preserve">
+    <value>Вложенное семейство</value>
+  </data>
+  <data name="BindParameters_Host" xml:space="preserve">
+    <value>Родительское семейство</value>
+  </data>
+  <data name="FamilyChecker_Title" xml:space="preserve">
+    <value>Проверить семейство</value>
+  </data>
+  <data name="FamilyChecker_PickInstance" xml:space="preserve">
+    <value>Выберите экземпляр семейства</value>
+  </data>
+  <data name="FamilyChecker_NotEditable" xml:space="preserve">
+    <value>Это семейство нельзя открыть для редактирования.</value>
+  </data>
+  <data name="FamilyChecker_ReadFailed" xml:space="preserve">
+    <value>Не удалось прочитать семейство: {0}</value>
+  </data>
+  <data name="FamilyChecker_StepNotPositive" xml:space="preserve">
+    <value>{0}: шаг должен быть больше нуля.</value>
+  </data>
+  <data name="FamilyChecker_FromAboveTo" xml:space="preserve">
+    <value>{0}: «от» больше, чем «до».</value>
+  </data>
+  <data name="FamilyChecker_ListForYesNo" xml:space="preserve">
+    <value>{0}: список не применим к параметру Да/Нет.</value>
+  </data>
+  <data name="FamilyChecker_ListEmpty" xml:space="preserve">
+    <value>{0}: список значений пуст.</value>
+  </data>
+  <data name="FamilyChecker_TestCountNotPositive" xml:space="preserve">
+    <value>Количество тестов должно быть больше нуля.</value>
+  </data>
+  <data name="FamilyChecker_NoTableRows" xml:space="preserve">
+    <value>В таблице «{0}» нет строк со значениями всех её параметров.</value>
+  </data>
+  <data name="FamilyChecker_NotCreated" xml:space="preserve">
+    <value>Тесты не созданы</value>
+  </data>
+  <data name="FamilyChecker_InstanceDeleted" xml:space="preserve">
+    <value>Экземпляр семейства удалён.</value>
+  </data>
+  <data name="FamilyChecker_SetTransaction" xml:space="preserve">
+    <value>Задать параметры</value>
+  </data>
+  <data name="FamilyChecker_SetFailed" xml:space="preserve">
+    <value>Не удалось задать: {0}</value>
+  </data>
+  <data name="FamilyChecker_WindowTitle" xml:space="preserve">
+    <value>Настройка параметров</value>
+  </data>
+  <data name="FamilyChecker_Parameter" xml:space="preserve">
+    <value>Параметр</value>
+  </data>
+  <data name="FamilyChecker_Mode" xml:space="preserve">
+    <value>Режим</value>
+  </data>
+  <data name="FamilyChecker_Value" xml:space="preserve">
+    <value>Значение</value>
+  </data>
+  <data name="FamilyChecker_Range" xml:space="preserve">
+    <value>Диапазон</value>
+  </data>
+  <data name="FamilyChecker_Fixed" xml:space="preserve">
+    <value>Фикс</value>
+  </data>
+  <data name="FamilyChecker_List" xml:space="preserve">
+    <value>Список</value>
+  </data>
+  <data name="FamilyChecker_Table" xml:space="preserve">
+    <value>Таблица</value>
+  </data>
+  <data name="FamilyChecker_From" xml:space="preserve">
+    <value>от</value>
+  </data>
+  <data name="FamilyChecker_To" xml:space="preserve">
+    <value>до</value>
+  </data>
+  <data name="FamilyChecker_Step" xml:space="preserve">
+    <value>Шаг:</value>
+  </data>
+  <data name="FamilyChecker_YesNo" xml:space="preserve">
+    <value>Да/Нет</value>
+  </data>
+  <data name="FamilyChecker_YesNoHint" xml:space="preserve">
+    <value>Да - 1; Нет - 0</value>
+  </data>
+  <data name="FamilyChecker_ParameterValue" xml:space="preserve">
+    <value>Значение параметра</value>
+  </data>
+  <data name="FamilyChecker_ParameterValues" xml:space="preserve">
+    <value>Значения параметов</value>
+  </data>
+  <data name="FamilyChecker_NotApplicable" xml:space="preserve">
+    <value>Не применимо!</value>
+  </data>
+  <data name="FamilyChecker_NotInTable" xml:space="preserve">
+    <value>Отсутствует в таблице!</value>
+  </data>
+  <data name="FamilyChecker_Generate" xml:space="preserve">
+    <value>Генерация тестов</value>
+  </data>
+  <data name="FamilyChecker_TestCount" xml:space="preserve">
+    <value>Количество тестов:</value>
+  </data>
+  <data name="FamilyChecker_CreateTests" xml:space="preserve">
+    <value>Создать тесты</value>
+  </data>
+  <data name="SaveFamily_Title" xml:space="preserve">
+    <value>Сохранить семейство</value>
+  </data>
+  <data name="SaveFamily_OpenFamily" xml:space="preserve">
+    <value>Откройте семейство.</value>
+  </data>
+  <data name="SaveFamily_NotSaved" xml:space="preserve">
+    <value>Семейство ещё не сохранено: сохраните его в первый раз обычным способом.</value>
+  </data>
+  <data name="SaveFamily_NoTemplate" xml:space="preserve">
+    <value>Не найден шаблон проекта по умолчанию (Параметры → Расположение файлов), который откроется вместо семейства.</value>
+  </data>
+  <data name="SaveFamily_ReplaceFailed" xml:space="preserve">
+    <value>Не удалось заменить файл семейства: {0}&#xA;&#xA;Сохранённое семейство: {1}</value>
   </data>
 </root>

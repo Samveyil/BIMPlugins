@@ -4,6 +4,7 @@ using BIMPlugins.Bars;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.ExtStorage.Extensions.UtilsExtensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Views.Classes;
 using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -16,7 +17,7 @@ namespace BIMPlugins.Views.WPF
 {
     public partial class SectionBoxVM : ObservableObject
     {
-        private const string Title = "Обрезка по уровням";
+        private static string Title => Strings.SectionBox_Title;
 
         [ObservableProperty][NotifyCanExecuteChangedFor(nameof(RunCommand))] private Level _topLevel;
         [ObservableProperty][NotifyCanExecuteChangedFor(nameof(RunCommand))] private Level _bottomLevel;
@@ -52,13 +53,13 @@ namespace BIMPlugins.Views.WPF
 
                 if (bottomElev >= topElev)
                 {
-                    MessageDialog.Show("Отметка низа выше отметки верха!", Title, icon: MessageIcon.Warning);
+                    MessageDialog.Show(Strings.SectionBox_BottomAboveTop, Title, icon: MessageIcon.Warning);
                     return;
                 }
 
                 var view3D = ViewGraphics.GetUser3DView(_doc);
 
-                using (Transaction t = new Transaction(_doc, "Граница 3Д вида"))
+                using (Transaction t = new Transaction(_doc, Strings.SectionBox_Transaction))
                 {
                     t.Start();
 
@@ -74,7 +75,7 @@ namespace BIMPlugins.Views.WPF
             }
             catch (Exception ex)
             {
-                MessageDialog.Show($"{ex.Message}\n{ex.StackTrace}", "Ошибка", icon: MessageIcon.Error);
+                MessageDialog.Show($"{ex.Message}\n{ex.StackTrace}", Strings.Error, icon: MessageIcon.Error);
             }
         }
 

@@ -1,5 +1,6 @@
 ﻿using Autodesk.Revit.DB;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System;
 
@@ -53,10 +54,10 @@ namespace BIMPlugins.Families.Classes
         // Why the values set for the mode cannot be used, or null.
         public string GetError() => ModeIndex switch
         {
-            0 when !IsYesNo && Step <= 0 => $"{Name}: шаг должен быть больше нуля.",
-            0 when !IsYesNo && MinValue > MaxValue => $"{Name}: «от» больше, чем «до».",
-            2 when IsYesNo => $"{Name}: список не применим к параметру Да/Нет.",
-            2 when GetListValues().Length == 0 => $"{Name}: список значений пуст.",
+            0 when !IsYesNo && Step <= 0 => string.Format(Strings.FamilyChecker_StepNotPositive, Name),
+            0 when !IsYesNo && MinValue > MaxValue => string.Format(Strings.FamilyChecker_FromAboveTo, Name),
+            2 when IsYesNo => string.Format(Strings.FamilyChecker_ListForYesNo, Name),
+            2 when GetListValues().Length == 0 => string.Format(Strings.FamilyChecker_ListEmpty, Name),
             _ => null,
         };
     }

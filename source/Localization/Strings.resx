@@ -43,8 +43,7 @@
     <value>Utilities</value>
   </data>
   <data name="Ribbon_WhoDid" xml:space="preserve">
-    <value>Who Did
-This?</value>
+    <value>Who Did&#xA;This?</value>
   </data>
   <data name="Ribbon_WhoDidTip" xml:space="preserve">
     <value>Shows the creator, the owner and the last editor of the selected element</value>
@@ -74,22 +73,19 @@ This?</value>
     <value>Finds mirrored families</value>
   </data>
   <data name="Ribbon_ViewSettings" xml:space="preserve">
-    <value>Visibility
-Settings</value>
+    <value>Visibility&#xA;Settings</value>
   </data>
   <data name="Ribbon_ViewSettingsTip" xml:space="preserve">
     <value>Sets the visibility of filters and worksets</value>
   </data>
   <data name="Ribbon_FaceArea" xml:space="preserve">
-    <value>Face
-Area</value>
+    <value>Face&#xA;Area</value>
   </data>
   <data name="Ribbon_FaceAreaTip" xml:space="preserve">
     <value>Calculates the total area of the selected faces</value>
   </data>
   <data name="Ribbon_FastSelect" xml:space="preserve">
-    <value>Quick
-Select</value>
+    <value>Quick&#xA;Select</value>
   </data>
   <data name="Ribbon_FastSelectTip" xml:space="preserve">
     <value>Selects the elements of the same category or all the instances of one family</value>
@@ -107,36 +103,31 @@ Select</value>
     <value>Views</value>
   </data>
   <data name="Ribbon_ColourFilter" xml:space="preserve">
-    <value>Color
-Filters</value>
+    <value>Color&#xA;Filters</value>
   </data>
   <data name="Ribbon_ColourFilterTip" xml:space="preserve">
     <value>Creates color filters in the view by the values of the chosen parameter of the chosen categories</value>
   </data>
   <data name="Ribbon_ImageFromLegend" xml:space="preserve">
-    <value>Images
-from Legends</value>
+    <value>Images&#xA;from Legends</value>
   </data>
   <data name="Ribbon_ImageFromLegendTip" xml:space="preserve">
     <value>Saves the images of legends in the project</value>
   </data>
   <data name="Ribbon_SectionBox" xml:space="preserve">
-    <value>Crop
-by Levels</value>
+    <value>Crop&#xA;by Levels</value>
   </data>
   <data name="Ribbon_SectionBoxTip" xml:space="preserve">
     <value>Crops a 3D view by the selected levels</value>
   </data>
   <data name="Ribbon_CropBox" xml:space="preserve">
-    <value>View
-Range</value>
+    <value>View&#xA;Range</value>
   </data>
   <data name="Ribbon_CropBoxTip" xml:space="preserve">
     <value>Shows the view ranges of views in color in 3D</value>
   </data>
   <data name="Ribbon_ActivateById" xml:space="preserve">
-    <value>Go
-to Id</value>
+    <value>Go&#xA;to Id</value>
   </data>
   <data name="Ribbon_ActivateByIdTip" xml:space="preserve">
     <value>Opens a view by its Id, or by the Id of an element on it, from the clipboard</value>
@@ -145,15 +136,13 @@ to Id</value>
     <value>Parameters</value>
   </data>
   <data name="Ribbon_SetParameterValue" xml:space="preserve">
-    <value>Parameter
-Filler</value>
+    <value>Parameter&#xA;Filler</value>
   </data>
   <data name="Ribbon_SetParameterValueTip" xml:space="preserve">
     <value>Fills a parameter of the selected elements by the chosen rule</value>
   </data>
   <data name="Ribbon_CopyProperties" xml:space="preserve">
-    <value>Copy
-Properties</value>
+    <value>Copy&#xA;Properties</value>
   </data>
   <data name="Ribbon_CopyPropertiesTip" xml:space="preserve">
     <value>Copies the properties of one element to another</value>
@@ -168,15 +157,13 @@ Properties</value>
     <value>Levels</value>
   </data>
   <data name="Ribbon_MoveLevel" xml:space="preserve">
-    <value>Move
-Level</value>
+    <value>Move&#xA;Level</value>
   </data>
   <data name="Ribbon_MoveLevelTip" xml:space="preserve">
     <value>Moves a level to the required elevation without moving the elements of the model</value>
   </data>
   <data name="Ribbon_SetNewLevel" xml:space="preserve">
-    <value>Assign
-Level</value>
+    <value>Assign&#xA;Level</value>
   </data>
   <data name="Ribbon_SetNewLevelTip" xml:space="preserve">
     <value>Changes the level an element is hosted by</value>
@@ -185,15 +172,13 @@ Level</value>
     <value>Documents</value>
   </data>
   <data name="Ribbon_RSNInfo" xml:space="preserve">
-    <value>Find
-Project</value>
+    <value>Find&#xA;Project</value>
   </data>
   <data name="Ribbon_RSNInfoTip" xml:space="preserve">
     <value>Finds and opens a file on Revit Server</value>
   </data>
   <data name="Ribbon_Relinquish" xml:space="preserve">
-    <value>Relinquish
-Elements</value>
+    <value>Relinquish&#xA;Elements</value>
   </data>
   <data name="Ribbon_RelinquishTip" xml:space="preserve">
     <value>Relinquishes all the borrowed elements in projects</value>
@@ -214,15 +199,13 @@ Elements</value>
     <value>Saves the family again without growing the file size</value>
   </data>
   <data name="Ribbon_BindParameters" xml:space="preserve">
-    <value>Bind
-Parameters</value>
+    <value>Bind&#xA;Parameters</value>
   </data>
   <data name="Ribbon_BindParametersTip" xml:space="preserve">
     <value>Binds the parameters of a host family and of a nested family</value>
   </data>
   <data name="Ribbon_FamilyChecker" xml:space="preserve">
-    <value>Check
-Family</value>
+    <value>Check&#xA;Family</value>
   </data>
   <data name="Ribbon_FamilyCheckerTip" xml:space="preserve">
     <value>Checks how the family works when its parameters change</value>
@@ -291,8 +274,7 @@ Family</value>
     <value>Numbering:</value>
   </data>
   <data name="CopySheets_NumberPosition" xml:space="preserve">
-    <value>Put the copy number
-of a new sheet number at the</value>
+    <value>Put the copy number&#xA;of a new sheet number at the</value>
   </data>
   <data name="CopySheets_Start" xml:space="preserve">
     <value>Start</value>
@@ -463,13 +445,1017 @@ of a new sheet number at the</value>
     <value>No sheets are checked for numbering.</value>
   </data>
   <data name="Numbering_NumbersTaken" xml:space="preserve">
-    <value>These numbers are repeated or taken by sheets of other groups: {0}.
-Turn on “{1}” to keep them.</value>
+    <value>These numbers are repeated or taken by sheets of other groups: {0}.&#xA;Turn on “{1}” to keep them.</value>
   </data>
   <data name="Numbering_Progress" xml:space="preserve">
     <value>Numbering sheets...</value>
   </data>
   <data name="Numbering_Done" xml:space="preserve">
     <value>The sheets are renumbered.</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="SelectElements" xml:space="preserve">
+    <value>Select elements</value>
+  </data>
+  <data name="SelectedCount" xml:space="preserve">
+    <value>Selected elements:</value>
+  </data>
+  <data name="ClearSelection" xml:space="preserve">
+    <value>Clear selection</value>
+  </data>
+  <data name="TypeParameter" xml:space="preserve">
+    <value>Type parameter</value>
+  </data>
+  <data name="FastSelect_Title" xml:space="preserve">
+    <value>Quick Select</value>
+  </data>
+  <data name="FastSelect_SelectElement" xml:space="preserve">
+    <value>Select an element first.</value>
+  </data>
+  <data name="FastSelect_NotFamily" xml:space="preserve">
+    <value>The selected element is not a family.</value>
+  </data>
+  <data name="FastSelect_ActiveView" xml:space="preserve">
+    <value>Active view</value>
+  </data>
+  <data name="FastSelect_WholeModel" xml:space="preserve">
+    <value>Whole model</value>
+  </data>
+  <data name="FastSelect_ByCategory" xml:space="preserve">
+    <value>By category</value>
+  </data>
+  <data name="FastSelect_ByFamily" xml:space="preserve">
+    <value>By family</value>
+  </data>
+  <data name="FaceArea_SelectFaces" xml:space="preserve">
+    <value>Select faces</value>
+  </data>
+  <data name="FaceArea_Title" xml:space="preserve">
+    <value>Total area</value>
+  </data>
+  <data name="FaceArea_Result" xml:space="preserve">
+    <value>{0} m²</value>
+  </data>
+  <data name="Mirror_Title" xml:space="preserve">
+    <value>Mirrored</value>
+  </data>
+  <data name="Mirror_NoneFound" xml:space="preserve">
+    <value>No mirrored elements were found.</value>
+  </data>
+  <data name="Mirror_WholeModel" xml:space="preserve">
+    <value>Check the whole model</value>
+  </data>
+  <data name="Mirror_ActiveView" xml:space="preserve">
+    <value>Check the active view</value>
+  </data>
+  <data name="Rotate_Transaction" xml:space="preserve">
+    <value>Rotate elements around their own axis</value>
+  </data>
+  <data name="Rotate_Angle" xml:space="preserve">
+    <value>Rotation angle:</value>
+  </data>
+  <data name="Sum_SelectParameter" xml:space="preserve">
+    <value>Select a parameter:</value>
+  </data>
+  <data name="Sum_Sum" xml:space="preserve">
+    <value>Sum:</value>
+  </data>
+  <data name="SuperFilter_Title" xml:space="preserve">
+    <value>Super Filter</value>
+  </data>
+  <data name="SuperFilter_NotSet" xml:space="preserve">
+    <value>[Not set]</value>
+  </data>
+  <data name="SuperFilter_NoValue" xml:space="preserve">
+    <value>[No value]</value>
+  </data>
+  <data name="SuperFilter_ScopeWholeModel" xml:space="preserve">
+    <value>Select from all elements</value>
+  </data>
+  <data name="SuperFilter_ScopeActiveView" xml:space="preserve">
+    <value>Select from the active view</value>
+  </data>
+  <data name="SuperFilter_ScopeSelection" xml:space="preserve">
+    <value>Select from the selected elements</value>
+  </data>
+  <data name="SuperFilter_And" xml:space="preserve">
+    <value>And</value>
+  </data>
+  <data name="SuperFilter_Or" xml:space="preserve">
+    <value>Or</value>
+  </data>
+  <data name="SuperFilter_IsolateTransaction" xml:space="preserve">
+    <value>Isolate selected elements</value>
+  </data>
+  <data name="SuperFilter_HideTransaction" xml:space="preserve">
+    <value>Hide selected elements</value>
+  </data>
+  <data name="SuperFilter_SearchCategories" xml:space="preserve">
+    <value>Search categories</value>
+  </data>
+  <data name="SuperFilter_FilterParameters" xml:space="preserve">
+    <value>Filter parameters</value>
+  </data>
+  <data name="SuperFilter_Rule" xml:space="preserve">
+    <value>Filter rule:</value>
+  </data>
+  <data name="SuperFilter_SelectChecked" xml:space="preserve">
+    <value>Select the checked elements</value>
+  </data>
+  <data name="SuperFilter_ExcludeChecked" xml:space="preserve">
+    <value>Remove the checked elements from the current selection</value>
+  </data>
+  <data name="SuperFilter_IsolateChecked" xml:space="preserve">
+    <value>Isolate the checked elements</value>
+  </data>
+  <data name="SuperFilter_HideChecked" xml:space="preserve">
+    <value>Hide the checked elements</value>
+  </data>
+  <data name="ViewSettings_Title" xml:space="preserve">
+    <value>Visibility Settings</value>
+  </data>
+  <data name="ViewSettings_Filters" xml:space="preserve">
+    <value>Filters</value>
+  </data>
+  <data name="ViewSettings_Worksets" xml:space="preserve">
+    <value>Worksets</value>
+  </data>
+  <data name="ViewSettings_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="ViewSettings_Visibility" xml:space="preserve">
+    <value>Visibility</value>
+  </data>
+  <data name="ViewSettings_Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="ViewSettings_Hide" xml:space="preserve">
+    <value>Hide</value>
+  </data>
+  <data name="ViewSettings_GlobalVisible" xml:space="preserve">
+    <value>Use global setting (visible)</value>
+  </data>
+  <data name="ViewSettings_GlobalHidden" xml:space="preserve">
+    <value>Use global setting (hidden)</value>
+  </data>
+  <data name="ViewSettings_Transaction" xml:space="preserve">
+    <value>Change visibility</value>
+  </data>
+  <data name="WhoDid_Title" xml:space="preserve">
+    <value>Who Did This?</value>
+  </data>
+  <data name="WhoDid_NotWorkshared" xml:space="preserve">
+    <value>The model is not workshared.</value>
+  </data>
+  <data name="WhoDid_SelectElement" xml:space="preserve">
+    <value>Select an element first.</value>
+  </data>
+  <data name="WhoDid_Result" xml:space="preserve">
+    <value>Created by: {0}&#xA;Owner: {1}&#xA;Last changed by: {2}</value>
+  </data>
+  <data name="Clash_Title" xml:space="preserve">
+    <value>Clash Viewer</value>
+  </data>
+  <data name="Clash_StatusActive" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Clash_StatusFixed" xml:space="preserve">
+    <value>Fixed</value>
+  </data>
+  <data name="Clash_StatusNotClash" xml:space="preserve">
+    <value>Not a clash</value>
+  </data>
+  <data name="Clash_SetActive" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Clash_SetFixed" xml:space="preserve">
+    <value>Fixed</value>
+  </data>
+  <data name="Clash_SelectReport" xml:space="preserve">
+    <value>Select the report file</value>
+  </data>
+  <data name="Clash_ReportFilter" xml:space="preserve">
+    <value>XML file|*.xml</value>
+  </data>
+  <data name="Clash_ReportIncomplete" xml:space="preserve">
+    <value>The report file is not complete yet. Try again later.</value>
+  </data>
+  <data name="Clash_NoTestElements" xml:space="preserve">
+    <value>The open model has none of the elements of this test.</value>
+  </data>
+  <data name="Clash_OverwriteComment" xml:space="preserve">
+    <value>Overwrite the existing comment?</value>
+  </data>
+  <data name="Clash_CommentToRole" xml:space="preserve">
+    <value>Add a comment for the responsible party?</value>
+  </data>
+  <data name="Clash_NoElements" xml:space="preserve">
+    <value>The model has none of the elements.</value>
+  </data>
+  <data name="Clash_CropTransaction" xml:space="preserve">
+    <value>Crop 3D view</value>
+  </data>
+  <data name="Clash_NoElementsToCheck" xml:space="preserve">
+    <value>The model has none of the elements to check.</value>
+  </data>
+  <data name="Clash_ElementMissing" xml:space="preserve">
+    <value>One of the clashing elements is missing from the model.</value>
+  </data>
+  <data name="Clash_IntersectError" xml:space="preserve">
+    <value>These elements cannot be checked for intersection.&#xA;This may be caused by geometric inaccuracies in the solids, such as slightly uneven faces or edges.&#xA;It may also be caused by complex geometry of one or both solids, for example when more than two faces meet along one edge or there are coincident edges.</value>
+  </data>
+  <data name="Clash_LinkNotLoaded" xml:space="preserve">
+    <value>The link {0}.rvt is not loaded in the model.</value>
+  </data>
+  <data name="Clash_ViewName" xml:space="preserve">
+    <value>Clash Viewer - {0}</value>
+  </data>
+  <data name="Clash_SyncTimeout" xml:space="preserve">
+    <value>The wait timed out.&#xA;Try again later.</value>
+  </data>
+  <data name="Clash_SyncError" xml:space="preserve">
+    <value>Synchronization failed.&#xA;Try again later.</value>
+  </data>
+  <data name="Clash_Browse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="Clash_Sync" xml:space="preserve">
+    <value>Synchronize</value>
+  </data>
+  <data name="Clash_ReportPath" xml:space="preserve">
+    <value>Report file path</value>
+  </data>
+  <data name="Clash_ReportDate" xml:space="preserve">
+    <value>Report created: </value>
+  </data>
+  <data name="Clash_LastSync" xml:space="preserve">
+    <value>Last synchronized: </value>
+  </data>
+  <data name="Clash_SearchTests" xml:space="preserve">
+    <value>Search tests</value>
+  </data>
+  <data name="Clash_Tests" xml:space="preserve">
+    <value>Tests</value>
+  </data>
+  <data name="Clash_ActiveTest" xml:space="preserve">
+    <value>Active test</value>
+  </data>
+  <data name="Clash_Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Clash_FilterStatus" xml:space="preserve">
+    <value>Filter by status</value>
+  </data>
+  <data name="Clash_FilterLevel" xml:space="preserve">
+    <value>Filter by level</value>
+  </data>
+  <data name="Clash_FilterRole" xml:space="preserve">
+    <value>Filter by discipline</value>
+  </data>
+  <data name="Clash_FilterFamily" xml:space="preserve">
+    <value>Filter by family name</value>
+  </data>
+  <data name="Clash_BothElements" xml:space="preserve">
+    <value>Both elements</value>
+  </data>
+  <data name="Clash_UserFilter" xml:space="preserve">
+    <value>Custom filter</value>
+  </data>
+  <data name="Clash_FilterSettings" xml:space="preserve">
+    <value>Filter settings</value>
+  </data>
+  <data name="Clash_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Clash_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Clash_LastComment" xml:space="preserve">
+    <value>Last comment</value>
+  </data>
+  <data name="Clash_SelectElements" xml:space="preserve">
+    <value>Select elements</value>
+  </data>
+  <data name="Clash_ShowElements" xml:space="preserve">
+    <value>Show elements</value>
+  </data>
+  <data name="Clash_CheckIntersection" xml:space="preserve">
+    <value>Check intersection</value>
+  </data>
+  <data name="Clash_Progress" xml:space="preserve">
+    <value>Progress:</value>
+  </data>
+  <data name="Clash_ProgressTip" xml:space="preserve">
+    <value>Share of resolved clashes</value>
+  </data>
+  <data name="Clash_CropSize" xml:space="preserve">
+    <value>3D crop margin</value>
+  </data>
+  <data name="Clash_Mm" xml:space="preserve">
+    <value>mm</value>
+  </data>
+  <data name="Clash_IsolateOnCrop" xml:space="preserve">
+    <value>Isolate on 3D crop</value>
+  </data>
+  <data name="Clash_Info" xml:space="preserve">
+    <value>Clash details</value>
+  </data>
+  <data name="Clash_NameLabel" xml:space="preserve">
+    <value>Name:</value>
+  </data>
+  <data name="Clash_Found" xml:space="preserve">
+    <value>Found:</value>
+  </data>
+  <data name="Clash_Level" xml:space="preserve">
+    <value>Level:</value>
+  </data>
+  <data name="Clash_StatusLabel" xml:space="preserve">
+    <value>Status:</value>
+  </data>
+  <data name="Clash_Role" xml:space="preserve">
+    <value>Responsible:</value>
+  </data>
+  <data name="Clash_Comment" xml:space="preserve">
+    <value>Comment:</value>
+  </data>
+  <data name="Clash_NewComment" xml:space="preserve">
+    <value>Add a new comment</value>
+  </data>
+  <data name="Clash_AddComment" xml:space="preserve">
+    <value>Add comment</value>
+  </data>
+  <data name="Clash_Element1" xml:space="preserve">
+    <value>Element 1</value>
+  </data>
+  <data name="Clash_Element2" xml:space="preserve">
+    <value>Element 2</value>
+  </data>
+  <data name="Clash_Document" xml:space="preserve">
+    <value>Document:</value>
+  </data>
+  <data name="Clash_ElementId" xml:space="preserve">
+    <value>Element Id:</value>
+  </data>
+  <data name="Clash_FamilyName" xml:space="preserve">
+    <value>Family name:</value>
+  </data>
+  <data name="Clash_TypeName" xml:space="preserve">
+    <value>Type name:</value>
+  </data>
+  <data name="Clash_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Clash_History" xml:space="preserve">
+    <value>Change history</value>
+  </data>
+  <data name="Clash_FilterTitle" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Clash_SearchParameter" xml:space="preserve">
+    <value>Search parameters</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="ActivateById_Title" xml:space="preserve">
+    <value>Go to Id</value>
+  </data>
+  <data name="ActivateById_NoId" xml:space="preserve">
+    <value>The clipboard holds no Id of an element of this model.</value>
+  </data>
+  <data name="ActivateById_NoView" xml:space="preserve">
+    <value>The element does not belong to any view.</value>
+  </data>
+  <data name="ColourFilter_Title" xml:space="preserve">
+    <value>Color Filters</value>
+  </data>
+  <data name="ColourFilter_WholeModel" xml:space="preserve">
+    <value>From the whole model</value>
+  </data>
+  <data name="ColourFilter_ActiveView" xml:space="preserve">
+    <value>From the active view</value>
+  </data>
+  <data name="ColourFilter_SurfacesAndLines" xml:space="preserve">
+    <value>Surfaces and lines</value>
+  </data>
+  <data name="ColourFilter_LinesOnly" xml:space="preserve">
+    <value>Lines only</value>
+  </data>
+  <data name="ColourFilter_SurfacesOnly" xml:space="preserve">
+    <value>Surfaces only</value>
+  </data>
+  <data name="ColourFilter_NoSolidFill" xml:space="preserve">
+    <value>The model has no solid fill pattern.</value>
+  </data>
+  <data name="ColourFilter_HideUnchecked" xml:space="preserve">
+    <value>Hide unchecked categories</value>
+  </data>
+  <data name="ColourFilter_SelectVisible" xml:space="preserve">
+    <value>Select the categories visible in the view</value>
+  </data>
+  <data name="ColourFilter_GetValues" xml:space="preserve">
+    <value>Get values:</value>
+  </data>
+  <data name="ColourFilter_RandomColors" xml:space="preserve">
+    <value>Set random colors</value>
+  </data>
+  <data name="ColourFilter_Parameter" xml:space="preserve">
+    <value>Parameter:</value>
+  </data>
+  <data name="ColourFilter_ParameterHint" xml:space="preserve">
+    <value>Select the parameter to filter by</value>
+  </data>
+  <data name="ColourFilter_Color" xml:space="preserve">
+    <value>Filter color</value>
+  </data>
+  <data name="ColourFilter_Area" xml:space="preserve">
+    <value>Color elements on:</value>
+  </data>
+  <data name="CropBox_Title" xml:space="preserve">
+    <value>View Ranges in 3D</value>
+  </data>
+  <data name="CropBox_DeleteRest" xml:space="preserve">
+    <value>Delete the remaining view ranges</value>
+  </data>
+  <data name="CropBox_HidePlaneTransaction" xml:space="preserve">
+    <value>Hide the cut plane of the view range</value>
+  </data>
+  <data name="CropBox_DeleteAll" xml:space="preserve">
+    <value>Delete all view ranges</value>
+  </data>
+  <data name="CropBox_Create" xml:space="preserve">
+    <value>Create a view range</value>
+  </data>
+  <data name="CropBox_Delete" xml:space="preserve">
+    <value>Delete the view range</value>
+  </data>
+  <data name="CropBox_Crop" xml:space="preserve">
+    <value>Crop the view by the view range</value>
+  </data>
+  <data name="CropBox_ShowPlaneTransaction" xml:space="preserve">
+    <value>Show the cut plane of the view range</value>
+  </data>
+  <data name="CropBox_ShowRange" xml:space="preserve">
+    <value>Show the view range of the view</value>
+  </data>
+  <data name="CropBox_SectionBox" xml:space="preserve">
+    <value>Crop the 3D view by the view range of the view</value>
+  </data>
+  <data name="CropBox_OpenView" xml:space="preserve">
+    <value>Open the view</value>
+  </data>
+  <data name="CropBox_ShowPlane" xml:space="preserve">
+    <value>Show the cut plane</value>
+  </data>
+  <data name="Legend_Title" xml:space="preserve">
+    <value>Images from Legends</value>
+  </data>
+  <data name="Legend_WindowTitle" xml:space="preserve">
+    <value>Images from Legends</value>
+  </data>
+  <data name="Legend_SelectLegends" xml:space="preserve">
+    <value>Select legends in the Project Browser.</value>
+  </data>
+  <data name="Legend_Transaction" xml:space="preserve">
+    <value>Create images</value>
+  </data>
+  <data name="Legend_Progress" xml:space="preserve">
+    <value>Generating images...</value>
+  </data>
+  <data name="Legend_Done" xml:space="preserve">
+    <value>The images were created and added to the model.</value>
+  </data>
+  <data name="Legend_Info" xml:space="preserve">
+    <value>The images are saved in the Renderings node of the Project Browser.</value>
+  </data>
+  <data name="Legend_Size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Legend_SetSize" xml:space="preserve">
+    <value>Set the size</value>
+  </data>
+  <data name="Legend_Pixels" xml:space="preserve">
+    <value>pixels</value>
+  </data>
+  <data name="Legend_Direction" xml:space="preserve">
+    <value>Direction:</value>
+  </data>
+  <data name="Legend_Vertical" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="Legend_Horizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="Legend_Zoom" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="Legend_ZoomTo" xml:space="preserve">
+    <value>Zoom to</value>
+  </data>
+  <data name="Legend_Percent" xml:space="preserve">
+    <value>percent of the actual size</value>
+  </data>
+  <data name="Legend_Quality" xml:space="preserve">
+    <value>Raster image quality:</value>
+  </data>
+  <data name="SectionBox_Title" xml:space="preserve">
+    <value>Crop by Levels</value>
+  </data>
+  <data name="SectionBox_BottomLevel" xml:space="preserve">
+    <value>Bottom level:</value>
+  </data>
+  <data name="SectionBox_BottomOffset" xml:space="preserve">
+    <value>Bottom offset:</value>
+  </data>
+  <data name="SectionBox_TopLevel" xml:space="preserve">
+    <value>Top level:</value>
+  </data>
+  <data name="SectionBox_TopOffset" xml:space="preserve">
+    <value>Top offset:</value>
+  </data>
+  <data name="SectionBox_BottomAboveTop" xml:space="preserve">
+    <value>The bottom is above the top.</value>
+  </data>
+  <data name="SectionBox_Transaction" xml:space="preserve">
+    <value>3D view bounds</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="WhereIsView_Title" xml:space="preserve">
+    <value>Where Is View?</value>
+  </data>
+  <data name="WhereIsView_ActiveIsSheet" xml:space="preserve">
+    <value>The active view must not be a sheet.</value>
+  </data>
+  <data name="WhereIsView_NotPlaced" xml:space="preserve">
+    <value>The view {0} is not placed on any sheet.</value>
+  </data>
+  <data name="WhereIsView_SheetId" xml:space="preserve">
+    <value>Sheet Id</value>
+  </data>
+  <data name="WhereIsView_SheetName" xml:space="preserve">
+    <value>Sheet name</value>
+  </data>
+  <data name="WhereIsView_GoToSheet" xml:space="preserve">
+    <value>Go to the sheet</value>
+  </data>
+  <data name="SpecSchedule_Title" xml:space="preserve">
+    <value>Schedule Index</value>
+  </data>
+  <data name="SpecSchedule_ScheduleName" xml:space="preserve">
+    <value>Schedule: {0}</value>
+  </data>
+  <data name="SpecSchedule_ExcelReadError" xml:space="preserve">
+    <value>Could not read the Excel file. If it is open in Excel, close it.&#xA;&#xA;{0}</value>
+  </data>
+  <data name="SpecSchedule_ExcelFile" xml:space="preserve">
+    <value>Excel file</value>
+  </data>
+  <data name="SpecSchedule_MissingSheets" xml:space="preserve">
+    <value>The model has no sheets with the numbers: {0}</value>
+  </data>
+  <data name="SpecSchedule_SelectExcel" xml:space="preserve">
+    <value>Select the Excel file</value>
+  </data>
+  <data name="SpecSchedule_ExcelFilter" xml:space="preserve">
+    <value>Excel file|*.xlsx</value>
+  </data>
+  <data name="SpecSchedule_UniqueName" xml:space="preserve">
+    <value>Enter a unique name for the schedule index.</value>
+  </data>
+  <data name="SpecSchedule_Transaction" xml:space="preserve">
+    <value>Generate schedules from Excel</value>
+  </data>
+  <data name="SpecSchedule_Renamed" xml:space="preserve">
+    <value>Schedules with these names already exist in the model; the new ones got default names:&#xA;{0}</value>
+  </data>
+  <data name="SpecSchedule_HeaderSheet" xml:space="preserve">
+    <value>Sheet</value>
+  </data>
+  <data name="SpecSchedule_HeaderName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="SpecSchedule_HeaderNote" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="SpecSchedule_SheetsWithSchedules" xml:space="preserve">
+    <value>Sheets with schedules</value>
+  </data>
+  <data name="SpecSchedule_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SpecSchedule_NewName" xml:space="preserve">
+    <value>New schedule index name</value>
+  </data>
+  <data name="SpecSchedule_Refresh" xml:space="preserve">
+    <value>Update a schedule index</value>
+  </data>
+  <data name="SpecSchedule_SelectExisting" xml:space="preserve">
+    <value>Select an existing schedule index</value>
+  </data>
+  <data name="SpecSchedule_UseTitle" xml:space="preserve">
+    <value>Search for the schedule title</value>
+  </data>
+  <data name="SpecSchedule_SheetNumberParameter" xml:space="preserve">
+    <value>Sheet number parameter</value>
+  </data>
+  <data name="SpecSchedule_Font" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="SpecSchedule_Italic" xml:space="preserve">
+    <value>Italic</value>
+  </data>
+  <data name="SpecSchedule_UseExcel" xml:space="preserve">
+    <value>Use an Excel file</value>
+  </data>
+  <data name="SpecSchedule_FilePath" xml:space="preserve">
+    <value>File path</value>
+  </data>
+  <data name="SpecSchedule_Sort" xml:space="preserve">
+    <value>Sort</value>
+  </data>
+  <data name="SpecSchedule_SortTip" xml:space="preserve">
+    <value>Sort the schedule index</value>
+  </data>
+  <data name="SpecSchedule_ColumnSchedule" xml:space="preserve">
+    <value>Schedule name</value>
+  </data>
+  <data name="SpecSchedule_ColumnIndexName" xml:space="preserve">
+    <value>Name in the index</value>
+  </data>
+  <data name="SpecSchedule_ColumnSheetNumber" xml:space="preserve">
+    <value>Sheet&#xA;No.</value>
+  </data>
+  <data name="CopyProperties_Title" xml:space="preserve">
+    <value>Copy Properties</value>
+  </data>
+  <data name="CopyProperties_PickTarget" xml:space="preserve">
+    <value>Select an element to copy the properties to. Esc to finish</value>
+  </data>
+  <data name="CopyProperties_PickSource" xml:space="preserve">
+    <value>Select the element to copy the properties from</value>
+  </data>
+  <data name="CopyProperties_Failed" xml:space="preserve">
+    <value>Could not copy</value>
+  </data>
+  <data name="Numerate_Title" xml:space="preserve">
+    <value>Element Numbering</value>
+  </data>
+  <data name="Numerate_PickElement" xml:space="preserve">
+    <value>Select the element whose parameters to number</value>
+  </data>
+  <data name="Numerate_NoTextParameters" xml:space="preserve">
+    <value>The element has no text parameters to write the number to.</value>
+  </data>
+  <data name="Numerate_PickNext" xml:space="preserve">
+    <value>Select the element with the number {0}. Esc to stop numbering</value>
+  </data>
+  <data name="Numerate_NoParameter" xml:space="preserve">
+    <value>The element "{0}" has no parameter "{1}", or it cannot be changed. Select another element.</value>
+  </data>
+  <data name="Numerate_Stopped" xml:space="preserve">
+    <value>Numbering stopped: {0}</value>
+  </data>
+  <data name="Numerate_Prefix" xml:space="preserve">
+    <value>Prefix:</value>
+  </data>
+  <data name="Numerate_StartNumber" xml:space="preserve">
+    <value>Start number:</value>
+  </data>
+  <data name="Numerate_Parameter" xml:space="preserve">
+    <value>Parameter to number:</value>
+  </data>
+  <data name="SetParameter_Title" xml:space="preserve">
+    <value>Parameter Filler</value>
+  </data>
+  <data name="SetParameter_Progress" xml:space="preserve">
+    <value>Processing elements...</value>
+  </data>
+  <data name="SetParameter_WriteFailed" xml:space="preserve">
+    <value>Could not write "{0}"</value>
+  </data>
+  <data name="SetParameter_Source" xml:space="preserve">
+    <value>Data source</value>
+  </data>
+  <data name="SetParameter_FixedValue" xml:space="preserve">
+    <value>Fixed value</value>
+  </data>
+  <data name="SetParameter_FromParameter" xml:space="preserve">
+    <value>From another parameter</value>
+  </data>
+  <data name="SetParameter_SourceParameter" xml:space="preserve">
+    <value>Source parameter</value>
+  </data>
+  <data name="SetParameter_ByFormula" xml:space="preserve">
+    <value>By template</value>
+  </data>
+  <data name="SetParameter_FormulaHint" xml:space="preserve">
+    <value>[Width]x[Height]</value>
+  </data>
+  <data name="SetParameter_PickParameter" xml:space="preserve">
+    <value>Select a parameter</value>
+  </data>
+  <data name="SetParameter_Target" xml:space="preserve">
+    <value>Target parameter</value>
+  </data>
+  <data name="SetParameter_TargetHint" xml:space="preserve">
+    <value>Parameter to write</value>
+  </data>
+  <data name="AddParameter_Title" xml:space="preserve">
+    <value>Parameters</value>
+  </data>
+  <data name="AddParameter_Prompt" xml:space="preserve">
+    <value>Select the parameter to add&#xA;to the formula</value>
+  </data>
+  <data name="AddParameter_Search" xml:space="preserve">
+    <value>Search parameters</value>
+  </data>
+  <data name="MoveLevel_Title" xml:space="preserve">
+    <value>Move Level</value>
+  </data>
+  <data name="MoveLevel_Progress" xml:space="preserve">
+    <value>Moving the level...</value>
+  </data>
+  <data name="MoveLevel_Top" xml:space="preserve">
+    <value>{0}, top</value>
+  </data>
+  <data name="MoveLevel_LeftOnCopy" xml:space="preserve">
+    <value>Left on the level "{0}": {1}</value>
+  </data>
+  <data name="MoveLevel_Moved" xml:space="preserve">
+    <value>Moved with the level</value>
+  </data>
+  <data name="MoveLevel_Level" xml:space="preserve">
+    <value>Level:</value>
+  </data>
+  <data name="MoveLevel_Elevation" xml:space="preserve">
+    <value>Elevation:</value>
+  </data>
+  <data name="SetNewLevel_Title" xml:space="preserve">
+    <value>Assign Level</value>
+  </data>
+  <data name="SetNewLevel_InGroup" xml:space="preserve">
+    <value>{0}: in a group</value>
+  </data>
+  <data name="SetNewLevel_Progress" xml:space="preserve">
+    <value>Assigning the new level...</value>
+  </data>
+  <data name="SetNewLevel_NoLevelParameter" xml:space="preserve">
+    <value>{0}: no level parameter that can be changed</value>
+  </data>
+  <data name="SetNewLevel_NotAssigned" xml:space="preserve">
+    <value>Level not assigned</value>
+  </data>
+  <data name="SetNewLevel_OldLevel" xml:space="preserve">
+    <value>Old level:</value>
+  </data>
+  <data name="SetNewLevel_NewLevel" xml:space="preserve">
+    <value>New level:</value>
+  </data>
+  <data name="Docs_RevitNotFound" xml:space="preserve">
+    <value>Revit {0} was not found: {1}</value>
+  </data>
+  <data name="Docs_RevitNotStarted" xml:space="preserve">
+    <value>Revit {0} did not start: {1}</value>
+  </data>
+  <data name="Docs_NoSettingsFile" xml:space="preserve">
+    <value>Revit {0}: there is no settings file {1}. Start this version of Revit at least once.</value>
+  </data>
+  <data name="Docs_UsernameFailed" xml:space="preserve">
+    <value>Revit {0}: could not write the user name: {1}</value>
+  </data>
+  <data name="Docs_FindProject" xml:space="preserve">
+    <value>Find Project</value>
+  </data>
+  <data name="Docs_OpenFailed" xml:space="preserve">
+    <value>Could not open</value>
+  </data>
+  <data name="Docs_NoProjectsToOpen" xml:space="preserve">
+    <value>There are no projects to open in Revit {0}.</value>
+  </data>
+  <data name="Docs_NoProjectsToRelinquish" xml:space="preserve">
+    <value>There are no projects to relinquish elements in Revit {0}.</value>
+  </data>
+  <data name="Docs_Detach" xml:space="preserve">
+    <value>Detach the model?</value>
+  </data>
+  <data name="Docs_OpenInThisSession" xml:space="preserve">
+    <value>Open in the current session?</value>
+  </data>
+  <data name="CloseDocs_Title" xml:space="preserve">
+    <value>Close Documents</value>
+  </data>
+  <data name="CloseDocs_NoBackground" xml:space="preserve">
+    <value>There are no background documents.</value>
+  </data>
+  <data name="CloseDocs_NotClosed" xml:space="preserve">
+    <value>{0}: could not close</value>
+  </data>
+  <data name="CloseDocs_Closed" xml:space="preserve">
+    <value>Closed documents</value>
+  </data>
+  <data name="Relinquish_Title" xml:space="preserve">
+    <value>Relinquish Elements</value>
+  </data>
+  <data name="Relinquish_Relinquishing" xml:space="preserve">
+    <value>Relinquishing elements</value>
+  </data>
+  <data name="Relinquish_SyncComment" xml:space="preserve">
+    <value>Relinquish elements on behalf of a user</value>
+  </data>
+  <data name="Relinquish_Done" xml:space="preserve">
+    <value>{0}: the elements of {1} are relinquished</value>
+  </data>
+  <data name="Relinquish_DoneBySync" xml:space="preserve">
+    <value>{0}: the elements of {1} are relinquished by synchronizing</value>
+  </data>
+  <data name="Relinquish_RevitProjects" xml:space="preserve">
+    <value>Revit projects|*.rvt</value>
+  </data>
+  <data name="Relinquish_SelectProject" xml:space="preserve">
+    <value>Select a Revit project</value>
+  </data>
+  <data name="Relinquish_User" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Relinquish_EnterName" xml:space="preserve">
+    <value>Enter the name</value>
+  </data>
+  <data name="Relinquish_Browse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="Relinquish_Projects" xml:space="preserve">
+    <value>Project(s)</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>– none –</value>
+  </data>
+  <data name="Families_OtherGroup" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="BindParameters_Title" xml:space="preserve">
+    <value>Bind Parameters</value>
+  </data>
+  <data name="BindParameters_OpenHost" xml:space="preserve">
+    <value>Open the family that the family to bind is nested in.</value>
+  </data>
+  <data name="BindParameters_PickNested" xml:space="preserve">
+    <value>Select an instance of the nested family</value>
+  </data>
+  <data name="BindParameters_NoParameter" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="BindParameters_Failed" xml:space="preserve">
+    <value>Could not bind</value>
+  </data>
+  <data name="BindParameters_ByName" xml:space="preserve">
+    <value>Bind by name</value>
+  </data>
+  <data name="BindParameters_Nested" xml:space="preserve">
+    <value>Nested family</value>
+  </data>
+  <data name="BindParameters_Host" xml:space="preserve">
+    <value>Host family</value>
+  </data>
+  <data name="FamilyChecker_Title" xml:space="preserve">
+    <value>Check Family</value>
+  </data>
+  <data name="FamilyChecker_PickInstance" xml:space="preserve">
+    <value>Select a family instance</value>
+  </data>
+  <data name="FamilyChecker_NotEditable" xml:space="preserve">
+    <value>This family cannot be opened for editing.</value>
+  </data>
+  <data name="FamilyChecker_ReadFailed" xml:space="preserve">
+    <value>Could not read the family: {0}</value>
+  </data>
+  <data name="FamilyChecker_StepNotPositive" xml:space="preserve">
+    <value>{0}: the step must be greater than zero.</value>
+  </data>
+  <data name="FamilyChecker_FromAboveTo" xml:space="preserve">
+    <value>{0}: "from" is greater than "to".</value>
+  </data>
+  <data name="FamilyChecker_ListForYesNo" xml:space="preserve">
+    <value>{0}: a list does not apply to a Yes/No parameter.</value>
+  </data>
+  <data name="FamilyChecker_ListEmpty" xml:space="preserve">
+    <value>{0}: the list of values is empty.</value>
+  </data>
+  <data name="FamilyChecker_TestCountNotPositive" xml:space="preserve">
+    <value>The number of tests must be greater than zero.</value>
+  </data>
+  <data name="FamilyChecker_NoTableRows" xml:space="preserve">
+    <value>The table "{0}" has no rows with values for all its parameters.</value>
+  </data>
+  <data name="FamilyChecker_NotCreated" xml:space="preserve">
+    <value>Tests not created</value>
+  </data>
+  <data name="FamilyChecker_InstanceDeleted" xml:space="preserve">
+    <value>The family instance was deleted.</value>
+  </data>
+  <data name="FamilyChecker_SetTransaction" xml:space="preserve">
+    <value>Set parameters</value>
+  </data>
+  <data name="FamilyChecker_SetFailed" xml:space="preserve">
+    <value>Could not set: {0}</value>
+  </data>
+  <data name="FamilyChecker_WindowTitle" xml:space="preserve">
+    <value>Parameter Settings</value>
+  </data>
+  <data name="FamilyChecker_Parameter" xml:space="preserve">
+    <value>Parameter</value>
+  </data>
+  <data name="FamilyChecker_Mode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="FamilyChecker_Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="FamilyChecker_Range" xml:space="preserve">
+    <value>Range</value>
+  </data>
+  <data name="FamilyChecker_Fixed" xml:space="preserve">
+    <value>Fixed</value>
+  </data>
+  <data name="FamilyChecker_List" xml:space="preserve">
+    <value>List</value>
+  </data>
+  <data name="FamilyChecker_Table" xml:space="preserve">
+    <value>Table</value>
+  </data>
+  <data name="FamilyChecker_From" xml:space="preserve">
+    <value>from</value>
+  </data>
+  <data name="FamilyChecker_To" xml:space="preserve">
+    <value>to</value>
+  </data>
+  <data name="FamilyChecker_Step" xml:space="preserve">
+    <value>Step:</value>
+  </data>
+  <data name="FamilyChecker_YesNo" xml:space="preserve">
+    <value>Yes/No</value>
+  </data>
+  <data name="FamilyChecker_YesNoHint" xml:space="preserve">
+    <value>Yes - 1; No - 0</value>
+  </data>
+  <data name="FamilyChecker_ParameterValue" xml:space="preserve">
+    <value>Parameter value</value>
+  </data>
+  <data name="FamilyChecker_ParameterValues" xml:space="preserve">
+    <value>Parameter values</value>
+  </data>
+  <data name="FamilyChecker_NotApplicable" xml:space="preserve">
+    <value>Not applicable!</value>
+  </data>
+  <data name="FamilyChecker_NotInTable" xml:space="preserve">
+    <value>Not in the table!</value>
+  </data>
+  <data name="FamilyChecker_Generate" xml:space="preserve">
+    <value>Test generation</value>
+  </data>
+  <data name="FamilyChecker_TestCount" xml:space="preserve">
+    <value>Number of tests:</value>
+  </data>
+  <data name="FamilyChecker_CreateTests" xml:space="preserve">
+    <value>Create tests</value>
+  </data>
+  <data name="SaveFamily_Title" xml:space="preserve">
+    <value>Save Family</value>
+  </data>
+  <data name="SaveFamily_OpenFamily" xml:space="preserve">
+    <value>Open a family.</value>
+  </data>
+  <data name="SaveFamily_NotSaved" xml:space="preserve">
+    <value>The family is not saved yet: save it the first time the usual way.</value>
+  </data>
+  <data name="SaveFamily_NoTemplate" xml:space="preserve">
+    <value>The default project template (Options → File Locations), which opens in place of the family, was not found.</value>
+  </data>
+  <data name="SaveFamily_ReplaceFailed" xml:space="preserve">
+    <value>Could not replace the family file: {0}&#xA;&#xA;The saved family: {1}</value>
   </data>
 </root>

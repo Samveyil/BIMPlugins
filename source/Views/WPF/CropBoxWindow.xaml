@@ -1,6 +1,7 @@
 ﻿<Window x:Class="BIMPlugins.Views.WPF.CropBoxWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:BIMPlugins.Localization"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
@@ -9,7 +10,7 @@
         d:DataContext="{d:DesignInstance local:CropBoxVM}"
         mc:Ignorable="d"
         WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
-        Title="Секущий диапазон на 3D" Height="740" Width="782">
+        Title="{x:Static loc:Strings.CropBox_Title}" Height="740" Width="782">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -26,7 +27,7 @@
         <StackPanel Orientation="Horizontal" Margin="5">
             <Image Source="/BIMPlugins.Windows;component/Resources/search-32.png" Height="20" Width="20" Margin="5 0"/>
             <TextBox Text="{Binding Filter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="300"
-                     materialDesign:TextFieldAssist.HasClearButton="True" materialDesign:HintAssist.Hint="Поиск" />
+                     materialDesign:TextFieldAssist.HasClearButton="True" materialDesign:HintAssist.Hint="{x:Static loc:Strings.Search}" />
         </StackPanel>
 
         <Border BorderBrush="{StaticResource BIMPlugins.PrimaryBrush}" BorderThickness="1" Margin="5 10">
@@ -47,18 +48,18 @@
 
                                 <Button Width="25" Height="25" Margin="5 0" Style="{StaticResource MaterialDesignFlatButton}" Padding="0"
                                         Visibility="{Binding IsSelected, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                        ToolTip="Показать диапазон видимости вида" Command="{Binding SelectCommand}">
+                                        ToolTip="{x:Static loc:Strings.CropBox_ShowRange}" Command="{Binding SelectCommand}">
                                     <materialDesign:PackIcon Kind="Target" Width="25" Height="25" Foreground="#99000000"/>
                                 </Button>
 
                                 <Button Width="22" Height="22" Style="{StaticResource MaterialDesignFlatButton}" Padding="0"
                                         Visibility="{Binding IsSelected, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                        ToolTip="3D подрезка по диапазону видимости вида" Command="{Binding SectionBoxCommand}">
+                                        ToolTip="{x:Static loc:Strings.CropBox_SectionBox}" Command="{Binding SectionBoxCommand}">
                                     <Image Source="/BIMPlugins.Windows;component/Resources/sectionBox-32.png" Width="22" Height="22"/>
                                 </Button>
 
                                 <Button Width="25" Height="25" Style="{StaticResource MaterialDesignFlatButton}" Padding="0" Margin="5 0 0 0"
-                                        ToolTip="Открыть вид" Command="{Binding OpenViewCommand}">
+                                        ToolTip="{x:Static loc:Strings.CropBox_OpenView}" Command="{Binding OpenViewCommand}">
                                     <materialDesign:PackIcon Kind="OpenInNew" Width="25" Height="25" Foreground="#99000000"/>
                                 </Button>
                             </StackPanel>
@@ -68,6 +69,6 @@
             </ListBox>
         </Border>
 
-        <CheckBox Content="Показать секущую плоскость" IsChecked="{Binding ShowSectionPlane}" Margin="5" Padding="2 0"/>
+        <CheckBox Content="{x:Static loc:Strings.CropBox_ShowPlane}" IsChecked="{Binding ShowSectionPlane}" Margin="5" Padding="2 0"/>
     </StackPanel>
 </Window>

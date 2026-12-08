@@ -3,6 +3,7 @@ using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using System.Linq;
 using System.Windows;
@@ -13,7 +14,7 @@ namespace BIMPlugins.Views
     [Regeneration(RegenerationOption.Manual)]
     public class ActivateByIdCmd : IExternalCommand
     {
-        private const string Title = "Перейти по Id";
+        private static string Title => Strings.ActivateById_Title;
 
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
@@ -30,7 +31,7 @@ namespace BIMPlugins.Views
             var element = ParseId(Clipboard.GetText())?.ToElement(doc);
             if (element == null)
             {
-                MessageDialog.Show("В буфере обмена нет Id элемента этого проекта!", Title, icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.ActivateById_NoId, Title, icon: MessageIcon.Warning);
                 return Result.Cancelled;
             }
 
@@ -42,7 +43,7 @@ namespace BIMPlugins.Views
 
             if (element.OwnerViewId == ElementId.InvalidElementId)
             {
-                MessageDialog.Show("Элемент не принадлежит ни одному виду!", Title, icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.ActivateById_NoView, Title, icon: MessageIcon.Warning);
                 return Result.Cancelled;
             }
 

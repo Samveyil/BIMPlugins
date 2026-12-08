@@ -2,6 +2,7 @@
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Comparers;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
@@ -18,7 +19,7 @@ namespace BIMPlugins.ClashViewer.WPF
         [ObservableProperty] private ObservableCollection<CategoryItem> _categoryItems = [];
         [ObservableProperty] private string _filter;
         [ObservableProperty] private ObservableCollection<CategoryItem> _selectedCategoryItems = [];
-        [ObservableProperty] private string _selectedRule = "Или";
+        [ObservableProperty] private string _selectedRule = Strings.SuperFilter_Or;
 
         partial void OnFilterChanged(string value)
         {
@@ -30,7 +31,7 @@ namespace BIMPlugins.ClashViewer.WPF
 
         private readonly List<Element> _elements;
 
-        public List<string> FilterRules { get; } = ["И", "Или"];
+        public List<string> FilterRules { get; } = [Strings.SuperFilter_And, Strings.SuperFilter_Or];
 #if !R2024_OR_GREATER
         public List<int> FilteredIds { get; private set; } = [];
 #else
@@ -102,7 +103,7 @@ namespace BIMPlugins.ClashViewer.WPF
             }
             else if (item is ParameterItem parameterItem)
             {
-                if (parameterItem.Values.Count != 0 || parameterItem.Name == "Все")
+                if (parameterItem.Values.Count != 0 || parameterItem.Name == Strings.All)
                     return;
 
                 var elements = new FilteredElementCollector(RevitAPI.Document, _elements.Select(e => e.Id).ToList())
@@ -124,10 +125,10 @@ namespace BIMPlugins.ClashViewer.WPF
                         ? parameter.StorageType == StorageType.String
                             ? parameter.AsString()
                             : parameter.AsValueString()
-                        : "[Не задан]";
+                        : Strings.SuperFilter_NotSet;
 
                     if (value.IsNullOrEmpty())
-                        value = "[Нет значения]";
+                        value = Strings.SuperFilter_NoValue;
 
                     if (!valuesDict.ContainsKey(value))
                         valuesDict[value] = [];
@@ -136,8 +137,8 @@ namespace BIMPlugins.ClashViewer.WPF
                 }
 
                 var sortedValues = valuesDict
-                    .OrderBy(kvp => kvp.Key == "[Не задан]" ? 0 : 1)
-                    .ThenBy(kvp => kvp.Key == "[Нет значения]" ? 0 : 1)
+                    .OrderBy(kvp => kvp.Key == Strings.SuperFilter_NotSet ? 0 : 1)
+                    .ThenBy(kvp => kvp.Key == Strings.SuperFilter_NoValue ? 0 : 1)
                     .ThenBy(kvp => kvp.Key, new NaturalComparer())
                     .ToList();
 
@@ -166,7 +167,7 @@ namespace BIMPlugins.ClashViewer.WPF
         {
             if (parameterItem.IsSelected == true)
             {
-                if (parameterItem.Name == "Все")
+                if (parameterItem.Name == Strings.All)
                 {
                     var categoryItem = parameterItem.Parent;
 
@@ -196,7 +197,7 @@ namespace BIMPlugins.ClashViewer.WPF
             }
             else if (parameterItem.IsSelected == false)
             {
-                if (parameterItem.Name == "Все")
+                if (parameterItem.Name == Strings.All)
                 {
                     var categoryItem = parameterItem.Parent;
                     
@@ -303,11 +304,11 @@ namespace BIMPlugins.ClashViewer.WPF
             {
                 var categoryConditions = new List<string>();
 
-                if (SelectedRule == "Или" || categoryItem.Parameters.OfType<ParameterItem>().Count() == 1)
+                if (SelectedRule == Strings.SuperFilter_Or || categoryItem.Parameters.OfType<ParameterItem>().Count() == 1)
                 {
-                    if (categoryItem.Parameters.OfType<ParameterItem>().FirstOrDefault(p => p.Name == "Все") != null)
+                    if (categoryItem.Parameters.OfType<ParameterItem>().FirstOrDefault(p => p.Name == Strings.All) != null)
                     {
-                        categoryConditions.Add("Все");
+                        categoryConditions.Add(Strings.All);
 
                         FilteredIds.AddRange(new FilteredElementCollector(RevitAPI.Document, _elements.Select(e => e.Id).ToList())
                             .OfCategory(categoryItem.BuiltInCategory)
@@ -319,7 +320,7 @@ namespace BIMPlugins.ClashViewer.WPF
                     {
                         var parametersWithValues = new List<string>();
 
-                        foreach (var parameter in categoryItem.Parameters.OfType<ParameterItem>().Where(p => p.Name != "Все"))
+                        foreach (var parameter in categoryItem.Parameters.OfType<ParameterItem>().Where(p => p.Name != Strings.All))
                         {
                             var values = parameter.Values.Select(v => v.Value).ToList();
                             parametersWithValues.Add($"{parameter.Name} = {string.Join(", ", values)}");
@@ -341,7 +342,7 @@ namespace BIMPlugins.ClashViewer.WPF
 #else
                     var allElementsGroups = new List<HashSet<long>>();
 #endif
-                    foreach (var parameter in categoryItem.Parameters.OfType<ParameterItem>().Where(p => p.Name != "Все"))
+                    foreach (var parameter in categoryItem.Parameters.OfType<ParameterItem>().Where(p => p.Name != Strings.All))
                     {
                         var values = parameter.Values.Select(v => v.Value).ToList();
                         parametersWithValues.Add($"{parameter.Name} = {string.Join(", ", values)}");
@@ -368,7 +369,7 @@ namespace BIMPlugins.ClashViewer.WPF
                         FilteredIds.AddRange(commonIds);
                     }
 
-                    categoryConditions.Add($"И: {string.Join("; ", parametersWithValues)}");
+                    categoryConditions.Add($"{Strings.SuperFilter_And}: {string.Join("; ", parametersWithValues)}");
                 }
 
                 filterConditions.Add($"{categoryItem.Name}: {string.Join("; ", categoryConditions)}");
@@ -501,7 +502,7 @@ namespace BIMPlugins.ClashViewer.WPF
 
         public ParameterItem()
         {
-            Name = "Все";
+            Name = Strings.All;
         }
         public ParameterItem(Parameter parameter)
         {

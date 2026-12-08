@@ -1,6 +1,7 @@
 using Autodesk.Revit.DB;
 using BIMPlugins.ExtStorage.Comparers;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System;
 using System.Collections;
@@ -90,7 +91,7 @@ namespace BIMPlugins.Common.WPF
     }
 
     /// <summary>
-    /// A parameter of a category, or the "Все" item that takes the whole category. Its values load when it is
+    /// A parameter of a category, or the "All" item that takes the whole category. Its values load when it is
     /// expanded or ticked first. The tick is three-state: all values, some of them, none.
     /// </summary>
     public partial class ParameterItem : ObservableObject
@@ -122,7 +123,7 @@ namespace BIMPlugins.Common.WPF
         }
 
         public static ParameterItem CreateAll(CategoryItem parent) =>
-            new(parent, "Все", ElementId.InvalidElementId, isTypeParameter: false, isAll: true, isPlaceholder: false);
+            new(parent, Strings.All, ElementId.InvalidElementId, isTypeParameter: false, isAll: true, isPlaceholder: false);
 
         public static ParameterItem CreatePlaceholder(CategoryItem parent) =>
             new(parent, "…", ElementId.InvalidElementId, isTypeParameter: false, isAll: false, isPlaceholder: true);
@@ -224,8 +225,8 @@ namespace BIMPlugins.Common.WPF
             }
         }
 
-        private const string NotSetValue = "[Не задан]";
-        private const string EmptyValue = "[Нет значения]";
+        private static string NotSetValue => Strings.SuperFilter_NotSet;
+        private static string EmptyValue => Strings.SuperFilter_NoValue;
 
         /// <summary>The value as text; null when the element has no such parameter.</summary>
         private static string ReadValue(Parameter parameter)

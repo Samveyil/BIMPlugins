@@ -2,9 +2,6 @@
 
 namespace BIMPlugins.ClashViewer.WPF
 {
-    /// <summary>
-    /// Логика взаимодействия для ClashViewerWindow.xaml
-    /// </summary>
     public partial class ClashViewerWindow : Window
     {
         public ClashViewerWindow(ClashViewerVM vm)

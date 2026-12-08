@@ -1,5 +1,6 @@
 ﻿using Autodesk.Revit.DB;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Sheets.WPF;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System.Linq;
@@ -50,7 +51,7 @@ namespace BIMPlugins.Sheets.Classes
             return ScheduleName.Trim();
         }
 
-        public string Name => "Спецификация: " + ScheduleName;
+        public string Name => string.Format(Strings.SpecSchedule_ScheduleName, ScheduleName);
         public string ScheduleName { get; set; }
         public ViewSchedule Element { get; set; }
         public SheetScheduleItem Parent { get; set; }

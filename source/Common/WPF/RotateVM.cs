@@ -5,6 +5,7 @@ using BIMPlugins.Bars;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.ExtStorage.Extensions.UtilsExtensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -42,7 +43,7 @@ namespace BIMPlugins.Common.WPF
             RevitOptionsBar.Hide(true);
             try
             {
-                var elements = _uiDoc.PickElements(new ModelElementsFilter(), "Выберите элементы");
+                var elements = _uiDoc.PickElements(new ModelElementsFilter(), Strings.SelectElements);
                 if (elements != null)
                 {
                     _elements = elements.ToList();
@@ -64,7 +65,7 @@ namespace BIMPlugins.Common.WPF
             {
                 var angle = Angle.FromDegrees();
 
-                using (Transaction t = new Transaction(_uiDoc.Document, "Поворот элемента вокруг своей оси"))
+                using (Transaction t = new Transaction(_uiDoc.Document, Strings.Rotate_Transaction))
                 {
                     t.Start();
 
@@ -76,7 +77,7 @@ namespace BIMPlugins.Common.WPF
             }
             catch (Exception ex)
             {
-                MessageDialog.Show($"{ex.Message}\n{ex.StackTrace}", "Ошибка", icon: MessageIcon.Error);
+                MessageDialog.Show($"{ex.Message}\n{ex.StackTrace}", Strings.Error, icon: MessageIcon.Error);
             }
             finally
             {

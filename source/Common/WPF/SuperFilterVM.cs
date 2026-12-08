@@ -4,6 +4,7 @@ using BIMPlugins.Classes;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Comparers;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
@@ -28,15 +29,15 @@ namespace BIMPlugins.Common.WPF
 
         public IReadOnlyList<Option<SelectionScope>> Scopes { get; } =
         [
-            new(SelectionScope.WholeModel, "Выборка по всем элементам"),
-            new(SelectionScope.ActiveView, "Выборка по текущему виду"),
-            new(SelectionScope.Selection, "Выборка по выделенным элементам")
+            new(SelectionScope.WholeModel, Strings.SuperFilter_ScopeWholeModel),
+            new(SelectionScope.ActiveView, Strings.SuperFilter_ScopeActiveView),
+            new(SelectionScope.Selection, Strings.SuperFilter_ScopeSelection)
         ];
 
         public IReadOnlyList<Option<FilterRule>> Rules { get; } =
         [
-            new(FilterRule.And, "И"),
-            new(FilterRule.Or, "Или")
+            new(FilterRule.And, Strings.SuperFilter_And),
+            new(FilterRule.Or, Strings.SuperFilter_Or)
         ];
 
         public SuperFilterVM()
@@ -134,11 +135,11 @@ namespace BIMPlugins.Common.WPF
                     break;
 
                 case FilterAction.Isolate when filteredIds.Count != 0:
-                    ChangeActiveView("Изолировать выбранные элементы", view => view.IsolateElementsTemporary(filteredIds));
+                    ChangeActiveView(Strings.SuperFilter_IsolateTransaction, view => view.IsolateElementsTemporary(filteredIds));
                     break;
 
                 case FilterAction.Hide when filteredIds.Count != 0:
-                    ChangeActiveView("Скрыть выбранные элементы", view => view.HideElementsTemporary(filteredIds));
+                    ChangeActiveView(Strings.SuperFilter_HideTransaction, view => view.HideElementsTemporary(filteredIds));
                     break;
             }
         }

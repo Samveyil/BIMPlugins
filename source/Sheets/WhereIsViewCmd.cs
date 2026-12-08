@@ -3,6 +3,7 @@ using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Sheets.WPF;
 using BIMPlugins.Windows;
 using System.Linq;
@@ -19,7 +20,7 @@ namespace BIMPlugins.Sheets
             var view = doc.ActiveView;
             if (view.ViewType == ViewType.DrawingSheet)
             {
-                MessageDialog.Show("Активным видом не должен быть лист!", icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.WhereIsView_ActiveIsSheet, icon: MessageIcon.Warning);
                 return Result.Succeeded;
             }
 
@@ -40,7 +41,7 @@ namespace BIMPlugins.Sheets
 
             if (sheets.Count == 0)
             {
-                MessageDialog.Show($"Вид: {view.Name} не размещен ни на одном листе!", icon: MessageIcon.Information);
+                MessageDialog.Show(string.Format(Strings.WhereIsView_NotPlaced, view.Name), icon: MessageIcon.Information);
                 return Result.Succeeded;
             }
 

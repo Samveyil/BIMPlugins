@@ -2,6 +2,7 @@
 using BIMPlugins.Bars;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -55,16 +56,16 @@ namespace BIMPlugins.Views.WPF
             var created = false;
             using (RevitProgressBar revitProgressBar = new RevitProgressBar(true))
             {
-                using (TransactionGroup tGroup = new TransactionGroup(doc, "Создание изображений"))
+                using (TransactionGroup tGroup = new TransactionGroup(doc, Strings.Legend_Transaction))
                 {
                     tGroup.Start();
 
-                    revitProgressBar.Run("Генерация изображений...", _legends, legend =>
+                    revitProgressBar.Run(Strings.Legend_Progress, _legends, legend =>
                     {
                         uiDoc.ActiveView = legend;
                         exportOptions.ViewName = legend.Name;
 
-                        using (Transaction t = new Transaction(doc, "Создание изображений"))
+                        using (Transaction t = new Transaction(doc, Strings.Legend_Transaction))
                         {
                             t.Start();
 
@@ -101,7 +102,7 @@ namespace BIMPlugins.Views.WPF
             }
 
             if (created)
-                MessageDialog.Show("Изображения созданы и добавлены в проект", "Изображения из легенд", icon: MessageIcon.Information);
+                MessageDialog.Show(Strings.Legend_Done, Strings.Legend_Title, icon: MessageIcon.Information);
         }
 
         public event EventHandler CloseRequest;

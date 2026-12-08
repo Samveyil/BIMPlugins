@@ -4,6 +4,7 @@ using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.ExtStorage.Extensions.UtilsExtensions;
 using BIMPlugins.Families.Classes;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -28,7 +29,7 @@ namespace BIMPlugins.Families.WPF
         private readonly Document _doc;
         private readonly FamilyInstance _famInst;
 
-        // The line of a line-based family as it was placed: "Длина" moves its end.
+        // The line of a line-based family as it was placed: its Length moves the end of the line.
         private readonly Line _line;
 
         private readonly ExternalEvent _exEvent;
@@ -193,7 +194,7 @@ namespace BIMPlugins.Families.WPF
                 .ToList();
 
             if (TestsCount < 1)
-                errors.Insert(0, "Количество тестов должно быть больше нуля.");
+                errors.Insert(0, Strings.FamilyChecker_TestCountNotPositive);
 
             var tables = parameterItems
                 .Where(p => p.ModeIndex == 3 && p.FamilySizeTable != null)
@@ -205,11 +206,11 @@ namespace BIMPlugins.Families.WPF
 
             errors.AddRange(tables
                 .Where(t => t.Rows.Count == 0)
-                .Select(t => $"В таблице «{t.Items[0].TableName}» нет строк со значениями всех её параметров."));
+                .Select(t => string.Format(Strings.FamilyChecker_NoTableRows, t.Items[0].TableName)));
 
             if (errors.Count > 0)
             {
-                ReportDialog.Show(errors, "Тесты не созданы");
+                ReportDialog.Show(errors, Strings.FamilyChecker_NotCreated);
                 return;
             }
 
@@ -265,7 +266,7 @@ namespace BIMPlugins.Families.WPF
 
             if (!_famInst.IsValidObject)
             {
-                ErrorText = "Экземпляр семейства удалён.";
+                ErrorText = Strings.FamilyChecker_InstanceDeleted;
                 return;
             }
 
@@ -273,7 +274,7 @@ namespace BIMPlugins.Families.WPF
             {
                 var failed = new List<string>();
 
-                using (var t = new Transaction(_doc, "Задать параметры"))
+                using (var t = new Transaction(_doc, Strings.FamilyChecker_SetTransaction))
                 {
                     t.Start();
 
@@ -286,7 +287,7 @@ namespace BIMPlugins.Families.WPF
                     t.Commit();
                 }
 
-                ErrorText = failed.Count == 0 ? null : "Не удалось задать: " + string.Join("; ", failed);
+                ErrorText = failed.Count == 0 ? null : string.Format(Strings.FamilyChecker_SetFailed, string.Join("; ", failed));
             }
             catch (Exception ex)
             {
@@ -308,7 +309,7 @@ namespace BIMPlugins.Families.WPF
 
             number = number.FromUnit(param.GetUnitType());
 
-            if (name != "Длина" || _line == null)
+            if ((param.Definition as InternalDefinition)?.BuiltInParameter != BuiltInParameter.FAMILY_LINE_LENGTH_PARAM || _line == null)
                 return param.SetValue(number);
 
             if (number <= _doc.Application.ShortCurveTolerance)

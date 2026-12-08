@@ -4,6 +4,7 @@ using Autodesk.Revit.UI;
 using BIMPlugins.Docs.Classes;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using BIMPlugins.Windows.RevitServer;
 using System.Collections.Generic;
@@ -16,7 +17,7 @@ namespace BIMPlugins.Docs
     [Regeneration(RegenerationOption.Manual)]
     public class RSNInfoCmd : IExternalCommand
     {
-        private const string Title = "Найти проект";
+        private static string Title => Strings.Docs_FindProject;
 
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
@@ -24,7 +25,7 @@ namespace BIMPlugins.Docs
             if (files == null || files.Count == 0)
                 return Result.Cancelled;
 
-            var isDetached = MessageDialog.Show("Отсоединить модель?", Title, MessageButtons.YesNo, MessageIcon.Question) == MessageResult.Yes;
+            var isDetached = MessageDialog.Show(Strings.Docs_Detach, Title, MessageButtons.YesNo, MessageIcon.Question) == MessageResult.Yes;
 
             var groupedFiles = files
                 .GroupBy(f => f.Version)
@@ -36,7 +37,7 @@ namespace BIMPlugins.Docs
             // The projects of this version may open here instead of in another Revit.
             var sameVersionGroup = groupedFiles.FirstOrDefault(g => g.Key == uiApp.Application.VersionNumber);
             if (sameVersionGroup != null
-                && MessageDialog.Show("Открыть в текущем сеансе?", Title, MessageButtons.YesNo, MessageIcon.Question) == MessageResult.Yes)
+                && MessageDialog.Show(Strings.Docs_OpenInThisSession, Title, MessageButtons.YesNo, MessageIcon.Question) == MessageResult.Yes)
                 groupedFiles.Remove(sameVersionGroup);
             else
                 sameVersionGroup = null;
@@ -86,7 +87,7 @@ namespace BIMPlugins.Docs
             }
 
             if (errors.Count != 0)
-                ReportDialog.Show(errors, "Не удалось открыть");
+                ReportDialog.Show(errors, Strings.Docs_OpenFailed);
 
             return Result.Succeeded;
         }

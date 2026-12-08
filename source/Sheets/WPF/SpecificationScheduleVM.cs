@@ -4,6 +4,7 @@ using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Comparers;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.ExtStorage.Extensions.UtilsExtensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Sheets.Classes;
 using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -19,10 +20,10 @@ namespace BIMPlugins.Sheets.WPF
 {
     public partial class SpecificationScheduleVM : ObservableObject
     {
-        private const string Title = "Ведомость спецификаций";
+        private static string Title => Strings.SpecSchedule_Title;
         private const string SchedulePrefix = "BIMPlugins_";
 
-        // The shared parameter "Номер листа" of ADSK, chosen by default as the number shown in the list.
+        // The ADSK shared parameter of the sheet number, chosen by default as the number shown in the list.
         private static readonly Guid SheetNumberParameterGuid = new("b4e34c05-d510-468f-bd86-e753486c8add");
 
         // Line styles of the ADSK template for the borders of the list.
@@ -32,7 +33,7 @@ namespace BIMPlugins.Sheets.WPF
         [ObservableProperty] private string _filter;
         [ObservableProperty] private ICollectionView _sheetGroups;
 
-        [ObservableProperty][NotifyCanExecuteChangedFor(nameof(RunCommand))] private string _newSpecificationName = "Ведомость спецификаций";
+        [ObservableProperty][NotifyCanExecuteChangedFor(nameof(RunCommand))] private string _newSpecificationName = Strings.SpecSchedule_Title;
         [ObservableProperty][NotifyCanExecuteChangedFor(nameof(RunCommand))] private bool _refreshExistOne = false;
         [ObservableProperty][NotifyCanExecuteChangedFor(nameof(RunCommand))] private ViewSchedule _selectedSpecification;
         [ObservableProperty] private Parameter _selectedSheetNumberParameter;
@@ -86,7 +87,7 @@ namespace BIMPlugins.Sheets.WPF
             }
             catch (Exception ex)
             {
-                MessageDialog.Show($"Не удалось прочитать файл Excel. Если он открыт в Excel, закройте его.\n\n{ex.Message}", Title, icon: MessageIcon.Warning);
+                MessageDialog.Show(string.Format(Strings.SpecSchedule_ExcelReadError, ex.Message), Title, icon: MessageIcon.Warning);
                 return;
             }
 
@@ -104,7 +105,7 @@ namespace BIMPlugins.Sheets.WPF
 
                 var specItem = new SpecificationItem
                 {
-                    RevitName = "Файл Excel",
+                    RevitName = Strings.SpecSchedule_ExcelFile,
                     SheetNumberFromExcel = sheetNumber,
                     SheetNumber = GetSheetNumber(sheet),
                     Title = worksheet.Cells[row, 1].StringValue
@@ -117,7 +118,7 @@ namespace BIMPlugins.Sheets.WPF
             Sort();
 
             if (missingNumbers.Count != 0)
-                MessageDialog.Show($"В проекте нет листов с номерами: {string.Join(", ", missingNumbers)}", Title, icon: MessageIcon.Warning);
+                MessageDialog.Show(string.Format(Strings.SpecSchedule_MissingSheets, string.Join(", ", missingNumbers)), Title, icon: MessageIcon.Warning);
         }
 
         partial void OnUseExcelChanged(bool value)
@@ -194,8 +195,8 @@ namespace BIMPlugins.Sheets.WPF
             var dialog = new OpenFileDialog
             {
                 DefaultExt = "*.xlsx",
-                Title = "Выберите файл Excel",
-                Filter = "файл Excel|*.xlsx"
+                Title = Strings.SpecSchedule_SelectExcel,
+                Filter = Strings.SpecSchedule_ExcelFilter
             };
 
             if (dialog.ShowDialog() == true)
@@ -215,7 +216,7 @@ namespace BIMPlugins.Sheets.WPF
         {
             if (!RefreshExistOne && CreatedSpecifications.Any(sc => sc.Name == SchedulePrefix + NewSpecificationName))
             {
-                MessageDialog.Show("Введите уникальное имя ведомости!", Title, icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.SpecSchedule_UniqueName, Title, icon: MessageIcon.Warning);
                 return;
             }
 
@@ -226,7 +227,7 @@ namespace BIMPlugins.Sheets.WPF
             {
                 var renamed = new List<string>();
 
-                using (Transaction t = new Transaction(_doc, "Генерация спецификаций из Excel"))
+                using (Transaction t = new Transaction(_doc, Strings.SpecSchedule_Transaction))
                 {
                     t.Start();
 
@@ -244,7 +245,7 @@ namespace BIMPlugins.Sheets.WPF
                 }
 
                 if (renamed.Count != 0)
-                    MessageDialog.Show($"Спецификации с этими именами уже есть в проекте, новые получили имена по умолчанию:\n{string.Join("\n", renamed)}",
+                    MessageDialog.Show(string.Format(Strings.SpecSchedule_Renamed, string.Join("\n", renamed)),
                         Title, icon: MessageIcon.Warning);
             }
 
@@ -322,7 +323,7 @@ namespace BIMPlugins.Sheets.WPF
             overrideOptions.BorderRightLineStyle = true;
             overrideOptions.BorderLeftLineStyle = true;
 
-            cellStyle.TextSize = 3.0 * 96 / 25.4;       // 3 мм в пиксели
+            cellStyle.TextSize = 3.0 * 96 / 25.4;       // 3 mm in pixels
             cellStyle.IsFontItalic = true;
             cellStyle.FontName = SelectedFontName;
             cellStyle.FontHorizontalAlignment = HorizontalAlignmentStyle.Center;
@@ -414,9 +415,9 @@ namespace BIMPlugins.Sheets.WPF
                 headerSectionData.InsertRow(0);
             }
 
-            headerSectionData.SetCellText(0, 0, "Лист");
-            headerSectionData.SetCellText(0, 1, "Наименование");
-            headerSectionData.SetCellText(0, 2, "Примечание");
+            headerSectionData.SetCellText(0, 0, Strings.SpecSchedule_HeaderSheet);
+            headerSectionData.SetCellText(0, 1, Strings.SpecSchedule_HeaderName);
+            headerSectionData.SetCellText(0, 2, Strings.SpecSchedule_HeaderNote);
             headerSectionData.SetRowHeight(0, 15 * intUnit);
 
             var (boldLine, thinLine) = GetLineStyles();
@@ -447,7 +448,7 @@ namespace BIMPlugins.Sheets.WPF
             headerSectionData.SetCellStyle(headerSectionData.LastRowNumber, 1, lastRowMiddleCellStyle);
 
             var titleCellStyle = new TableCellStyle(cellStyle);
-            titleCellStyle.TextSize = 3.5 * 96 / 25.4;              // 3.5 мм в пиксели
+            titleCellStyle.TextSize = 3.5 * 96 / 25.4;              // 3.5 mm in pixels
             titleCellStyle.BorderTopLineStyle = boldLine?.Id;
             titleCellStyle.BorderBottomLineStyle = boldLine?.Id;
 
@@ -462,7 +463,7 @@ namespace BIMPlugins.Sheets.WPF
             headerSectionData.SetCellText(0, 0, NewSpecificationName);
 
             var headerCellStyle = new TableCellStyle(cellStyle);
-            headerCellStyle.TextSize = 5 * 96 / 25.4;              // 5 мм в пиксели
+            headerCellStyle.TextSize = 5 * 96 / 25.4;              // 5 mm in pixels
             headerCellStyle.BorderTopLineStyle = ElementId.InvalidElementId;
             headerCellStyle.BorderBottomLineStyle = ElementId.InvalidElementId;
             headerCellStyle.BorderLeftLineStyle = ElementId.InvalidElementId;

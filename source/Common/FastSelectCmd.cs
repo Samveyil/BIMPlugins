@@ -5,6 +5,7 @@ using BIMPlugins.Bars;
 using BIMPlugins.Common.WPF;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using System.Linq;
 
@@ -22,7 +23,7 @@ namespace BIMPlugins.Common
                 .FirstOrDefault();
             if (element == null)
             {
-                MessageDialog.Show("Выберите элемент!", "Быстрый выбор", icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.FastSelect_SelectElement, Strings.FastSelect_Title, icon: MessageIcon.Warning);
                 return Result.Cancelled;
             }
 

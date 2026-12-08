@@ -21,7 +21,6 @@ using MaterialDesignThemes.Wpf;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
-using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Media;
@@ -46,9 +45,7 @@ namespace BIMPlugins
         {
             _uiControlApp = application;
 
-            // The texts follow the language of Revit: Russian in a Russian Revit, English in any other.
-            Strings.IsRussian = application.ControlledApplication.Language == Autodesk.Revit.ApplicationServices.LanguageType.Russian;
-            BIMPlugins.Windows.Properties.Resources.Culture = new CultureInfo(Strings.IsRussian ? "ru" : "en");
+            StringsCulture.Apply(application);
 
             _uiControlApp.FindOrCreateRibbonTab(tabName);
             InitializeDlls();
@@ -62,7 +59,7 @@ namespace BIMPlugins
                 MessageBox.Show(ex.Message + "\n\n" + ex.StackTrace);
             }
 
-            //Утилиты
+            // Utilities
             RibbonPanel commonPanel = application.CreateRibbonPanel(tabName, Strings.Ribbon_CommonPanel);
 
             var whoDidButton = commonPanel.CreatePushButton<WhoDidCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_WhoDid).SetShowText()
@@ -98,7 +95,7 @@ namespace BIMPlugins
             };
             commonPanel.RowStackedItems(projectPanelStackedItems);
 
-            //Изменить
+            // Modify
             var tempPanel = _uiControlApp.CreateOrSelectPanel("Temp");
 
             _whoDidButton = whoDidButton.ToAWRibbonItem<Autodesk.Windows.RibbonButton>().Clone() as Autodesk.Windows.RibbonButton;
@@ -118,13 +115,13 @@ namespace BIMPlugins
             var modifyTab = RibbonModifyUtils.RibbonTab();
             modifyTab.Panels.CollectionChanged += new NotifyCollectionChangedEventHandler(OnCollectionChanged);
 
-            //Коллизии
+            // Clashes
             RibbonPanel nwcPanel = application.CreateRibbonPanel(tabName, Strings.Ribbon_ClashPanel);
             nwcPanel.CreatePushButton<ClashViewerCmd, AlwaysAvailable>(Strings.Ribbon_ClashViewer).SetShowText(true)
                 .SetLargeImage("clashManager.tiff")
                 .SetToolTip(Strings.Ribbon_ClashViewerTip);
 
-            //Виды
+            // Views
             RibbonPanel viewsPanel = application.CreateRibbonPanel(tabName, Strings.Ribbon_ViewsPanel);
             viewsPanel.CreatePushButton<ColourFilterCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_ColourFilter).SetShowText(true)
                 .SetLargeImage("colorFilter.tiff")
@@ -142,7 +139,7 @@ namespace BIMPlugins
                 .SetLargeImage("getSheetById.tiff")
                 .SetToolTip(Strings.Ribbon_ActivateByIdTip);
 
-            //Листы
+            // Sheets
             RibbonPanel sheetsPanel = application.CreateRibbonPanel(tabName, Strings.Ribbon_SheetsPanel);
             sheetsPanel.CreatePushButton<WhereIsViewCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_WhereIsView).SetShowText(true)
                 .SetLargeImage("whereIsView-32.png")
@@ -162,7 +159,7 @@ namespace BIMPlugins
             };
             sheetsPanel.RowStackedItems(sheetsPanelStackedItems);
 
-            //Параметры
+            // Parameters
             RibbonPanel parametersPanel = application.CreateRibbonPanel(tabName, Strings.Ribbon_ParametersPanel);
             parametersPanel.CreatePushButton<SetParameterValueCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_SetParameterValue).SetShowText(true)
                 .SetLargeImage("setParameterValue.tiff")
@@ -174,7 +171,7 @@ namespace BIMPlugins
                 .SetLargeImage("numerate.tiff")
                 .SetToolTip(Strings.Ribbon_NumerateTip);
 
-            //Уровни
+            // Levels
             RibbonPanel levelPanel = application.CreateRibbonPanel(tabName, Strings.Ribbon_LevelsPanel);
             levelPanel.CreatePushButton<MoveLevelCmd, NotAvailableInFamilyEditor>(Strings.Ribbon_MoveLevel).SetShowText(true)
                 .SetLargeImage("moveLevel.tiff")
@@ -183,7 +180,7 @@ namespace BIMPlugins
                 .SetLargeImage("setNewLevel.tiff")
                 .SetToolTip(Strings.Ribbon_SetNewLevelTip);
 
-            //Документы
+            // Documents
             RibbonPanel docsPanel = application.CreateRibbonPanel(tabName, Strings.Ribbon_DocsPanel);
             docsPanel.CreatePushButton<RSNInfoCmd, AlwaysAvailable>(Strings.Ribbon_RSNInfo).SetShowText(true)
                 .SetLargeImage("serverInfo.tiff")
@@ -202,7 +199,7 @@ namespace BIMPlugins
                 .SetLargeImage("closeDocks.tiff")
                 .SetToolTip(Strings.Ribbon_CloseDocsTip);
 
-            //Семейства
+            // Families
             RibbonPanel familyPanel = application.CreateRibbonPanel(tabName, Strings.Ribbon_FamiliesPanel);
             familyPanel.CreatePushButton<SaveFamilyCmd, AvailableInFamilyEditor>(Strings.Ribbon_SaveFamily).SetShowText(true)
                 .SetLargeImage("saveFamily.tiff")

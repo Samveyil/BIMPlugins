@@ -24,7 +24,7 @@ namespace BIMPlugins.Sheets.Classes
         public string Name { get; set; }
 
         /// <summary>
-        /// The names of the folder and of the folders above it: "АР / Комплект 1".
+        /// The names of the folder and of the folders above it: "Architecture / Set 1".
         /// </summary>
         public string Path => Parent == null ? Name : Parent.Path + " / " + Name;
 

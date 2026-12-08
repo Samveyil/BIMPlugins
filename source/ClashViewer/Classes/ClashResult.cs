@@ -9,7 +9,7 @@ namespace BIMPlugins.ClashViewer.Classes
     public partial class ClashResult : ObservableObject
     {
         [ObservableProperty] private ObservableCollection<HistoryItem> _historyItems = [];
-        [ObservableProperty] private string _status = "Активная";
+        [ObservableProperty] private string _status = ClashData.StatusActive;
         [ObservableProperty] private bool _isActive = true;
         [ObservableProperty] private string _lastComment;
         [ObservableProperty] private string _assignedTo;
@@ -24,7 +24,7 @@ namespace BIMPlugins.ClashViewer.Classes
 
         partial void OnStatusChanged(string value)
         {
-            IsActive = value == "Активная";
+            IsActive = value == ClashData.StatusActive;
             HasHistoryItems = HistoryItems.Count != 0;
         }
         partial void OnAssignedToChanged(string value)

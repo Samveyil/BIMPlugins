@@ -4,6 +4,7 @@ using Autodesk.Revit.UI;
 using BIMPlugins.Bars;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Parameters.WPF;
 using BIMPlugins.Windows;
 
@@ -17,14 +18,14 @@ namespace BIMPlugins.Parameters
         {
             var uiDoc = RevitAPI.UIDocument;
 
-            var element = uiDoc.PickElement("Выберите элемент, параметры которого нужно нумеровать");
+            var element = uiDoc.PickElement(Strings.Numerate_PickElement);
             if (element == null)
                 return Result.Cancelled;
 
             var vm = new NumerateVM(uiDoc, element);
             if (vm.Parameters.Count == 0)
             {
-                MessageDialog.Show("У элемента нет текстовых параметров, в которые можно записать номер.", NumerateVM.Title, icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.Numerate_NoTextParameters, NumerateVM.Title, icon: MessageIcon.Warning);
                 return Result.Cancelled;
             }
 

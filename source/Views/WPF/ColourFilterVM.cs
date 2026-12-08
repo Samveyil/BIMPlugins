@@ -3,6 +3,7 @@ using BIMPlugins.Classes;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Comparers;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Views.Classes;
 using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -24,7 +25,7 @@ namespace BIMPlugins.Views.WPF
 
     public partial class ColourFilterVM : ObservableObject
     {
-        private const string Title = "Цветные фильтры";
+        private static string Title => Strings.ColourFilter_Title;
 
         // The choices of the last window are kept for the next one.
         private static ValuesScope _lastScope = ValuesScope.WholeModel;
@@ -47,15 +48,15 @@ namespace BIMPlugins.Views.WPF
 
         public IReadOnlyList<Option<ValuesScope>> Scopes { get; } =
         [
-            new(ValuesScope.WholeModel, "Со всей модели"),
-            new(ValuesScope.ActiveView, "С текущего вида")
+            new(ValuesScope.WholeModel, Strings.ColourFilter_WholeModel),
+            new(ValuesScope.ActiveView, Strings.ColourFilter_ActiveView)
         ];
 
         public IReadOnlyList<Option<ColoringArea>> ColoringAreas { get; } =
         [
-            new(ColoringArea.SurfacesAndLines, "Поверхности и линии"),
-            new(ColoringArea.LinesOnly, "Только линии"),
-            new(ColoringArea.SurfacesOnly, "Только поверхности")
+            new(ColoringArea.SurfacesAndLines, Strings.ColourFilter_SurfacesAndLines),
+            new(ColoringArea.LinesOnly, Strings.ColourFilter_LinesOnly),
+            new(ColoringArea.SurfacesOnly, Strings.ColourFilter_SurfacesOnly)
         ];
 
         public ColourFilterVM()
@@ -232,7 +233,7 @@ namespace BIMPlugins.Views.WPF
             var patternId = ViewGraphics.GetSolidFillPatternId(_doc);
             if (patternId == null)
             {
-                MessageDialog.Show("В проекте нет образца сплошной заливки!", Title, icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.ColourFilter_NoSolidFill, Title, icon: MessageIcon.Warning);
                 return;
             }
 
@@ -248,7 +249,7 @@ namespace BIMPlugins.Views.WPF
                 ? activeView
                 : activeView.ViewTemplateId.ToElement<View>(_doc);
 
-            using (Transaction t = new Transaction(_doc, "Цветные фильтры"))
+            using (Transaction t = new Transaction(_doc, Strings.ColourFilter_Title))
             {
                 t.Start();
 

@@ -114,8 +114,20 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<!-- The Russian texts go into the add-in's own dll, not into a ru\ satellite folder: see Localization\Strings.cs. -->
-		<EmbeddedResource Update="Localization\Strings.ru.resx" WithCulture="false" />
+		<Compile Update="Localization\Strings.Designer.cs">
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>Strings.resx</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- English is the default; Russian goes to ru\Dbg_BIMPlugins.resources.dll (ru\BIMPlugins.resources.dll in Release). -->
+		<EmbeddedResource Update="Localization\Strings.ru.resx" />
+		<EmbeddedResource Update="Localization\Strings.resx">
+			<Generator>PublicResXFileCodeGenerator</Generator>
+			<LastGenOutput>Strings.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
 	</ItemGroup>
 
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">

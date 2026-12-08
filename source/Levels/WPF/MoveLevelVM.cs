@@ -5,6 +5,7 @@ using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.ExtStorage.Extensions.UtilsExtensions;
 using BIMPlugins.Levels.Classes;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -16,7 +17,7 @@ namespace BIMPlugins.Levels.WPF
 {
     public partial class MoveLevelVM : ObservableObject
     {
-        private const string Title = "Переместить уровень";
+        private static string Title => Strings.MoveLevel_Title;
 
         [ObservableProperty][NotifyCanExecuteChangedFor(nameof(RunCommand))] private Level _selectedLevel;
         [ObservableProperty] private double _elevation;
@@ -85,7 +86,7 @@ namespace BIMPlugins.Levels.WPF
 
                 using (var revitProgressBar = new RevitProgressBar(true))
                 {
-                    revitProgressBar.Run("Перемещение уровня...", bottomElements, element =>
+                    revitProgressBar.Run(Strings.MoveLevel_Progress, bottomElements, element =>
                     {
                         if (hostedIds.Contains(element.Id))
                         {
@@ -137,7 +138,7 @@ namespace BIMPlugins.Levels.WPF
                 {
                     var offset = LevelBindings.Find(element, LevelBindings.Top, level.Id)?.GetOffset(element);
                     if (offset == null || !LevelBindings.Shift(offset, shift))
-                        moved.Add(LevelBindings.Describe(element) + ", верх");
+                        moved.Add(string.Format(Strings.MoveLevel_Top, LevelBindings.Describe(element)));
                 }
 
                 level.Elevation = newElevation;
@@ -152,14 +153,14 @@ namespace BIMPlugins.Levels.WPF
                     if (leftOnCopy == 0)
                         _doc.Delete(levelCopy.Id);
                     else
-                        moved.Add($"Остались на уровне «{levelCopy.Name}»: {leftOnCopy}");
+                        moved.Add(string.Format(Strings.MoveLevel_LeftOnCopy, levelCopy.Name, leftOnCopy));
                 }
 
                 t.Commit();
             }
 
             if (moved.Count != 0)
-                ReportDialog.Show(moved, "Переместились вместе с уровнем");
+                ReportDialog.Show(moved, Strings.MoveLevel_Moved);
         }
 
         [RelayCommand]

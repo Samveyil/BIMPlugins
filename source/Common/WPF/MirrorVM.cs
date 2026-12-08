@@ -2,6 +2,7 @@
 using BIMPlugins.Bars;
 using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Extensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -30,11 +31,11 @@ namespace BIMPlugins.Common.WPF
                 if (mirroredElems.Count != 0)
                     uiDoc.Selection.SetElementIds(mirroredElems);
                 else
-                    MessageDialog.Show("Не было найдено отзеркаленных элементов", "Зеркало", icon: MessageIcon.Information);
+                    MessageDialog.Show(Strings.Mirror_NoneFound, Strings.Mirror_Title, icon: MessageIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageDialog.Show($"{ex.Message}\n{ex.StackTrace}", "Ошибка", icon: MessageIcon.Error);
+                MessageDialog.Show($"{ex.Message}\n{ex.StackTrace}", Strings.Error, icon: MessageIcon.Error);
             }
             finally
             {

@@ -2,9 +2,6 @@
 
 namespace BIMPlugins.Views.WPF
 {
-    /// <summary>
-    /// Логика взаимодействия для CropBoxWindow.xaml
-    /// </summary>
     public partial class CropBoxWindow : Window
     {
         public CropBoxWindow()

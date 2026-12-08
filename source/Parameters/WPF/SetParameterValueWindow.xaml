@@ -1,13 +1,14 @@
 ﻿<Window x:Class="BIMPlugins.Parameters.WPF.SetParameterValueWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:BIMPlugins.Localization"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:local="clr-namespace:BIMPlugins.Parameters.WPF"
         d:DataContext="{d:DesignInstance local:SetParameterValueVM}"
         mc:Ignorable="d"
-        Title="Заполнить параметры" Height="380" Width="300" WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+        Title="{x:Static loc:Strings.SetParameter_Title}" Height="380" Width="300" WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -20,38 +21,38 @@
         <StackPanel>
             <GroupBox Padding="0">
                 <GroupBox.Header>
-                    <TextBlock Text="Источник данных" FontWeight="SemiBold" />
+                    <TextBlock Text="{x:Static loc:Strings.SetParameter_Source}" FontWeight="SemiBold" />
                 </GroupBox.Header>
 
                 <StackPanel>
-                    <RadioButton Content="Фиксированное значение" Padding="2 0" Margin="5" IsChecked="{Binding UserValue, Mode=TwoWay}"/>
+                    <RadioButton Content="{x:Static loc:Strings.SetParameter_FixedValue}" Padding="2 0" Margin="5" IsChecked="{Binding UserValue, Mode=TwoWay}"/>
                     <TextBox Text="{Binding UserValueText}" Style="{StaticResource MaterialDesignOutlinedTextBox}" Padding="5 2" Margin="5 0 5 5" IsEnabled="{Binding UserValue}"
                              materialDesign:HintAssist.Hint="-" materialDesign:HintAssist.IsFloating="False"/>
 
-                    <RadioButton Content="Из другого параметра" Padding="2 0" Margin="5" IsChecked="{Binding FromParameter, Mode=TwoWay}"/>
+                    <RadioButton Content="{x:Static loc:Strings.SetParameter_FromParameter}" Padding="2 0" Margin="5" IsChecked="{Binding FromParameter, Mode=TwoWay}"/>
                     <ComboBox ItemsSource="{Binding Parameters}" SelectedItem="{Binding SourceParameter}" DisplayMemberPath="Definition.Name" Style="{StaticResource MaterialDesignOutlinedComboBox}"
-                              Padding="5 2" Margin="5 0 5 5" IsEnabled="{Binding FromParameter}" materialDesign:HintAssist.Hint="Исходный параметр" materialDesign:HintAssist.IsFloating="False"/>
+                              Padding="5 2" Margin="5 0 5 5" IsEnabled="{Binding FromParameter}" materialDesign:HintAssist.Hint="{x:Static loc:Strings.SetParameter_SourceParameter}" materialDesign:HintAssist.IsFloating="False"/>
 
-                    <RadioButton Content="По конструктору" Padding="2 0" Margin="5" IsChecked="{Binding UserFormula, Mode=TwoWay}"/>
+                    <RadioButton Content="{x:Static loc:Strings.SetParameter_ByFormula}" Padding="2 0" Margin="5" IsChecked="{Binding UserFormula, Mode=TwoWay}"/>
                     <StackPanel Orientation="Horizontal" IsEnabled="{Binding UserFormula}">
                         <TextBox Text="{Binding UserFormulaText}" Style="{StaticResource MaterialDesignOutlinedTextBox}" Padding="5 2" Margin="5 0 0 5" Width="237"
-                                 materialDesign:HintAssist.Hint="[Ширина]x[Высота]" materialDesign:HintAssist.IsFloating="False"/>
+                                 materialDesign:HintAssist.Hint="{x:Static loc:Strings.SetParameter_FormulaHint}" materialDesign:HintAssist.IsFloating="False"/>
                         <Button Content="{materialDesign:PackIcon DotsHorizontal}" Width="20" Height="20" Padding="0" Command="{Binding AddParameterToFormulaCommand}"
-                                ToolTip="Выбрать параметр" Style="{StaticResource MaterialDesignPaperButton}" Margin="5 0 5 5" />
+                                ToolTip="{x:Static loc:Strings.SetParameter_PickParameter}" Style="{StaticResource MaterialDesignPaperButton}" Margin="5 0 5 5" />
                     </StackPanel>
                 </StackPanel>
             </GroupBox>
 
             <GroupBox Padding="0" Margin="0 10">
                 <GroupBox.Header>
-                    <TextBlock Text="Целевой параметр" FontWeight="SemiBold" />
+                    <TextBlock Text="{x:Static loc:Strings.SetParameter_Target}" FontWeight="SemiBold" />
                 </GroupBox.Header>
 
                 <ComboBox ItemsSource="{Binding TargetParameters}" SelectedItem="{Binding TargetParameter}" DisplayMemberPath="Definition.Name" Style="{StaticResource MaterialDesignOutlinedComboBox}"
-                          Padding="5 2" Margin="5" materialDesign:HintAssist.Hint="Параметр для записи" materialDesign:HintAssist.IsFloating="False"/>
+                          Padding="5 2" Margin="5" materialDesign:HintAssist.Hint="{x:Static loc:Strings.SetParameter_TargetHint}" materialDesign:HintAssist.IsFloating="False"/>
             </GroupBox>
 
-            <Button Content="Выполнить" Command="{Binding RunCommand}" Style="{StaticResource MaterialDesignPaperButton}" Margin="0 5"/>
+            <Button Content="{x:Static loc:Strings.Run}" Command="{Binding RunCommand}" Style="{StaticResource MaterialDesignPaperButton}" Margin="0 5"/>
         </StackPanel>
     </Border>
     

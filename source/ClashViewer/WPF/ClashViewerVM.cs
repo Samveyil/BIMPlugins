@@ -5,6 +5,7 @@ using BIMPlugins.ExtStorage;
 using BIMPlugins.ExtStorage.Comparers;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.ExtStorage.Extensions.UtilsExtensions;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -83,13 +84,13 @@ namespace BIMPlugins.ClashViewer.WPF
             _xmlDirectory = Path.GetDirectoryName(value);
             ReportDate = File.GetLastWriteTime(value).ToString("dd-MM-yyyy H:mm");
 
-            var commentDirPath = _xmlDirectory.AppendPath("Комментарии");
+            var commentDirPath = _xmlDirectory.AppendPath(ClashData.CommentsFolder);
             _syncXDocPath = commentDirPath.AppendPath("SEPluginsJournal.xml");
 
             if (IsWorkFile)
             {
                 Directory.CreateDirectory(commentDirPath);
-                Directory.CreateDirectory(commentDirPath.AppendPath("Архив"));
+                Directory.CreateDirectory(commentDirPath.AppendPath(ClashData.ArchiveFolder));
 
                 if (!File.Exists(_syncXDocPath))
                 {
@@ -169,7 +170,7 @@ namespace BIMPlugins.ClashViewer.WPF
             RefreshClashResults(value);
         }
 
-        public List<string> Statuses { get; set; } = ["Активная", "Исправленная", "Не коллизия"];
+        public List<string> Statuses { get; set; } = [ClashData.StatusActive, ClashData.StatusFixed, ClashData.StatusNotClash];
         public ICollectionView FilteredClashTests { get; }
 
         private ExternalEvent ExEvent { get; }
@@ -201,8 +202,8 @@ namespace BIMPlugins.ClashViewer.WPF
         {
             var dialog = new OpenFileDialog();
             dialog.DefaultExt = "*.xml";
-            dialog.Title = "Выберите файл отчета";
-            dialog.Filter = "файл XML|*.xml";
+            dialog.Title = Strings.Clash_SelectReport;
+            dialog.Filter = Strings.Clash_ReportFilter;
 
             if (dialog.ShowDialog() == true)
             {
@@ -217,7 +218,7 @@ namespace BIMPlugins.ClashViewer.WPF
                 }
                 catch
                 {
-                    MessageDialog.Show("Файл отчета не сформирован полностью! Повторите попытку позже.", icon: MessageIcon.Error);
+                    MessageDialog.Show(Strings.Clash_ReportIncomplete, icon: MessageIcon.Error);
                     XmlFilePath = null;
                 }
             }
@@ -246,7 +247,7 @@ namespace BIMPlugins.ClashViewer.WPF
 
                 if (elements.Count == 0)
                 {
-                    MessageDialog.Show("В открытом проекте отсутствуют элементы из этой проверки!", icon: MessageIcon.Warning);
+                    MessageDialog.Show(Strings.Clash_NoTestElements, icon: MessageIcon.Warning);
                     return;
                 }
 
@@ -388,12 +389,12 @@ namespace BIMPlugins.ClashViewer.WPF
                 {
                     clashResult.HistoryItems.Insert(
                         0,
-                        new HistoryItem($"Выбран новый ответственный: Отдел {role}") { Author = RevitAPI.Application.Username, OldRole = clashResult.AssignedTo ?? string.Empty }
+                        new HistoryItem($"{ClashData.HistoryRole} {ClashData.Department} {role}") { Author = RevitAPI.Application.Username, OldRole = clashResult.AssignedTo ?? string.Empty }
                     );
                     clashResult.IsModified = true;
                 }
 
-                if (clashResult.HistoryItems.FirstOrDefault(h => h.Comment.StartsWith("Выбран новый ответственный:")) == null)
+                if (clashResult.HistoryItems.FirstOrDefault(h => h.Comment.StartsWith(ClashData.HistoryRole)) == null)
                 {
                     clashResult.AssignedTo = null;
                     clashResult.IsLeftSelected = null;
@@ -418,7 +419,7 @@ namespace BIMPlugins.ClashViewer.WPF
                 var historyItem = clashResult.HistoryItems.FirstOrDefault();
                 if (historyItem != null && historyItem.Author == RevitAPI.Application.Username)
                 {
-                    if (!historyItem.Comment.StartsWith("Статус:") && !historyItem.Comment.StartsWith("Выбран новый ответственный:"))
+                    if (!historyItem.Comment.StartsWith(ClashData.HistoryStatus) && !historyItem.Comment.StartsWith(ClashData.HistoryRole))
                     {
                         var targetTime = DateTime.ParseExact(historyItem.Date, "dd-MM-yyyy HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None);
                         TimeSpan difference = DateTime.Now - targetTime;
@@ -427,7 +428,7 @@ namespace BIMPlugins.ClashViewer.WPF
                         {
                             if (userSelection == null)
                             {
-                                if (MessageDialog.Show("Перезаписать существующий комментарий?", buttons: MessageButtons.YesNo, icon: MessageIcon.Question) == MessageResult.Yes)
+                                if (MessageDialog.Show(Strings.Clash_OverwriteComment, buttons: MessageButtons.YesNo, icon: MessageIcon.Question) == MessageResult.Yes)
                                 {
                                     userSelection = true;
                                     historyItem.Comment = NewCommentText;
@@ -452,11 +453,11 @@ namespace BIMPlugins.ClashViewer.WPF
                             clashResult.HistoryItems.Insert(0, new HistoryItem(NewCommentText) { Author = RevitAPI.Application.Username });
                         }
                     }
-                    else if (historyItem.Comment.StartsWith("Выбран новый ответственный:"))
+                    else if (historyItem.Comment.StartsWith(ClashData.HistoryRole))
                     {
                         if (userSelection == null && clashResult.IsModified)
                         {
-                            if (MessageDialog.Show("Добавить комментарий к ответственному?", buttons: MessageButtons.YesNo, icon: MessageIcon.Question) == MessageResult.Yes)
+                            if (MessageDialog.Show(Strings.Clash_CommentToRole, buttons: MessageButtons.YesNo, icon: MessageIcon.Question) == MessageResult.Yes)
                             {
                                 userSelection = true;
                                 historyItem.Comment = historyItem.Comment.Split('\n').First() + "\n" + NewCommentText;
@@ -531,11 +532,11 @@ namespace BIMPlugins.ClashViewer.WPF
 
             if (ids.Select(id => id.ToElement()).All(e => e == null))
             {
-                MessageDialog.Show("В проекте отсутствуют элементы!", icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.Clash_NoElements, icon: MessageIcon.Warning);
                 return;
             }
 
-            var view3D = RevitAPI.Document.GetView3D($"Просмотр коллизий - {RevitAPI.Application.Username}");
+            var view3D = RevitAPI.Document.GetView3D(string.Format(Strings.Clash_ViewName, RevitAPI.Application.Username));
 
             double padding = (Padding / 2).FromMillimeters();
 
@@ -546,7 +547,7 @@ namespace BIMPlugins.ClashViewer.WPF
                 Max = clashPoint + new XYZ(padding, padding, padding)
             };
 
-            using (Transaction t = new Transaction(RevitAPI.Document, "Обрезать 3D вид"))
+            using (Transaction t = new Transaction(RevitAPI.Document, Strings.Clash_CropTransaction))
             {
                 t.Start();
 
@@ -575,7 +576,7 @@ namespace BIMPlugins.ClashViewer.WPF
 
             if (elements.Count == 0)
             {
-                MessageDialog.Show("В проекте отсутствуют элементы для проверки!", icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.Clash_NoElementsToCheck, icon: MessageIcon.Warning);
                 return;
             }    
 
@@ -588,20 +589,18 @@ namespace BIMPlugins.ClashViewer.WPF
                         var intersection = BooleanOperationsUtils.ExecuteBooleanOperation(elements[0].ToSolid(), elements[1].ToSolid(), BooleanOperationsType.Intersect);
                         if (intersection.Volume == 0)
                         {
-                            if (SelectedClashResult.Status != "Исправленная")
-                                SetStatus("Исправленная", SelectedClashResult);
+                            if (SelectedClashResult.Status != ClashData.StatusFixed)
+                                SetStatus(ClashData.StatusFixed, SelectedClashResult);
                         }
                         else
                         {
-                            if (SelectedClashResult.Status != "Активная")
-                                SetStatus("Активная", SelectedClashResult);
+                            if (SelectedClashResult.Status != ClashData.StatusActive)
+                                SetStatus(ClashData.StatusActive, SelectedClashResult);
                         }
                     }
                     catch (Autodesk.Revit.Exceptions.InvalidOperationException)
                     {
-                        MessageDialog.Show("Невозможно проверить данные элементы на пересечение!\n" +
-                            "Это может быть связано с геометрическими неточностями в твердых телах, такими как слегка неровные грани или ребра.\n" +
-                            "Также проблема может возникать из-за сложной геометрии одного или обоих тел, например, когда более двух граней сходятся вдоль одного ребра, или присутствуют совпадающие ребра и т. д.",
+                        MessageDialog.Show(Strings.Clash_IntersectError,
                             icon: MessageIcon.Warning);
 
                         return;
@@ -609,7 +608,7 @@ namespace BIMPlugins.ClashViewer.WPF
                 }
                 else
                 {
-                    MessageDialog.Show("В проекте отсутствует один из элементов конфликта", icon: MessageIcon.Warning);
+                    MessageDialog.Show(Strings.Clash_ElementMissing, icon: MessageIcon.Warning);
 
                     return;
                 }
@@ -632,7 +631,7 @@ namespace BIMPlugins.ClashViewer.WPF
                 var linkDoc = link?.GetLinkDocument();
                 if (linkDoc == null)
                 {
-                    MessageDialog.Show($"Связь {Path.GetFileNameWithoutExtension(clashObject.DocName)}.rvt не загружена в проект!", icon: MessageIcon.Warning);
+                    MessageDialog.Show(string.Format(Strings.Clash_LinkNotLoaded, Path.GetFileNameWithoutExtension(clashObject.DocName)), icon: MessageIcon.Warning);
                     return;
                 }
 
@@ -656,20 +655,18 @@ namespace BIMPlugins.ClashViewer.WPF
                     
                     if (intersection.Volume == 0)
                     {
-                        if (SelectedClashResult.Status != "Исправленная")
-                            SetStatus("Исправленная");
+                        if (SelectedClashResult.Status != ClashData.StatusFixed)
+                            SetStatus(ClashData.StatusFixed);
                     }
                     else
                     {
-                        if (SelectedClashResult.Status != "Активная")
-                            SetStatus("Активная");
+                        if (SelectedClashResult.Status != ClashData.StatusActive)
+                            SetStatus(ClashData.StatusActive);
                     }
                 }
                 catch (Autodesk.Revit.Exceptions.InvalidOperationException)
                 {
-                    MessageDialog.Show("Невозможно проверить данные элементы на пересечение!\n" +
-                        "Это может быть связано с геометрическими неточностями в твердых телах, такими как слегка неровные грани или ребра.\n" +
-                        "Также проблема может возникать из-за сложной геометрии одного или обоих тел, например, когда более двух граней сходятся вдоль одного ребра, или присутствуют совпадающие ребра и т. д.",
+                    MessageDialog.Show(Strings.Clash_IntersectError,
                         icon: MessageIcon.Warning);
                     
                     return;
@@ -786,7 +783,7 @@ namespace BIMPlugins.ClashViewer.WPF
                     var nodes = xClashObject.Descendants("node").ToList();
 
                     var stringId = xClashObject.Element("smarttags")?
-                        .Descendants("name").FirstOrDefault(t => t.Value == "Объект Id")?.Parent.Element("value").Value;
+                        .Descendants("name").FirstOrDefault(t => t.Value == ClashData.NavisworksObjectId)?.Parent.Element("value").Value;
 
                     if (stringId.IsNullOrEmpty())
                         stringId = xClashObject.Element("objectattribute")?.Element("value").Value;
@@ -883,7 +880,7 @@ namespace BIMPlugins.ClashViewer.WPF
 
                 clashResult.HistoryItems = new(clashResult.HistoryItems.OrderByDescending(c => c.Date));
 
-                var lastStatusHistoryItem = clashResult.HistoryItems.FirstOrDefault(c => c.Comment.StartsWith("Статус:"));
+                var lastStatusHistoryItem = clashResult.HistoryItems.FirstOrDefault(c => c.Comment.StartsWith(ClashData.HistoryStatus));
                 if (lastStatusHistoryItem != null)
                 {
                     var index = lastStatusHistoryItem.Comment.IndexOf("=>");
@@ -891,10 +888,10 @@ namespace BIMPlugins.ClashViewer.WPF
                     clashResult.HasHistoryItems = true;
                 }
 
-                var lastRoleHistoryItem = clashResult.HistoryItems.FirstOrDefault(c => c.Comment.StartsWith("Выбран новый отв"));
+                var lastRoleHistoryItem = clashResult.HistoryItems.FirstOrDefault(c => c.Comment.StartsWith(ClashData.HistoryRoleShort));
                 if (lastRoleHistoryItem != null)
                 {
-                    var index = lastRoleHistoryItem.Comment.IndexOf("Отдел");
+                    var index = lastRoleHistoryItem.Comment.IndexOf(ClashData.Department);
                     clashResult.AssignedTo = lastRoleHistoryItem.Comment.Substring(index + 6).Split('\n')[0];
                     clashResult.IsLeftSelected = clashResult.AssignedTo == LeftSection;
                     clashResult.HasHistoryItems = true;
@@ -905,14 +902,14 @@ namespace BIMPlugins.ClashViewer.WPF
 
                 if (clashResult.LastComment.IsNullOrEmpty())
                 {
-                    var lastCommentItem = clashResult.HistoryItems.FirstOrDefault(c => !c.Comment.StartsWith("Статус:") && !c.Comment.StartsWith("Выбран новый отв"));
+                    var lastCommentItem = clashResult.HistoryItems.FirstOrDefault(c => !c.Comment.StartsWith(ClashData.HistoryStatus) && !c.Comment.StartsWith(ClashData.HistoryRoleShort));
                     if (lastCommentItem != null)
                         clashResult.LastComment = lastCommentItem.Comment;
                 }
                 else
                 {
-                    var firstItem = clashResult.HistoryItems.FirstOrDefault(c => !c.Comment.StartsWith("Статус:"));
-                    if (firstItem != null && !firstItem.Comment.StartsWith("Выбран новый отв"))
+                    var firstItem = clashResult.HistoryItems.FirstOrDefault(c => !c.Comment.StartsWith(ClashData.HistoryStatus));
+                    if (firstItem != null && !firstItem.Comment.StartsWith(ClashData.HistoryRoleShort))
                     {
                         clashResult.LastComment = firstItem.Comment;
                     }
@@ -931,7 +928,7 @@ namespace BIMPlugins.ClashViewer.WPF
         }
         private void GetOldTypeClashHistories(ClashTest clashTest)
         {
-            var path = Directory.GetFiles(_xmlDirectory, "*_Синхронизация.xml", SearchOption.TopDirectoryOnly).FirstOrDefault();
+            var path = Directory.GetFiles(_xmlDirectory, ClashData.OldSyncFilePattern, SearchOption.TopDirectoryOnly).FirstOrDefault();
             if (path == null) return;
 
             var xDoc = XDocument.Load(path);
@@ -948,14 +945,14 @@ namespace BIMPlugins.ClashViewer.WPF
                 }
 
                 var status = xClashResult.Attribute("status").Value;
-                if (status == "В работе")
-                    status = "Активная";
+                if (status == ClashData.StatusInWork)
+                    status = ClashData.StatusActive;
 
                 var comment = xClashResult.Attribute("coment").Value;
                 var author = xClashResult.Attribute("autor").Value;
 
                 var historyItem = comment.IsNullOrEmpty()
-                    ? new HistoryItem("Активная", status)
+                    ? new HistoryItem(ClashData.StatusActive, status)
                     {
                         Author = author,
                         Date = string.Empty
@@ -966,18 +963,18 @@ namespace BIMPlugins.ClashViewer.WPF
                         Date = string.Empty
                     };
 
-                if (!clashResult.HistoryItems.Any(h => IsHistoryItemsEqual(h, historyItem)) && !(comment.IsNullOrEmpty() && status == "Активная"))
+                if (!clashResult.HistoryItems.Any(h => IsHistoryItemsEqual(h, historyItem)) && !(comment.IsNullOrEmpty() && status == ClashData.StatusActive))
                 {
                     clashResult.HistoryItems.Add(historyItem);
                 }
 
                 clashResult.HistoryItems = new(clashResult.HistoryItems.OrderByDescending(c => c.Date));
 
-                var lastComment = clashResult.HistoryItems.FirstOrDefault(c => !c.Comment.StartsWith("Статус:") && !c.Comment.StartsWith("Выбран новый отв"))?.Comment;
+                var lastComment = clashResult.HistoryItems.FirstOrDefault(c => !c.Comment.StartsWith(ClashData.HistoryStatus) && !c.Comment.StartsWith(ClashData.HistoryRoleShort))?.Comment;
                 if (lastComment != null && clashResult.LastComment.IsNullOrEmpty())
                     clashResult.LastComment = lastComment;
 
-                var lastStatusHistoryItem = clashResult.HistoryItems.FirstOrDefault(c => c.Comment.StartsWith("Статус:"))?.Comment;
+                var lastStatusHistoryItem = clashResult.HistoryItems.FirstOrDefault(c => c.Comment.StartsWith(ClashData.HistoryStatus))?.Comment;
                 if (lastStatusHistoryItem != null)
                 {
                     var index = lastStatusHistoryItem.IndexOf("=>");
@@ -1069,7 +1066,7 @@ namespace BIMPlugins.ClashViewer.WPF
 
             if (!acquired)
             {
-                MessageDialog.Show("Превышено время ожидания.\nПовторите попытку позже", icon: MessageIcon.Warning);
+                MessageDialog.Show(Strings.Clash_SyncTimeout, icon: MessageIcon.Warning);
 
                 return;
             }
@@ -1078,17 +1075,17 @@ namespace BIMPlugins.ClashViewer.WPF
             {
                 xDoc.Save(_syncXDocPath);
             }
-            catch { MessageDialog.Show("Ошибка при синхронизации!\nПовторите попытку позже", icon: MessageIcon.Warning); }
+            catch { MessageDialog.Show(Strings.Clash_SyncError, icon: MessageIcon.Warning); }
             finally { _mutex.ReleaseMutex(); }
         }
         private void ArchivateHistory()
         {
             var newXmlFileName = $"{Path.GetFileNameWithoutExtension(_syncXDocPath)}_{DateTime.Today:ddMMyy}.xml";
-            if (!File.Exists(Path.Combine(Path.GetDirectoryName(_syncXDocPath), "Архив", newXmlFileName)))
+            if (!File.Exists(Path.Combine(Path.GetDirectoryName(_syncXDocPath), ClashData.ArchiveFolder, newXmlFileName)))
             {
                 try
                 {
-                    File.Copy(_syncXDocPath, Path.Combine(Path.GetDirectoryName(_syncXDocPath), "Архив", newXmlFileName), true);
+                    File.Copy(_syncXDocPath, Path.Combine(Path.GetDirectoryName(_syncXDocPath), ClashData.ArchiveFolder, newXmlFileName), true);
                 }
                 catch {}
             }

@@ -3,9 +3,6 @@ using System.Windows.Controls;
 
 namespace BIMPlugins.Common.WPF
 {
-    /// <summary>
-    /// Логика взаимодействия для SuperFilterWindow.xaml
-    /// </summary>
     public partial class SuperFilterWindow : Window
     {
         public SuperFilterWindow()

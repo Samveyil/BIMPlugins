@@ -1,5 +1,6 @@
 ﻿using BIMPlugins.Docs.Classes;
 using BIMPlugins.ExtStorage;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using BIMPlugins.Windows.RevitServer;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -15,7 +16,7 @@ namespace BIMPlugins.Docs.WPF
 {
     public partial class RelinquishVM : ObservableObject
     {
-        private const string Title = "Освободить элементы";
+        private static string Title => Strings.Relinquish_Title;
 
         [ObservableProperty][NotifyCanExecuteChangedFor(nameof(RunCommand))] private string _username = RevitAPI.Application.Username;
 
@@ -33,8 +34,8 @@ namespace BIMPlugins.Docs.WPF
             {
                 Multiselect = true,
                 DefaultExt = ".rvt",
-                Filter = "Проекты Revit|*.rvt",
-                Title = "Выберите проект Revit"
+                Filter = Strings.Relinquish_RevitProjects,
+                Title = Strings.Relinquish_SelectProject
             };
 
             if (openFileDialog.ShowDialog() != true)

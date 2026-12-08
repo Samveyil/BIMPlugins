@@ -1,6 +1,7 @@
 ﻿using Autodesk.Revit.DB;
 using BIMPlugins.ExtStorage.Extensions;
 using BIMPlugins.Families.Classes;
+using BIMPlugins.Localization;
 using BIMPlugins.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -63,7 +64,7 @@ namespace BIMPlugins.Families.WPF
             var famManager = _doc.FamilyManager;
             var failed = new List<string>();
 
-            using (var t = new Transaction(_doc, "Связать параметры"))
+            using (var t = new Transaction(_doc, Strings.BindParameters_Title))
             {
                 t.Start();
 
@@ -75,7 +76,7 @@ namespace BIMPlugins.Families.WPF
                     }
                     catch (Exception ex) when (ex is Autodesk.Revit.Exceptions.ApplicationException or ArgumentException)
                     {
-                        failed.Add($"{bindParamItem.Parameter.Definition.Name} → {bindParamItem.BindParameter?.Definition.Name ?? "нет"}: {ex.Message}");
+                        failed.Add($"{bindParamItem.Parameter.Definition.Name} → {bindParamItem.BindParameter?.Definition.Name ?? Strings.BindParameters_NoParameter}: {ex.Message}");
                     }
                 }
 
@@ -85,7 +86,7 @@ namespace BIMPlugins.Families.WPF
             RaiseCloseRequest();
 
             if (failed.Count > 0)
-                ReportDialog.Show(failed, "Не удалось связать");
+                ReportDialog.Show(failed, Strings.BindParameters_Failed);
         }
 
         public event EventHandler CloseRequest;

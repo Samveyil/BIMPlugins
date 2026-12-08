@@ -25,7 +25,7 @@ namespace BIMPlugins.Sheets.WPF
     {
         private static string Title => Strings.Numbering_Title;
 
-        // The shared parameter "Номер листа" of ADSK, chosen by default to get the number written to.
+        // The ADSK shared parameter of the sheet number, chosen by default to get the number written to.
         private static readonly Guid SheetNumberParameterGuid = new("b4e34c05-d510-468f-bd86-e753486c8add");
 
         // The last number of a sheet number and what follows it: "A-12a" is "12" and "a".
