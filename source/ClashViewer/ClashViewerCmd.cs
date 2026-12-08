@@ -9,13 +9,12 @@ namespace BIMPlugins.ClashViewer
     [Regeneration(RegenerationOption.Manual)]
     public class ClashViewerCmd : IExternalCommand
     {
+        // One window for the whole Revit session: closing only hides it, so the open report stays.
         private static ClashViewerWindow _window;
 
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
-            var vm = new ClashViewerVM();
-
-            _window ??= new ClashViewerWindow(vm);
+            _window ??= new ClashViewerWindow();
 
             _window.Show();
             _window.Activate();

@@ -1,22 +1,21 @@
-﻿using System.Windows;
+﻿using System.ComponentModel;
+using System.Windows;
 
 namespace BIMPlugins.ClashViewer.WPF
 {
     public partial class ClashViewerWindow : Window
     {
-        public ClashViewerWindow(ClashViewerVM vm)
+        public ClashViewerWindow()
         {
             InitializeComponent();
-            DataContext = vm;
-            Closing += ClashViewerWindow_Closing;
+            DataContext = new ClashViewerVM();
         }
 
-        private void ClashViewerWindow_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        // The window is shown again by the next command, with the report still open.
+        protected override void OnClosing(CancelEventArgs e)
         {
             e.Cancel = true;
             Hide();
-            
-            (DataContext as ClashViewerVM).Dispose();
         }
     }
 }

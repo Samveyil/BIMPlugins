@@ -828,9 +828,6 @@
   <data name="Clash_FilterTitle" xml:space="preserve">
     <value>Filter</value>
   </data>
-  <data name="Clash_SearchParameter" xml:space="preserve">
-    <value>Search parameters</value>
-  </data>
   <data name="Search" xml:space="preserve">
     <value>Search</value>
   </data>

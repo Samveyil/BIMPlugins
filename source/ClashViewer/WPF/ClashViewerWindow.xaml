@@ -97,7 +97,7 @@
                     <StackPanel IsEnabled="{Binding SelectedClashTest, Converter={StaticResource NullableToBoolConverter}}">
                         <Button Content="{x:Static loc:Strings.Clash_Clear}" Style="{StaticResource MaterialDesignFlatButton}"
                                 HorizontalAlignment="Right" Padding="5 0" Height="25" FontSize="12" Margin="5 -4"
-                                Command="{Binding ClearFilterCommand}" CommandParameter="{Binding SelectedStatusToFilter}"/>
+                                Command="{Binding ClearFilterCommand}" CommandParameter="Status"/>
                         <ComboBox Margin="5 0" Width="110" Style="{StaticResource MaterialDesignOutlinedComboBox}" Padding="5 3"
                                   materialDesign:HintAssist.Hint="{x:Static loc:Strings.None}" materialDesign:HintAssist.IsFloating="False"
                                   materialDesign:HintAssist.HelperText="{x:Static loc:Strings.Clash_FilterStatus}"
@@ -113,7 +113,7 @@
                     <StackPanel IsEnabled="{Binding SelectedClashTest, Converter={StaticResource NullableToBoolConverter}}">
                         <Button Content="{x:Static loc:Strings.Clash_Clear}" Style="{StaticResource MaterialDesignFlatButton}"
                                 HorizontalAlignment="Right" Padding="5 0" Height="25" FontSize="12" Margin="5 -4"
-                                Command="{Binding ClearFilterCommand}" CommandParameter="{Binding SelectedLevelToFilter}"/>
+                                Command="{Binding ClearFilterCommand}" CommandParameter="Level"/>
                         <ComboBox Margin="5 0" Width="110" Style="{StaticResource MaterialDesignOutlinedComboBox}" Padding="5 3"
                                   materialDesign:HintAssist.Hint="{x:Static loc:Strings.None}" materialDesign:HintAssist.IsFloating="False"
                                   materialDesign:HintAssist.HelperText="{x:Static loc:Strings.Clash_FilterLevel}"
@@ -123,7 +123,7 @@
                     <StackPanel IsEnabled="{Binding SelectedClashTest, Converter={StaticResource NullableToBoolConverter}}">
                         <Button Content="{x:Static loc:Strings.Clash_Clear}" Style="{StaticResource MaterialDesignFlatButton}" IsEnabled="{Binding IsLeftEqualRight, Converter={StaticResource InvertBooleanConverter}}"
                                 HorizontalAlignment="Right" Padding="5 0" Height="25" FontSize="12" Margin="5 -4"
-                                Command="{Binding ClearFilterCommand}" CommandParameter="{Binding SelectedSectionToFilter}"/>
+                                Command="{Binding ClearFilterCommand}" CommandParameter="Section"/>
                         <ComboBox Margin="5 0" Width="110" Style="{StaticResource MaterialDesignOutlinedComboBox}" Padding="5 3"
                                   materialDesign:HintAssist.Hint="{x:Static loc:Strings.None}" materialDesign:HintAssist.IsFloating="False"
                                   materialDesign:HintAssist.HelperText="{x:Static loc:Strings.Clash_FilterRole}" IsEnabled="{Binding IsLeftEqualRight, Converter={StaticResource InvertBooleanConverter}}"
@@ -133,7 +133,7 @@
                     <StackPanel IsEnabled="{Binding SelectedClashTest, Converter={StaticResource NullableToBoolConverter}}">
                         <Button Content="{x:Static loc:Strings.Clash_Clear}" Style="{StaticResource MaterialDesignFlatButton}"
                                 HorizontalAlignment="Right" Padding="5 0" Height="25" FontSize="12" Margin="5 -4"
-                                Command="{Binding ClearFilterCommand}" CommandParameter="{Binding SelectedFamilyNameToFilter}"/>
+                                Command="{Binding ClearFilterCommand}" CommandParameter="FamilyName"/>
                         <ComboBox Margin="5 0" Width="250" Style="{StaticResource MaterialDesignOutlinedComboBox}" Padding="5 3"
                                   materialDesign:HintAssist.Hint="{x:Static loc:Strings.None}" materialDesign:HintAssist.IsFloating="False"
                                   materialDesign:HintAssist.HelperText="{x:Static loc:Strings.Clash_FilterFamily}"

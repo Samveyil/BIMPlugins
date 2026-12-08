@@ -5,7 +5,6 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-        xmlns:converters="clr-namespace:BIMPlugins.Windows.Converters;assembly=BIMPlugins.Windows"
         xmlns:local="clr-namespace:BIMPlugins.Common.WPF"
         d:DataContext="{d:DesignInstance local:SuperFilterVM}"
         mc:Ignorable="d"
@@ -15,169 +14,17 @@
             <ResourceDictionary.MergedDictionaries>
                 <materialDesign:BIMPluginsTheme BaseTheme="Light" />
             </ResourceDictionary.MergedDictionaries>
-
-            <converters:EscapeUnderscoreConverter x:Key="EscapeUnderscoreConverter" />
-            <materialDesign:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" FalseValue="Hidden" />
-            <materialDesign:BooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" TrueValue="Collapsed" FalseValue="Visible" />
-
-            <Style TargetType="CheckBox" BasedOn="{StaticResource MaterialDesignCheckBox}">
-                <Setter Property="Margin" Value="0"/>
-                <Setter Property="Padding" Value="2"/>
-            </Style>
-
-            <Style x:Key="TreeItemStyle" TargetType="TreeViewItem" BasedOn="{StaticResource MaterialDesignTreeViewItem}">
-                <Setter Property="Padding" Value="2"/>
-                <Setter Property="Margin" Value="0"/>
-                <Setter Property="MinHeight" Value="24"/>
-            </Style>
-
-            <!-- Item headers: the same in both trees, which show the same items. -->
-            <DataTemplate x:Key="CategoryHeader" DataType="{x:Type local:CategoryItem}">
-                <StackPanel Orientation="Horizontal">
-                    <Label Content="{Binding Elements.Count}" Padding="0" Foreground="Gray"/>
-                    <Label Content="{Binding Name}" Padding="0" Margin="5 0 0 0"/>
-                </StackPanel>
-            </DataTemplate>
-
-            <DataTemplate x:Key="ParameterHeader" DataType="{x:Type local:ParameterItem}">
-                <StackPanel Orientation="Horizontal">
-                    <Label Content="t" FontWeight="SemiBold" FontSize="12" Padding="0" Margin="0 0 5 0" ToolTip="{x:Static loc:Strings.TypeParameter}"
-                           Visibility="{Binding IsTypeParameter, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-                    <CheckBox IsChecked="{Binding IsSelected}" Padding="0"
-                              Visibility="{Binding IsPlaceholder, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
-                    <Label Content="{Binding Name, Converter={StaticResource EscapeUnderscoreConverter}}" ToolTip="{Binding Name}"
-                           ToolTipService.Placement="Top" Padding="2 0">
-                        <Label.Style>
-                            <Style TargetType="Label" BasedOn="{StaticResource MaterialDesignLabel}">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsAll}" Value="True">
-                                        <Setter Property="FontWeight" Value="DemiBold"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Label.Style>
-                    </Label>
-                </StackPanel>
-            </DataTemplate>
-
-            <DataTemplate x:Key="ValueHeader" DataType="{x:Type local:ValueItem}">
-                <CheckBox Margin="10 0 0 0" IsChecked="{Binding IsSelected}" Padding="2 0"
-                          ToolTipService.InitialShowDelay="700" ToolTipService.BetweenShowDelay="5">
-                    <CheckBox.ToolTip>
-                        <ToolTip Placement="Top">
-                            <TextBlock Text="{Binding Value}" MaxWidth="350" TextWrapping="Wrap"/>
-                        </ToolTip>
-                    </CheckBox.ToolTip>
-                    <StackPanel Orientation="Horizontal">
-                        <Label Content="{Binding ElementIds.Count}" Padding="0" Foreground="Gray"/>
-                        <Label Content="{Binding Value, Converter={StaticResource EscapeUnderscoreConverter}}" Padding="0" Margin="5 0 0 0"/>
-                    </StackPanel>
-                </CheckBox>
-            </DataTemplate>
         </ResourceDictionary>
     </Window.Resources>
 
-    <Grid Margin="0 0 5 5">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="4*"/>
-            <ColumnDefinition Width="3*"/>
-        </Grid.ColumnDefinitions>
-
-        <!-- All elements: tick parameters and values. -->
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition/>
-            </Grid.RowDefinitions>
-
+    <local:ParameterFilterView Margin="0 0 5 5">
+        <local:ParameterFilterView.Header>
             <ComboBox ItemsSource="{Binding Scopes}" DisplayMemberPath="Text" SelectedValuePath="Value" SelectedValue="{Binding SelectedScope}"
                       Style="{StaticResource MaterialDesignOutlinedComboBox}" Margin="5 1 5 5" Padding="5 3"/>
+        </local:ParameterFilterView.Header>
 
-            <Grid Grid.Row="1">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-
-                <Image Source="/BIMPlugins.Windows;component/Resources/search-32.png" Height="20" Width="20" Margin="5 0"/>
-                <TextBox Grid.Column="1" Text="{Binding FilterCategory, UpdateSourceTrigger=PropertyChanged}" Margin="0 0 10 0"
-                         materialDesign:TextFieldAssist.HasClearButton="True" materialDesign:HintAssist.Hint="{x:Static loc:Strings.SuperFilter_SearchCategories}"/>
-                <TextBox Grid.Column="2" Text="{Binding FilterParameter, UpdateSourceTrigger=PropertyChanged}" Margin="10 0 5 0"
-                         materialDesign:TextFieldAssist.HasClearButton="True" materialDesign:HintAssist.Hint="{x:Static loc:Strings.SuperFilter_FilterParameters}"/>
-                <Button Grid.Column="3" Width="25" Height="25" Padding="0" Margin="5 0" Command="{Binding CollapseCommand}"
-                        Style="{StaticResource MaterialDesignFlatButton}" ToolTip="{x:Static loc:Strings.CollapseAll}">
-                    <materialDesign:PackIcon Kind="ArrowCollapse" Width="25" Height="25" Foreground="Black"/>
-                </Button>
-            </Grid>
-
-            <Border Grid.Row="2" Margin="5" BorderThickness="1" BorderBrush="{StaticResource BIMPlugins.PrimaryBrush}">
-                <TreeView ItemsSource="{Binding Categories}"
-                          VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling"
-                          ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible">
-                    <TreeView.Resources>
-                        <Style TargetType="TreeViewItem" BasedOn="{StaticResource TreeItemStyle}">
-                            <!-- Expanding a category or a parameter loads its children; a click on the name expands it too. -->
-                            <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
-                            <EventSetter Event="Selected" Handler="TreeItem_Selected"/>
-                        </Style>
-
-                        <HierarchicalDataTemplate DataType="{x:Type local:CategoryItem}" ItemsSource="{Binding ParametersView}">
-                            <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource CategoryHeader}"/>
-                        </HierarchicalDataTemplate>
-                        <HierarchicalDataTemplate DataType="{x:Type local:ParameterItem}" ItemsSource="{Binding Values}">
-                            <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource ParameterHeader}"/>
-                        </HierarchicalDataTemplate>
-                        <DataTemplate DataType="{x:Type local:ValueItem}">
-                            <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource ValueHeader}"/>
-                        </DataTemplate>
-                    </TreeView.Resources>
-                </TreeView>
-            </Border>
-        </Grid>
-
-        <!-- The same items, only the ticked ones: unticking here unticks there. -->
-        <Grid Grid.Column="1">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
-
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="{x:Static loc:Strings.SuperFilter_Rule}" Margin="5 1 5 5" VerticalAlignment="Center"/>
-                <ComboBox ItemsSource="{Binding Rules}" DisplayMemberPath="Text" SelectedValuePath="Value" SelectedValue="{Binding SelectedRule}"
-                          Style="{StaticResource MaterialDesignOutlinedComboBox}" Margin="5 1 5 5" Padding="5 3" Width="105"/>
-                <Button Width="25" Height="25" Padding="0" Margin="5 1" Command="{Binding ClearSelectionCommand}"
-                        Style="{StaticResource MaterialDesignFlatButton}" ToolTip="{x:Static loc:Strings.ClearSelection}">
-                    <materialDesign:PackIcon Kind="Broom" Width="25" Height="25" Foreground="#CC000000"/>
-                </Button>
-            </StackPanel>
-
-            <Border Grid.Row="1" Margin="5 0 0 5" BorderThickness="1" BorderBrush="{StaticResource BIMPlugins.PrimaryBrush}">
-                <TreeView ItemsSource="{Binding SelectedCategories}"
-                          VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling">
-                    <TreeView.Resources>
-                        <Style TargetType="TreeViewItem" BasedOn="{StaticResource TreeItemStyle}">
-                            <Setter Property="IsExpanded" Value="True"/>
-                        </Style>
-
-                        <HierarchicalDataTemplate DataType="{x:Type local:CategoryItem}" ItemsSource="{Binding SelectedParametersView}">
-                            <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource CategoryHeader}"/>
-                        </HierarchicalDataTemplate>
-                        <HierarchicalDataTemplate DataType="{x:Type local:ParameterItem}" ItemsSource="{Binding SelectedValuesView}">
-                            <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource ParameterHeader}"/>
-                        </HierarchicalDataTemplate>
-                        <DataTemplate DataType="{x:Type local:ValueItem}">
-                            <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource ValueHeader}"/>
-                        </DataTemplate>
-                    </TreeView.Resources>
-                </TreeView>
-            </Border>
-
-            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0 5">
+        <local:ParameterFilterView.Footer>
+            <StackPanel Orientation="Horizontal" Margin="0 5">
                 <Button CommandParameter="{x:Static local:FilterAction.Select}" Command="{Binding RunCommand}"
                         Width="35" Height="35" Padding="0" Margin="5 0 10 0"
                         Style="{StaticResource MaterialDesignPaperButton}" ToolTip="{x:Static loc:Strings.SuperFilter_SelectChecked}">
@@ -199,6 +46,6 @@
                     <materialDesign:PackIcon Kind="EyeOffOutline" Width="25" Height="25" Foreground="#CC000000"/>
                 </Button>
             </StackPanel>
-        </Grid>
-    </Grid>
+        </local:ParameterFilterView.Footer>
+    </local:ParameterFilterView>
 </Window>

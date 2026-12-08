@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using System;
+using System.Globalization;
 
 namespace BIMPlugins.ClashViewer.Classes
 {
@@ -9,16 +10,18 @@ namespace BIMPlugins.ClashViewer.Classes
         [ObservableProperty] private string _author;
         [ObservableProperty] private string _chipIcon = string.Empty;
 
+        // The initials of the author: "ivan.petrov" gives "IP".
         partial void OnAuthorChanged(string value)
         {
-            ChipIcon += value[0];
-
-            int firstDotIndex = value.IndexOf('.');
-            if (firstDotIndex != -1 && firstDotIndex + 1 < value.Length)
+            if (string.IsNullOrEmpty(value))
             {
-                ChipIcon += value[firstDotIndex + 1];
+                ChipIcon = string.Empty;
+                return;
             }
-            ChipIcon = ChipIcon.ToUpper();
+
+            var dotIndex = value.IndexOf('.');
+            var initials = dotIndex != -1 && dotIndex + 1 < value.Length ? $"{value[0]}{value[dotIndex + 1]}" : value[0].ToString();
+            ChipIcon = initials.ToUpper();
         }
 
         public HistoryItem(string comment)
@@ -31,7 +34,16 @@ namespace BIMPlugins.ClashViewer.Classes
             OldStatus = oldStatus;
         }
 
-        public string Date { get; set; } = DateTime.Now.ToString("dd-MM-yyyy HH:mm");
+        private const string DateFormat = "dd-MM-yyyy HH:mm";
+
+        // The date as it is written to the history file; empty for the items of the old sync files.
+        public string Date { get; set; } = DateTime.Now.ToString(DateFormat, CultureInfo.InvariantCulture);
+
+        // The date to sort by: the text of it would put "31-01" after "01-02".
+        public DateTime Time => DateTime.TryParseExact(Date, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var time)
+            ? time
+            : DateTime.MinValue;
+
         public string OldStatus { get; set; }
         public string OldRole { get; set; }
     }

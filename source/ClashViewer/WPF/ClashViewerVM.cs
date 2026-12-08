@@ -18,6 +18,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Diagnostics;
 using System.Threading;
 using System.Windows;
 using System.Windows.Data;
@@ -26,7 +27,7 @@ using System.Xml.Linq;
 
 namespace BIMPlugins.ClashViewer.WPF
 {
-    public partial class ClashViewerVM : ObservableObject, IDisposable
+    public partial class ClashViewerVM : ObservableObject
     {
         [ObservableProperty] private string _xmlFilePath;
         [ObservableProperty] private string _reportDate;
@@ -61,11 +62,14 @@ namespace BIMPlugins.ClashViewer.WPF
         private XDocument _xDoc;
         private string _xmlDirectory;
         private string _syncXDocPath;
-        private readonly string _pattern = @"\d{6}|\d{8}";
         private readonly ObservableCollection<ClashTest> _clashTests = [];
-        private List<RevitLinkInstance> _rvtLinks = [];
+        private readonly string _username = RevitAPI.Application.Username;
 
-        private Mutex _mutex;
+        // A report with a date in its name is an archived copy: its history is read, never written.
+        private static readonly Regex DatedReportName = new(@"\d{6}|\d{8}");
+
+        // How long to wait for the history file while another user has it open.
+        private static readonly TimeSpan HistoryLockTimeout = TimeSpan.FromSeconds(5);
 
         partial void OnXmlFilePathChanged(string value)
         {
@@ -98,34 +102,31 @@ namespace BIMPlugins.ClashViewer.WPF
                     xDoc.Save(_syncXDocPath);
                 }
 
-                ArchivateHistory();
+                ArchiveHistory();
             }
 
-            foreach (var xClashTest in _xDoc.Descendants("clashtest").Where(c => c.Descendants("clashresult").Count() != 0))
-            {
-                _clashTests.Add(new ClashTest(xClashTest.Attribute("name").Value));
-            }
+            LoadClashTests();
         }
 
         partial void OnSelectedStatusToFilterChanged(string value)
         {
-            RefreshClashResults(SelectedClashTest);
+            RefreshClashResults();
         }
         partial void OnSelectedLevelToFilterChanged(string value)
         {
-            RefreshClashResults(SelectedClashTest);
+            RefreshClashResults();
         }
         partial void OnSelectedSectionToFilterChanged(string value)
         {
-            RefreshClashResults(SelectedClashTest);
+            RefreshClashResults();
         }
         partial void OnSelectedFamilyNameToFilterChanged(string value)
         {
-            RefreshClashResults(SelectedClashTest);
+            RefreshClashResults();
         }
         partial void OnContainsBothElementsChanged(bool value)
         {
-            RefreshClashResults(SelectedClashTest);
+            RefreshClashResults();
         }
 
         partial void OnClashTestFilterChanged(string value)
@@ -145,8 +146,10 @@ namespace BIMPlugins.ClashViewer.WPF
                 GetClashResults(value);
             }
 
-            LeftSection = value.Name.Split('-')[0].Split('_')[0].Split('(')[0].Trim();
-            RightSection = value.Name.Split('-')[1].Split('_')[0].Split('(')[0].Trim();
+            // The test "AR - KR_walls" gives the two sections responsible for its clashes: "AR" and "KR".
+            var sections = value.Name.Split('-').Select(n => n.Split('_')[0].Split('(')[0].Trim()).ToList();
+            LeftSection = sections[0];
+            RightSection = sections.Count > 1 ? sections[1] : sections[0];
             IsLeftEqualRight = LeftSection == RightSection;
 
             GetClashHistories(value);
@@ -167,10 +170,10 @@ namespace BIMPlugins.ClashViewer.WPF
 
             _userFilterVM = null;
 
-            RefreshClashResults(value);
+            RefreshClashResults();
         }
 
-        public List<string> Statuses { get; set; } = [ClashData.StatusActive, ClashData.StatusFixed, ClashData.StatusNotClash];
+        public List<string> Statuses { get; } = [ClashData.StatusActive, ClashData.StatusFixed, ClashData.StatusNotClash];
         public ICollectionView FilteredClashTests { get; }
 
         private ExternalEvent ExEvent { get; }
@@ -190,12 +193,6 @@ namespace BIMPlugins.ClashViewer.WPF
                 return clashTest.Name.Contains(ClashTestFilter);
             };
         }
-        public void Dispose()
-        {
-            _mutex?.Dispose();
-            _mutex = null;
-        }
-
 
         [RelayCommand]
         private void SelectXMLFile()
@@ -211,7 +208,7 @@ namespace BIMPlugins.ClashViewer.WPF
                 {
                     _xDoc = XDocument.Load(dialog.FileName);
 
-                    IsWorkFile = !Regex.IsMatch(dialog.SafeFileName, _pattern);
+                    IsWorkFile = !DatedReportName.IsMatch(dialog.SafeFileName);
 
                     XmlFilePath = null;
                     XmlFilePath = dialog.FileName;
@@ -254,15 +251,12 @@ namespace BIMPlugins.ClashViewer.WPF
                 _userFilterVM = new UserFilterVM(elements);
             }
 
-            var userFilterWindow = new UserFilterWindow(_userFilterVM);
-            _userFilterVM.CloseRequest += (s, e) => userFilterWindow.Close();
-
-            userFilterWindow.ShowDialog();
+            new UserFilterWindow(_userFilterVM).ShowDialog();
 
             if (_userFilterVM.IsCommandExecuted)
             {
                 SelectedUserFilterRules = _userFilterVM.SelectedFilterRules;
-                RefreshClashResults(SelectedClashTest);
+                RefreshClashResults();
             }
             else
             {
@@ -275,22 +269,19 @@ namespace BIMPlugins.ClashViewer.WPF
         {
             _userFilterVM = null;
             SelectedUserFilterRules = null;
-            RefreshClashResults(SelectedClashTest);
+            RefreshClashResults();
         }
 
         [RelayCommand]
-        private void ClearFilter(string value)
+        private void ClearFilter(string filter)
         {
-            if (SelectedStatusToFilter == value)
-                SelectedStatusToFilter = null;
-            else if (SelectedLevelToFilter == value)
-                SelectedLevelToFilter = null;
-            else if (SelectedSectionToFilter == value)
-                SelectedSectionToFilter = null;
-            else if (SelectedFamilyNameToFilter == value)
-                SelectedFamilyNameToFilter = null;
-
-            RefreshClashResults(SelectedClashTest);
+            switch (filter)
+            {
+                case "Status": SelectedStatusToFilter = null; break;
+                case "Level": SelectedLevelToFilter = null; break;
+                case "Section": SelectedSectionToFilter = null; break;
+                case "FamilyName": SelectedFamilyNameToFilter = null; break;
+            }
         }
 
         [RelayCommand]
@@ -298,74 +289,42 @@ namespace BIMPlugins.ClashViewer.WPF
         {
             foreach (var clashResult in SelectedClashResults)
             {
-                var oldStatus = string.Empty;
-                var historyItem = clashResult.HistoryItems.FirstOrDefault();
-                if (historyItem != null && historyItem.Author == RevitAPI.Application.Username)
-                {
-                    oldStatus = historyItem.OldStatus;
-                    if (oldStatus == status)
-                    {
-                        clashResult.HistoryItems.Remove(historyItem);
-                        clashResult.IsModified = false;
-                    }
-                }
-
-                if (oldStatus != status)
-                {
-                    clashResult.HistoryItems.Insert(0, new HistoryItem(clashResult.Status, status) { Author = RevitAPI.Application.Username });
-                    clashResult.IsModified = true;
-                }
-
-                clashResult.Status = status;
+                ApplyStatus(clashResult, status);
             }
 
             SetActiveClashesPercent();
-
-            RefreshClashResults(SelectedClashTest);
+            RefreshClashResults();
         }
-        private void SetStatus(string status, ClashResult clashResult)
+
+        // Clicking the status that the own unsynchronized change replaced undoes that change instead of adding one more.
+        private void ApplyStatus(ClashResult clashResult, string status)
         {
-            var oldStatus = string.Empty;
             var historyItem = clashResult.HistoryItems.FirstOrDefault();
-            if (historyItem != null && historyItem.Author == RevitAPI.Application.Username)
+            var oldStatus = historyItem != null && historyItem.Author == _username ? historyItem.OldStatus : string.Empty;
+
+            if (oldStatus == status)
             {
-                oldStatus = historyItem.OldStatus;
-                if (oldStatus == status)
-                {
-                    clashResult.HistoryItems.Remove(historyItem);
-                    clashResult.IsModified = false;
-                }
+                clashResult.HistoryItems.Remove(historyItem);
+                clashResult.IsModified = false;
             }
-            if (oldStatus != status)
+            else
             {
-                clashResult.HistoryItems.Insert(0, new HistoryItem(clashResult.Status, status) { Author = RevitAPI.Application.Username });
+                clashResult.HistoryItems.Insert(0, new HistoryItem(clashResult.Status, status) { Author = _username });
                 clashResult.IsModified = true;
             }
 
             clashResult.Status = status;
-
-            SetActiveClashesPercent();
-
-            RefreshClashResults(SelectedClashTest);
         }
 
+        // The share of the clashes no longer active; 0 and 100 only when none or all of them are done.
         private void SetActiveClashesPercent()
         {
-            var notActiveClashesCount = SelectedClashTest.ClashResults.Where(c => !c.IsActive).ToList().Count;
-            ProgressStatus = ((double)notActiveClashesCount / SelectedClashTest.ClashResults.Count * 100);
+            var clashResults = SelectedClashTest.ClashResults;
+            var percent = 100.0 * clashResults.Count(c => !c.IsActive) / clashResults.Count;
 
-            if (ProgressStatus != 100 && ProgressStatus.Round(0) == 100)
-            {
-                ProgressStatus = 99;
-            }
-            else if (ProgressStatus != 0 && ProgressStatus.Round(0) == 0)
-            {
-                ProgressStatus = 1;
-            }
-            else
-            {
-                ProgressStatus = ProgressStatus.Round(0);
-            }
+            ProgressStatus = percent > 0 && percent < 1 ? 1
+                : percent > 99 && percent < 100 ? 99
+                : Math.Round(percent);
         }
 
         [RelayCommand]
@@ -375,7 +334,7 @@ namespace BIMPlugins.ClashViewer.WPF
             {
                 var oldRole = string.Empty;
                 var historyItem = clashResult.HistoryItems.FirstOrDefault();
-                if (historyItem != null && historyItem.Author == RevitAPI.Application.Username)
+                if (historyItem != null && historyItem.Author == _username)
                 {
                     oldRole = historyItem.OldRole;
                     if (oldRole == role || oldRole == string.Empty)
@@ -389,7 +348,7 @@ namespace BIMPlugins.ClashViewer.WPF
                 {
                     clashResult.HistoryItems.Insert(
                         0,
-                        new HistoryItem($"{ClashData.HistoryRole} {ClashData.Department} {role}") { Author = RevitAPI.Application.Username, OldRole = clashResult.AssignedTo ?? string.Empty }
+                        new HistoryItem($"{ClashData.HistoryRole} {ClashData.Department} {role}") { Author = _username, OldRole = clashResult.AssignedTo ?? string.Empty }
                     );
                     clashResult.IsModified = true;
                 }
@@ -406,85 +365,34 @@ namespace BIMPlugins.ClashViewer.WPF
                 }
             }
 
-            RefreshClashResults(SelectedClashTest);
+            RefreshClashResults();
         }
 
         [RelayCommand(CanExecute = nameof(IsWriteCommentEnabled))]
         private void WriteNewComment()
         {
-            bool? userSelection = null;
+            // One answer to the question is used for all the selected clashes.
+            bool? answer = null;
+            bool Ask(string question) =>
+                (answer ??= MessageDialog.Show(question, buttons: MessageButtons.YesNo, icon: MessageIcon.Question) == MessageResult.Yes) == true;
 
             foreach (var clashResult in SelectedClashResults)
             {
+                // Only an own change not synchronized yet can still be edited.
                 var historyItem = clashResult.HistoryItems.FirstOrDefault();
-                if (historyItem != null && historyItem.Author == RevitAPI.Application.Username)
-                {
-                    if (!historyItem.Comment.StartsWith(ClashData.HistoryStatus) && !historyItem.Comment.StartsWith(ClashData.HistoryRole))
-                    {
-                        var targetTime = DateTime.ParseExact(historyItem.Date, "dd-MM-yyyy HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None);
-                        TimeSpan difference = DateTime.Now - targetTime;
+                var isOwnChange = historyItem != null && historyItem.Author == _username && clashResult.IsModified;
 
-                        if (difference.TotalMinutes <= 3 && clashResult.IsModified)
-                        {
-                            if (userSelection == null)
-                            {
-                                if (MessageDialog.Show(Strings.Clash_OverwriteComment, buttons: MessageButtons.YesNo, icon: MessageIcon.Question) == MessageResult.Yes)
-                                {
-                                    userSelection = true;
-                                    historyItem.Comment = NewCommentText;
-                                }
-                                else
-                                {
-                                    userSelection = false;
-                                    clashResult.HistoryItems.Insert(0, new HistoryItem(NewCommentText) { Author = RevitAPI.Application.Username });
-                                }
-                            }
-                            else if (userSelection == true)
-                            {
-                                historyItem.Comment = NewCommentText;
-                            }
-                            else
-                            {
-                                clashResult.HistoryItems.Insert(0, new HistoryItem(NewCommentText) { Author = RevitAPI.Application.Username });
-                            }
-                        }
-                        else
-                        {
-                            clashResult.HistoryItems.Insert(0, new HistoryItem(NewCommentText) { Author = RevitAPI.Application.Username });
-                        }
-                    }
-                    else if (historyItem.Comment.StartsWith(ClashData.HistoryRole))
-                    {
-                        if (userSelection == null && clashResult.IsModified)
-                        {
-                            if (MessageDialog.Show(Strings.Clash_CommentToRole, buttons: MessageButtons.YesNo, icon: MessageIcon.Question) == MessageResult.Yes)
-                            {
-                                userSelection = true;
-                                historyItem.Comment = historyItem.Comment.Split('\n').First() + "\n" + NewCommentText;
-                            }
-                            else
-                            {
-                                userSelection = false;
-                                clashResult.HistoryItems.Insert(0, new HistoryItem(NewCommentText) { Author = RevitAPI.Application.Username });
-                            }
-                        }
-                        else if (userSelection == true)
-                        {
-                            historyItem.Comment = historyItem.Comment.Split('\n').First() + "\n" + NewCommentText;
-                        }
-                        else
-                        {
-                            clashResult.HistoryItems.Insert(0, new HistoryItem(NewCommentText) { Author = RevitAPI.Application.Username });
-                        }
-                    }
-                    else
-                    {
-                        clashResult.HistoryItems.Insert(0, new HistoryItem(NewCommentText) { Author = RevitAPI.Application.Username });
-                    }
+                if (isOwnChange && IsComment(historyItem) && DateTime.Now - historyItem.Time <= TimeSpan.FromMinutes(3) && Ask(Strings.Clash_OverwriteComment))
+                {
+                    historyItem.Comment = NewCommentText;
+                }
+                else if (isOwnChange && historyItem.Comment.StartsWith(ClashData.HistoryRole) && Ask(Strings.Clash_CommentToRole))
+                {
+                    historyItem.Comment = historyItem.Comment.Split('\n')[0] + "\n" + NewCommentText;
                 }
                 else
                 {
-                    clashResult.HistoryItems.Insert(0, new HistoryItem(NewCommentText) { Author = RevitAPI.Application.Username });
+                    clashResult.HistoryItems.Insert(0, new HistoryItem(NewCommentText) { Author = _username });
                 }
 
                 clashResult.LastComment = NewCommentText;
@@ -493,6 +401,9 @@ namespace BIMPlugins.ClashViewer.WPF
 
             NewCommentText = null;
         }
+
+        private static bool IsComment(HistoryItem historyItem) =>
+            !historyItem.Comment.StartsWith(ClashData.HistoryStatus) && !historyItem.Comment.StartsWith(ClashData.HistoryRoleShort);
 
         [RelayCommand]
         private void ExecuteEnterKey(KeyEventArgs args)
@@ -525,33 +436,35 @@ namespace BIMPlugins.ClashViewer.WPF
         private void SectionBox() => ExEvent.Raise();
         private void SetSectionBox()
         {
+            if (SelectedClashResult == null)
+                return;
+
+            var doc = RevitAPI.Document;
+
+            // The elements of this model; an element of a link cannot be isolated.
             var ids = SelectedClashResult
                 .ClashObjects
                 .Select(x => new ElementId(x.Id))
+                .Where(id => id.ToElement(doc) != null)
                 .ToList();
 
-            if (ids.Select(id => id.ToElement()).All(e => e == null))
+            if (ids.Count == 0)
             {
                 MessageDialog.Show(Strings.Clash_NoElements, icon: MessageIcon.Warning);
                 return;
             }
 
-            var view3D = RevitAPI.Document.GetView3D(string.Format(Strings.Clash_ViewName, RevitAPI.Application.Username));
+            var view3D = doc.GetView3D(string.Format(Strings.Clash_ViewName, _username));
 
-            double padding = (Padding / 2).FromMillimeters();
+            var padding = (Padding / 2).FromMillimeters();
+            var offset = new XYZ(padding, padding, padding);
+            var clashPoint = GetRevitPoint(doc, SelectedClashResult.ClashPoint);
 
-            var clashPoint = GetRevitPoint(SelectedClashResult.ClashPoint);
-            var bbox = new BoundingBoxXYZ
-            {
-                Min = clashPoint - new XYZ(padding, padding, padding),
-                Max = clashPoint + new XYZ(padding, padding, padding)
-            };
-
-            using (Transaction t = new Transaction(RevitAPI.Document, Strings.Clash_CropTransaction))
+            using (var t = new Transaction(doc, Strings.Clash_CropTransaction))
             {
                 t.Start();
 
-                view3D.SetSectionBox(bbox);
+                view3D.SetSectionBox(new BoundingBoxXYZ { Min = clashPoint - offset, Max = clashPoint + offset });
 
                 view3D.DisableTemporaryViewMode(TemporaryViewMode.TemporaryHideIsolate);
                 if (IsolateElements)
@@ -565,191 +478,144 @@ namespace BIMPlugins.ClashViewer.WPF
             view3D.ToUIView()?.ZoomToFit();
         }
 
+        // Checks if the elements of the clash still intersect and sets the clash fixed or active by the result.
         [RelayCommand(CanExecute = nameof(IsUIDocumentActive))]
         private void CheckIntersection()
         {
-            var elements = SelectedClashResult
-                .ClashObjects
-                .Select(x => new ElementId(x.Id).ToElement())
-                .Where(e => e != null)
-                .ToList();
+            var doc = RevitAPI.Document;
+            var clashResult = SelectedClashResult;
 
-            if (elements.Count == 0)
+            // The elements of one model are both in this one; an element of another model is taken from the link of that model.
+            var isOneModel = clashResult.ClashObjects.Select(o => o.DocName).Distinct().Count() == 1;
+            var links = isOneModel ? [] : doc.ToElements<RevitLinkInstance>();
+
+            var solids = new List<Solid>();
+            foreach (var clashObject in clashResult.ClashObjects)
             {
-                MessageDialog.Show(Strings.Clash_NoElementsToCheck, icon: MessageIcon.Warning);
-                return;
-            }    
-
-            if (SelectedClashResult.ClashObjects.GroupBy(cl => cl.DocName).First().Count() == 2)
-            {
-                if (elements.Count == 2)
+                var modelName = Path.GetFileNameWithoutExtension(clashObject.DocName);
+                var link = links.FirstOrDefault(l => l.Name.StartsWith(modelName + ".rvt", StringComparison.OrdinalIgnoreCase));
+                var elementDoc = link == null ? doc : link.GetLinkDocument();
+                if (elementDoc == null)
                 {
-                    try
-                    {
-                        var intersection = BooleanOperationsUtils.ExecuteBooleanOperation(elements[0].ToSolid(), elements[1].ToSolid(), BooleanOperationsType.Intersect);
-                        if (intersection.Volume == 0)
-                        {
-                            if (SelectedClashResult.Status != ClashData.StatusFixed)
-                                SetStatus(ClashData.StatusFixed, SelectedClashResult);
-                        }
-                        else
-                        {
-                            if (SelectedClashResult.Status != ClashData.StatusActive)
-                                SetStatus(ClashData.StatusActive, SelectedClashResult);
-                        }
-                    }
-                    catch (Autodesk.Revit.Exceptions.InvalidOperationException)
-                    {
-                        MessageDialog.Show(Strings.Clash_IntersectError,
-                            icon: MessageIcon.Warning);
-
-                        return;
-                    }
-                }
-                else
-                {
-                    MessageDialog.Show(Strings.Clash_ElementMissing, icon: MessageIcon.Warning);
-
+                    MessageDialog.Show(string.Format(Strings.Clash_LinkNotLoaded, modelName), icon: MessageIcon.Warning);
                     return;
+                }
+
+                var element = new ElementId(clashObject.Id).ToElement(elementDoc);
+                if (element == null)
+                {
+                    // Not in this model and no link of its model: the link is not loaded.
+                    var isLinkMissing = !isOneModel && link == null && !doc.Title.StartsWith(modelName, StringComparison.OrdinalIgnoreCase);
+                    MessageDialog.Show(isLinkMissing ? string.Format(Strings.Clash_LinkNotLoaded, modelName) : Strings.Clash_ElementMissing, icon: MessageIcon.Warning);
+                    return;
+                }
+
+                var solid = element.ToSolid();
+                if (solid == null)
+                {
+                    MessageDialog.Show(Strings.Clash_IntersectError, icon: MessageIcon.Warning);
+                    return;
+                }
+
+                solids.Add(link == null ? solid : SolidUtils.CreateTransformed(solid, link.GetTotalTransform()));
+            }
+
+            if (solids.Count != 2)
+            {
+                MessageDialog.Show(Strings.Clash_ElementMissing, icon: MessageIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                var intersection = BooleanOperationsUtils.ExecuteBooleanOperation(solids[0], solids[1], BooleanOperationsType.Intersect);
+                var status = intersection.Volume == 0 ? ClashData.StatusFixed : ClashData.StatusActive;
+                if (clashResult.Status != status)
+                {
+                    ApplyStatus(clashResult, status);
+                    SetActiveClashesPercent();
+                    RefreshClashResults();
                 }
             }
-            else
+            catch (Autodesk.Revit.Exceptions.InvalidOperationException)
             {
-                var clashObject = SelectedClashResult
-                    .ClashObjects
-                    .FirstOrDefault(cl => new ElementId(cl.Id).ToElement() == null);
-
-                if (_rvtLinks.Count == 0)
-                {
-                    _rvtLinks = new FilteredElementCollector(RevitAPI.Document)
-                        .OfClass(typeof(RevitLinkInstance))
-                        .Cast<RevitLinkInstance>()
-                        .ToList();
-                }
-
-                var link = _rvtLinks.FirstOrDefault(link => link.Name.Contains(Path.GetFileNameWithoutExtension(clashObject.DocName)));
-                var linkDoc = link?.GetLinkDocument();
-                if (linkDoc == null)
-                {
-                    MessageDialog.Show(string.Format(Strings.Clash_LinkNotLoaded, Path.GetFileNameWithoutExtension(clashObject.DocName)), icon: MessageIcon.Warning);
-                    return;
-                }
-
-                var transform = link.GetTotalTransform();
-
-                var solid1 = SelectedClashResult
-                    .ClashObjects
-                    .Select(x => new ElementId(x.Id).ToElement())
-                    .FirstOrDefault(e => e != null)
-                    .ToSolid();
-
-                var solid2 = new ElementId(clashObject.Id).ToElement(linkDoc).ToSolid();
-
-                try
-                {
-                    var intersection = BooleanOperationsUtils.ExecuteBooleanOperation(
-                        solid1,
-                        solid2.CreateTransformed(transform),
-                        BooleanOperationsType.Intersect
-                    );
-                    
-                    if (intersection.Volume == 0)
-                    {
-                        if (SelectedClashResult.Status != ClashData.StatusFixed)
-                            SetStatus(ClashData.StatusFixed);
-                    }
-                    else
-                    {
-                        if (SelectedClashResult.Status != ClashData.StatusActive)
-                            SetStatus(ClashData.StatusActive);
-                    }
-                }
-                catch (Autodesk.Revit.Exceptions.InvalidOperationException)
-                {
-                    MessageDialog.Show(Strings.Clash_IntersectError,
-                        icon: MessageIcon.Warning);
-                    
-                    return;
-                }
+                MessageDialog.Show(Strings.Clash_IntersectError, icon: MessageIcon.Warning);
             }
         }
 
         [RelayCommand(CanExecute = nameof(IsClashTestSelected))]
         private void Sync()
         {
+            // The own changes first: the history file then has them for everyone, merged with the changes of others.
+            SaveHistory();
+
             var reportDate = File.GetLastWriteTime(XmlFilePath).ToString("dd-MM-yyyy H:mm");
             if (reportDate != ReportDate)
             {
-                var selectedTestName = SelectedClashTest.Name;
-                var selectedClashResultName = SelectedClashResult.Name;
+                try
+                {
+                    _xDoc = XDocument.Load(XmlFilePath);
+                }
+                catch
+                {
+                    MessageDialog.Show(Strings.Clash_ReportIncomplete, icon: MessageIcon.Error);
+                    return;
+                }
 
-                _xDoc = XDocument.Load(XmlFilePath);
                 ReportDate = reportDate;
 
-                _clashTests.Clear();
-                foreach (var xClashTest in _xDoc.Descendants("clashtest").Where(c => c.Descendants("clashresult").Count() != 0))
-                {
-                    _clashTests.Add(new ClashTest(xClashTest.Attribute("name").Value));
-                }
-
-                SelectedClashTest = _clashTests.FirstOrDefault(t => t.Name == selectedTestName);
-                if (SelectedClashTest != null)
-                {
-                    SelectedClashResult = SelectedClashTest.ClashResults.FirstOrDefault(r => r.Name == selectedClashResultName) ?? SelectedClashTest.ClashResults.First();
-                }
-                else
-                {
-                    SelectedClashTest = _clashTests.First();
-                    SelectedClashResult = SelectedClashTest.ClashResults.First();
-                }
-
-                RefreshClashResults(SelectedClashTest);
+                // The same test is read again from the new report: the same clash stays selected by its name.
+                var testName = SelectedClashTest.Name;
+                LoadClashTests();
+                SelectedClashTest = _clashTests.FirstOrDefault(t => t.Name == testName) ?? _clashTests.FirstOrDefault();
+            }
+            else
+            {
+                GetClashHistories(SelectedClashTest);
+                SetActiveClashesPercent();
+                RefreshClashResults();
             }
 
-            GetClashHistories(SelectedClashTest);
-
-            SerializeClashResults();
             SyncTime = DateTime.Now.ToString("H:mm");
-
-            SetActiveClashesPercent();
         }
 
-        private bool IsHistoryItemsEqual(HistoryItem historyItem1, HistoryItem historyItem2)
+        private static bool IsHistoryItemsEqual(HistoryItem historyItem1, HistoryItem historyItem2)
         {
             return historyItem1.Date == historyItem2.Date && historyItem1.Author == historyItem2.Author && historyItem1.Comment == historyItem2.Comment;
         }
 
-        private XYZ GetRevitPoint(XYZ clashPoint)
+        // A point of the Navisworks report, in meters of the shared coordinates, in the internal coordinates of the model.
+        private static XYZ GetRevitPoint(Document doc, XYZ clashPoint)
         {
-            var basePoint = new FilteredElementCollector(RevitAPI.Document)
+            var basePoint = new FilteredElementCollector(doc)
                 .OfCategory(BuiltInCategory.OST_ProjectBasePoint)
                 .OfClass(typeof(BasePoint))
-                .First() as BasePoint;
+                .Cast<BasePoint>()
+                .First();
 
-            double angle = basePoint.get_Parameter(BuiltInParameter.BASEPOINT_ANGLETON_PARAM).AsDouble();
-            double baseX = basePoint.get_Parameter(BuiltInParameter.BASEPOINT_EASTWEST_PARAM).AsDouble();
-            double baseY = basePoint.get_Parameter(BuiltInParameter.BASEPOINT_NORTHSOUTH_PARAM).AsDouble();
-            double baseZ = basePoint.get_Parameter(BuiltInParameter.BASEPOINT_ELEVATION_PARAM).AsDouble();
-            
-            double pozitionX = basePoint.Position.X;
-            double pozitionY = basePoint.Position.Y;
-            double pozitionZ = basePoint.Position.Z;
+            var angle = basePoint.get_Parameter(BuiltInParameter.BASEPOINT_ANGLETON_PARAM).AsDouble();
+            var baseX = basePoint.get_Parameter(BuiltInParameter.BASEPOINT_EASTWEST_PARAM).AsDouble();
+            var baseY = basePoint.get_Parameter(BuiltInParameter.BASEPOINT_NORTHSOUTH_PARAM).AsDouble();
+            var baseZ = basePoint.get_Parameter(BuiltInParameter.BASEPOINT_ELEVATION_PARAM).AsDouble();
 
-            var intUnit = 1000d.FromMillimeters();
+            var meter = 1000d.FromMillimeters();
+            var x = clashPoint.X * meter - baseX;
+            var y = clashPoint.Y * meter - baseY;
+            var z = clashPoint.Z * meter - baseZ;
 
-            double clashX = clashPoint.X * intUnit;
-            double clashY = clashPoint.Y * intUnit;
-            double clashZ = clashPoint.Z * intUnit;
+            var rotatedX = x * Math.Cos(angle) - y * Math.Sin(angle);
+            var rotatedY = x * Math.Sin(angle) + y * Math.Cos(angle);
 
-            double resultX = clashX - baseX;
-            double resultY = clashY - baseY;
-            double resultZ = clashZ - baseZ;
+            return basePoint.Position + new XYZ(rotatedX, rotatedY, z);
+        }
 
-            //rotation
-            double centX = (resultX * Math.Cos(angle)) - (resultY * Math.Sin(angle));
-            double centY = (resultX * Math.Sin(angle)) + (resultY * Math.Cos(angle));
-
-            return new XYZ(centX + pozitionX, centY + pozitionY, resultZ + pozitionZ);
+        private void LoadClashTests()
+        {
+            _clashTests.Clear();
+            foreach (var xClashTest in _xDoc.Descendants("clashtest").Where(c => c.Descendants("clashresult").Any()))
+            {
+                _clashTests.Add(new ClashTest(xClashTest.Attribute("name").Value));
+            }
         }
 
         private void GetClashResults(ClashTest clashTest)
@@ -768,16 +634,17 @@ namespace BIMPlugins.ClashViewer.WPF
                     Number = i,
                     Name = xClashResult.Attribute("name")?.Value,
                     ImagePath = _xmlDirectory.AppendPath(xClashResult.Attribute("href")?.Value.Replace(@"\", @"\\") ?? string.Empty),
-                    ClashPoint = new XYZ
+                    ClashPoint = xPoint == null ? XYZ.Zero : new XYZ
                     (
-                        double.Parse(xPoint?.Attribute("x").Value, CultureInfo.InvariantCulture),
-                        double.Parse(xPoint?.Attribute("y").Value, CultureInfo.InvariantCulture),
-                        double.Parse(xPoint?.Attribute("z").Value, CultureInfo.InvariantCulture)
+                        double.Parse(xPoint.Attribute("x").Value, CultureInfo.InvariantCulture),
+                        double.Parse(xPoint.Attribute("y").Value, CultureInfo.InvariantCulture),
+                        double.Parse(xPoint.Attribute("z").Value, CultureInfo.InvariantCulture)
                     ),
-                    LevelName = xClashResult.Element("gridlocation")?.Value.Split(':')[1].Trim(),
+                    // "A-1 : Level 1" gives the level after the grid.
+                    LevelName = xClashResult.Element("gridlocation")?.Value.Split(':').Last().Trim(),
                     CreatedDate = GetCreatedDate(xClashResult.Element("createddate")?.Element("date"))
                 };
-                
+
                 foreach (var xClashObject in xClashResult.Descendants("clashobject"))
                 {
                     var nodes = xClashObject.Descendants("node").ToList();
@@ -788,12 +655,13 @@ namespace BIMPlugins.ClashViewer.WPF
                     if (stringId.IsNullOrEmpty())
                         stringId = xClashObject.Element("objectattribute")?.Element("value").Value;
 
+                    // The path of the object in the selection tree: ..., the model, ..., the family, the type.
                     var clashObject = new ClashObject()
                     {
-                        Id = stringId != null ? int.Parse(stringId, CultureInfo.InvariantCulture) : 0,
-                        DocName = nodes[2].Value,
-                        FamilyName = nodes[4].Value,
-                        Type = nodes[5].Value,
+                        Id = int.TryParse(stringId, NumberStyles.Integer, CultureInfo.InvariantCulture, out var id) ? id : 0,
+                        DocName = nodes.ElementAtOrDefault(2)?.Value,
+                        FamilyName = nodes.ElementAtOrDefault(4)?.Value,
+                        Type = nodes.ElementAtOrDefault(5)?.Value,
                     };
                     
                     clashResult.ClashObjects.Add(clashObject);
@@ -831,54 +699,55 @@ namespace BIMPlugins.ClashViewer.WPF
             return $"{day}-{month}-{element.Attribute("year").Value}";
         }
 
-        private void RefreshClashResults(ClashTest clashTest)
+        private void RefreshClashResults()
         {
-            clashTest.FilteredClashResults.Refresh();
+            if (SelectedClashTest == null)
+                return;
 
-            var clashResult = clashTest
-                .FilteredClashResults.Cast<ClashResult>()
-                .Where(c => c.Name == SelectedClashResult?.Name && c.Parent.Name == SelectedClashResult?.Parent.Name)
-                .FirstOrDefault();
+            SelectedClashTest.FilteredClashResults.Refresh();
 
-            SelectedClashResult = clashResult ?? clashTest.FilteredClashResults.Cast<ClashResult>().FirstOrDefault();
+            // The same clash stays selected if the filters still show it.
+            var clashResults = SelectedClashTest.FilteredClashResults.Cast<ClashResult>().ToList();
+            SelectedClashResult = clashResults.FirstOrDefault(c => c.Name == SelectedClashResult?.Name && c.Parent.Name == SelectedClashResult?.Parent.Name)
+                ?? clashResults.FirstOrDefault();
         }
+
+        private static IEnumerable<HistoryItem> ReadHistoryItems(XElement xClashResult) => xClashResult
+            .Elements("comment")
+            .Select(x => new HistoryItem(x.Element("text").Value)
+            {
+                Author = x.Attribute("author").Value,
+                Date = x.Attribute("date").Value
+            });
 
         private void GetClashHistories(ClashTest clashTest)
         {
-            if (!File.Exists(_syncXDocPath) || clashTest == null)
+            if (clashTest == null)
                 return;
 
-            var xDoc = XDocument.Load(_syncXDocPath);
+            var xClashTest = ReadHistory()?.Descendants("clashTest").FirstOrDefault(r => r.Attribute("name")?.Value == clashTest.Name);
+            if (xClashTest == null)
+                return;
 
-            var xClashTest = xDoc.Descendants("clashTest").FirstOrDefault(r => r.Attribute("name").Value == clashTest.Name);
-            if (xClashTest == null) return;
+            var clashResults = clashTest.ClashResults.GroupBy(c => c.Name).ToDictionary(g => g.Key, g => g.First());
 
-            bool isDocModified = false;
-            foreach (var xClashResult in xClashTest.Descendants("clashResult").ToList())
+            var missingNames = new List<string>();
+            foreach (var xClashResult in xClashTest.Descendants("clashResult"))
             {
-                var clashResult = clashTest.ClashResults.FirstOrDefault(cl => cl.Name == xClashResult.Attribute("name").Value);
-                if (clashResult == null)
+                var name = xClashResult.Attribute("name").Value;
+                if (!clashResults.TryGetValue(name, out var clashResult))
                 {
-                    xClashResult.Remove();
-                    isDocModified = true;
+                    missingNames.Add(name);
                     continue;
                 }
 
-                foreach (var xComment in xClashResult.Elements("comment"))
+                foreach (var historyItem in ReadHistoryItems(xClashResult))
                 {
-                    var historyItem = new HistoryItem(xComment.Element("text").Value)
-                    {
-                        Author = xComment.Attribute("author").Value,
-                        Date = xComment.Attribute("date").Value
-                    };
-
                     if (!clashResult.HistoryItems.Any(h => IsHistoryItemsEqual(h, historyItem)))
-                    {
                         clashResult.HistoryItems.Add(historyItem);
-                    }
                 }
 
-                clashResult.HistoryItems = new(clashResult.HistoryItems.OrderByDescending(c => c.Date));
+                clashResult.HistoryItems = new(clashResult.HistoryItems.OrderByDescending(c => c.Time));
 
                 var lastStatusHistoryItem = clashResult.HistoryItems.FirstOrDefault(c => c.Comment.StartsWith(ClashData.HistoryStatus));
                 if (lastStatusHistoryItem != null)
@@ -891,18 +760,20 @@ namespace BIMPlugins.ClashViewer.WPF
                 var lastRoleHistoryItem = clashResult.HistoryItems.FirstOrDefault(c => c.Comment.StartsWith(ClashData.HistoryRoleShort));
                 if (lastRoleHistoryItem != null)
                 {
-                    var index = lastRoleHistoryItem.Comment.IndexOf(ClashData.Department);
-                    clashResult.AssignedTo = lastRoleHistoryItem.Comment.Substring(index + 6).Split('\n')[0];
+                    // "<HistoryRole> <Department> <role>", with the comment on the second line.
+                    var lines = lastRoleHistoryItem.Comment.Split('\n');
+                    var index = lines[0].IndexOf(ClashData.Department);
+                    clashResult.AssignedTo = lines[0].Substring(index + ClashData.Department.Length + 1);
                     clashResult.IsLeftSelected = clashResult.AssignedTo == LeftSection;
                     clashResult.HasHistoryItems = true;
 
-                    if (lastRoleHistoryItem.Comment.Split('\n').Count() == 2)
-                        clashResult.LastComment = lastRoleHistoryItem.Comment.Split('\n')[1];
+                    if (lines.Length == 2)
+                        clashResult.LastComment = lines[1];
                 }
 
                 if (clashResult.LastComment.IsNullOrEmpty())
                 {
-                    var lastCommentItem = clashResult.HistoryItems.FirstOrDefault(c => !c.Comment.StartsWith(ClashData.HistoryStatus) && !c.Comment.StartsWith(ClashData.HistoryRoleShort));
+                    var lastCommentItem = clashResult.HistoryItems.FirstOrDefault(IsComment);
                     if (lastCommentItem != null)
                         clashResult.LastComment = lastCommentItem.Comment;
                 }
@@ -916,33 +787,39 @@ namespace BIMPlugins.ClashViewer.WPF
                 }
             }
 
-            if (isDocModified && IsWorkFile)
+            // The clashes Navisworks no longer finds leave the history.
+            if (missingNames.Count != 0 && IsWorkFile)
             {
-                if (xClashTest.Descendants("clashResult").Count() == 0)
+                UpdateHistory(xDoc =>
                 {
-                    xClashTest.Remove();
-                }
+                    var xTest = xDoc.Descendants("clashTest").FirstOrDefault(r => r.Attribute("name")?.Value == clashTest.Name);
+                    if (xTest == null)
+                        return;
 
-                SaveHistory(xDoc);
+                    xTest.Descendants("clashResult").Where(r => missingNames.Contains(r.Attribute("name")?.Value)).Remove();
+
+                    if (!xTest.Descendants("clashResult").Any())
+                        xTest.Remove();
+                });
             }
         }
+
+        // The history of the earlier version of the plugin, in "<report>_Синхронизация.xml": its tags are written as they were.
         private void GetOldTypeClashHistories(ClashTest clashTest)
         {
             var path = Directory.GetFiles(_xmlDirectory, ClashData.OldSyncFilePattern, SearchOption.TopDirectoryOnly).FirstOrDefault();
-            if (path == null) return;
+            if (path == null)
+                return;
 
-            var xDoc = XDocument.Load(path);
+            var xClashTest = XDocument.Load(path).Descendants("clahtest").FirstOrDefault(r => r.Attribute("name").Value == clashTest.Name);
+            if (xClashTest == null)
+                return;
 
-            var xClashTest = xDoc.Descendants("clahtest").FirstOrDefault(r => r.Attribute("name").Value == clashTest.Name);
-            if (xClashTest == null) return;
-
-            foreach (var xClashResult in xClashTest.Descendants("clash").ToList())
+            foreach (var xClashResult in xClashTest.Descendants("clash"))
             {
                 var clashResult = clashTest.ClashResults.FirstOrDefault(cl => cl.Name == xClashResult.Attribute("name").Value);
                 if (clashResult == null)
-                {
                     continue;
-                }
 
                 var status = xClashResult.Attribute("status").Value;
                 if (status == ClashData.StatusInWork)
@@ -952,25 +829,19 @@ namespace BIMPlugins.ClashViewer.WPF
                 var author = xClashResult.Attribute("autor").Value;
 
                 var historyItem = comment.IsNullOrEmpty()
-                    ? new HistoryItem(ClashData.StatusActive, status)
-                    {
-                        Author = author,
-                        Date = string.Empty
-                    }
-                    : new HistoryItem(comment)
-                    {
-                        Author = author,
-                        Date = string.Empty
-                    };
+                    ? new HistoryItem(ClashData.StatusActive, status) { Author = author, Date = string.Empty }
+                    : new HistoryItem(comment) { Author = author, Date = string.Empty };
 
+                // Only what is not in the new history yet: it is then written there by the next save.
                 if (!clashResult.HistoryItems.Any(h => IsHistoryItemsEqual(h, historyItem)) && !(comment.IsNullOrEmpty() && status == ClashData.StatusActive))
                 {
                     clashResult.HistoryItems.Add(historyItem);
+                    clashResult.IsModified = true;
                 }
 
-                clashResult.HistoryItems = new(clashResult.HistoryItems.OrderByDescending(c => c.Date));
+                clashResult.HistoryItems = new(clashResult.HistoryItems.OrderByDescending(c => c.Time));
 
-                var lastComment = clashResult.HistoryItems.FirstOrDefault(c => !c.Comment.StartsWith(ClashData.HistoryStatus) && !c.Comment.StartsWith(ClashData.HistoryRoleShort))?.Comment;
+                var lastComment = clashResult.HistoryItems.FirstOrDefault(IsComment)?.Comment;
                 if (lastComment != null && clashResult.LastComment.IsNullOrEmpty())
                     clashResult.LastComment = lastComment;
 
@@ -985,110 +856,163 @@ namespace BIMPlugins.ClashViewer.WPF
                     clashResult.Status = status;
                 }
 
-                clashResult.IsModified = true;
                 clashResult.HasHistoryItems = true;
             }
 
             if (IsWorkFile)
-                SerializeClashResults();
-        }
-        private void SerializeClashResults()
-        {
-            var xDoc = XDocument.Load(_syncXDocPath);
-
-            var root = xDoc.Element("clashTests");
-            if (root == null)
-            {
-                root = new XElement("clashTests");
-                xDoc.Add(root);
-            }
-
-            bool isDocModified = false;
-            foreach (var clashTest in _clashTests.Where(cl => cl.ClashResults.Any(c => c.IsModified)))
-            {
-                isDocModified = true;
-
-                var xClashTest = xDoc.Descendants("clashTest").FirstOrDefault(r => r.Attribute("name").Value == clashTest.Name);
-                
-                if (xClashTest == null)
-                {
-                    xClashTest = new XElement("clashTest",
-                        new XAttribute("name", clashTest.Name)
-                    );
-
-                    root.Add(xClashTest);
-                }
-
-                var xClashResults = xClashTest.Element("clashResults");
-                if (xClashResults == null)
-                {
-                    xClashResults = new XElement("clashResults");
-                    xClashTest.Add(xClashResults);
-                }
-
-                foreach (var clashResult in clashTest.ClashResults.Where(r => r.IsModified).ToList())
-                {
-                    clashResult.IsModified = false;
-
-                    var xClashResult = xClashTest.Descendants("clashResult").FirstOrDefault(r => r.Attribute("name").Value == clashResult.Name);
-                    xClashResult?.Remove();
-
-                    xClashResult = new XElement("clashResult",
-                        new XAttribute("name", clashResult.Name),
-                        new XAttribute("status", clashResult.Status),
-
-                        from historyItem in clashResult.HistoryItems
-                        select new XElement("comment",
-                            new XAttribute("author", historyItem.Author),
-                            new XAttribute("date", historyItem.Date),
-                            new XElement("text", historyItem.Comment)
-                        )
-                    );
-
-                    xClashResults.Add(xClashResult);
-
-                    clashResult.HistoryItems.ToList().ForEach(hi => hi.OldStatus = null);
-                }
-            }
-
-            if (isDocModified)
-            {
-                SaveHistory(xDoc);
-            }
+                SaveHistory();
         }
 
-        private void SaveHistory(XDocument xDoc)
+        // Writes the changed clashes to the history file, with the comments others added meanwhile.
+        private void SaveHistory()
         {
-            if (_mutex == null)
-                _mutex = new Mutex(false, "Global\\SEPlugins_SyncXml");
-
-            var acquired = _mutex.WaitOne(TimeSpan.FromSeconds(5));
-
-            if (!acquired)
-            {
-                MessageDialog.Show(Strings.Clash_SyncTimeout, icon: MessageIcon.Warning);
-
+            var changed = _clashTests.SelectMany(t => t.ClashResults).Where(r => r.IsModified).ToList();
+            if (changed.Count == 0)
                 return;
-            }
 
-            try
+            var isSaved = UpdateHistory(xDoc =>
             {
-                xDoc.Save(_syncXDocPath);
+                foreach (var clashTest in changed.GroupBy(r => r.Parent))
+                {
+                    var xClashTest = xDoc.Descendants("clashTest").FirstOrDefault(r => r.Attribute("name")?.Value == clashTest.Key.Name);
+                    if (xClashTest == null)
+                    {
+                        xClashTest = new XElement("clashTest", new XAttribute("name", clashTest.Key.Name));
+                        xDoc.Root.Add(xClashTest);
+                    }
+
+                    var xClashResults = xClashTest.Element("clashResults");
+                    if (xClashResults == null)
+                    {
+                        xClashResults = new XElement("clashResults");
+                        xClashTest.Add(xClashResults);
+                    }
+
+                    foreach (var clashResult in clashTest)
+                    {
+                        var historyItems = clashResult.HistoryItems.ToList();
+
+                        var xClashResult = xClashTest.Descendants("clashResult").FirstOrDefault(r => r.Attribute("name")?.Value == clashResult.Name);
+                        if (xClashResult != null)
+                        {
+                            historyItems.AddRange(ReadHistoryItems(xClashResult).Where(f => !historyItems.Any(h => IsHistoryItemsEqual(h, f))).ToList());
+                            xClashResult.Remove();
+                        }
+
+                        xClashResults.Add(new XElement("clashResult",
+                            new XAttribute("name", clashResult.Name),
+                            new XAttribute("status", clashResult.Status),
+
+                            from historyItem in historyItems.OrderByDescending(h => h.Time)
+                            select new XElement("comment",
+                                new XAttribute("author", historyItem.Author),
+                                new XAttribute("date", historyItem.Date),
+                                new XElement("text", historyItem.Comment)
+                            )
+                        ));
+                    }
+                }
+            });
+
+            if (!isSaved)
+                return;
+
+            // Saved changes can no longer be undone by clicking the old status or role again.
+            foreach (var clashResult in changed)
+            {
+                clashResult.IsModified = false;
+                foreach (var historyItem in clashResult.HistoryItems)
+                {
+                    historyItem.OldStatus = null;
+                    historyItem.OldRole = null;
+                }
             }
-            catch { MessageDialog.Show(Strings.Clash_SyncError, icon: MessageIcon.Warning); }
-            finally { _mutex.ReleaseMutex(); }
         }
-        private void ArchivateHistory()
+
+        // The history file is shared by the users of the report, on their own computers: it is opened for one of them at a time,
+        // for the whole reading, changing and writing, so that nobody writes over the changes of another.
+        private FileStream OpenHistory(bool forWriting)
         {
-            var newXmlFileName = $"{Path.GetFileNameWithoutExtension(_syncXDocPath)}_{DateTime.Today:ddMMyy}.xml";
-            if (!File.Exists(Path.Combine(Path.GetDirectoryName(_syncXDocPath), ClashData.ArchiveFolder, newXmlFileName)))
+            var waited = Stopwatch.StartNew();
+            while (true)
             {
                 try
                 {
-                    File.Copy(_syncXDocPath, Path.Combine(Path.GetDirectoryName(_syncXDocPath), ClashData.ArchiveFolder, newXmlFileName), true);
+                    return forWriting
+                        ? new FileStream(_syncXDocPath, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None)
+                        : new FileStream(_syncXDocPath, FileMode.Open, FileAccess.Read, FileShare.Read);
                 }
-                catch {}
+                catch (IOException) when (waited.Elapsed < HistoryLockTimeout && File.Exists(_syncXDocPath))
+                {
+                    Thread.Sleep(200);
+                }
             }
+        }
+
+        private XDocument ReadHistory()
+        {
+            if (!File.Exists(_syncXDocPath))
+                return null;
+
+            try
+            {
+                using var stream = OpenHistory(forWriting: false);
+                return XDocument.Load(stream);
+            }
+            catch (IOException)
+            {
+                MessageDialog.Show(Strings.Clash_SyncTimeout, icon: MessageIcon.Warning);
+            }
+            catch
+            {
+                MessageDialog.Show(Strings.Clash_SyncError, icon: MessageIcon.Warning);
+            }
+
+            return null;
+        }
+
+        private bool UpdateHistory(Action<XDocument> update)
+        {
+            try
+            {
+                using var stream = OpenHistory(forWriting: true);
+
+                var xDoc = stream.Length == 0 ? new XDocument() : XDocument.Load(stream);
+                if (xDoc.Root == null)
+                    xDoc.Add(new XElement("clashTests"));
+
+                update(xDoc);
+
+                stream.SetLength(0);
+                xDoc.Save(stream);
+                return true;
+            }
+            catch (IOException)
+            {
+                MessageDialog.Show(Strings.Clash_SyncTimeout, icon: MessageIcon.Warning);
+            }
+            catch
+            {
+                MessageDialog.Show(Strings.Clash_SyncError, icon: MessageIcon.Warning);
+            }
+
+            return false;
+        }
+
+        // A copy of the history a day, in the archive folder.
+        private void ArchiveHistory()
+        {
+            var archivePath = Path.Combine(Path.GetDirectoryName(_syncXDocPath), ClashData.ArchiveFolder,
+                $"{Path.GetFileNameWithoutExtension(_syncXDocPath)}_{DateTime.Today:ddMMyy}.xml");
+
+            if (File.Exists(archivePath))
+                return;
+
+            try
+            {
+                File.Copy(_syncXDocPath, archivePath);
+            }
+            catch { }
         }
 
         private bool IsUIDocumentActive() => RevitAPI.UIDocument != null;
